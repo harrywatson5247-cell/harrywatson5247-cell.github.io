@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to Add Captions to Shorts That Actually Match the Voice | AICreatorLab</title>
+<meta name="description" content="Captions that lag the voice kill retention. Learn the workflow for burned-in Shorts captions that match the narration word for word, with free tools and timing tricks.">
+<style>
+  body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#0f1115;color:#e8eaf0;line-height:1.7}
+  header{border-bottom:1px solid #262b36;padding:16px 20px}
+  header a{color:#e8eaf0;text-decoration:none;font-weight:800;font-size:19px}
+  header a span{color:#6ea8fe}
+  .wrap{max-width:760px;margin:0 auto;padding:28px 20px 64px}
+  h1{font-size:30px;line-height:1.25;margin:6px 0 22px}
+  h2{font-size:22px;margin:34px 0 10px}
+  h3{font-size:18px;margin:26px 0 8px}
+  p,li{font-size:16.5px;color:#d5d9e2}
+  a{color:#6ea8fe}
+  code{background:#171a21;border:1px solid #262b36;border-radius:6px;padding:1px 6px;font-size:14.5px}
+  pre{background:#171a21;border:1px solid #262b36;border-radius:10px;padding:14px;overflow-x:auto}
+  pre code{border:none;background:none;padding:0}
+  table{border-collapse:collapse;width:100%;margin:16px 0}
+  th,td{border:1px solid #262b36;padding:8px 10px;text-align:left;font-size:15px}
+  blockquote{border-left:3px solid #6ea8fe;margin:16px 0;padding:4px 16px;color:#c8cede;background:#171a21}
+  hr{border:none;border-top:1px solid #262b36;margin:30px 0}
+  footer{border-top:1px solid #262b36;padding:20px;text-align:center;color:#9aa3b2;font-size:14px}
+</style>
+</head>
+<body>
+<header><a href="/">AI<span>Creator</span>Lab</a></header>
+<div class="wrap">
+<h1>How to Add Captions to Shorts That Actually Match the Voice</h1>
+<p>Most Shorts are watched on mute first — so captions are not decoration, they are the video. But a caption that arrives half a second late, or shows the wrong word, feels broken. Viewers may not be able to name the problem, but they swipe.</p>
+<p>Here is the workflow we use to keep captions locked to the voice.</p>
+<h2>Step 1: Start from the exact script, not from auto-captions</h2>
+<p>Auto-caption tools guess. They mishear names, they merge words, and they drift on accents. Always start from the script you actually spoke or generated. If the voice was generated from a prompt, the prompt text IS the script — keep it.</p>
+<p>Write the script as short lines, one idea per line. A line should be 3–8 words. That is not a style choice; it is physics. A 40-second Short has roughly 90–110 spoken words, and a caption line longer than 8 words either overflows the frame or sits on screen so briefly nobody reads it.</p>
+<h2>Step 2: Get the real timing from the audio</h2>
+<p>You need to know when each line is actually spoken. The free way: run the finished audio through Whisper (the open-source transcriber) with word timestamps. We run it locally on the clip's audio, and it returns each word with a start and end time. Even the free hosted tools that show word-level timing are doing the same thing under the hood.</p>
+<p>If you have no timing tool, the fallback is manual: play the clip, tap a marker every time a line starts, and build the caption file from those markers. It takes five minutes per Short and it is worth it — a synced caption file beats a guessed one every time.</p>
+<h2>Step 3: Burn them in — don't rely on platform captions</h2>
+<p>YouTube and TikTok auto-captions are a backup, not the product. Burn your captions into the video itself:</p>
+<ul>
+<li><strong>Bold sans-serif font</strong>, white text, thick black outline (3px minimum). White on a bright scene disappears without the outline.</li>
+<li><strong>One short line at a time</strong>, centred, lower third of the frame — around y=1090 on a 720×1280 canvas, well clear of the subscribe button and the platform UI.</li>
+<li><strong>Keep lines short.</strong> Long lines overflow the vertical frame. Split a 12-word sentence into two caption lines timed to the speech.</li>
+<li><strong>Time each line to the words, not the beat.</strong> A caption that appears a beat early reads as a spoiler; a beat late reads as a mistake. Give each line a window that starts when the first word starts and ends when the last word ends, plus about 0.05 seconds of breathing room before the next line.</li>
+</ul>
+<h2>Step 4: Match the voice, not the text file</h2>
+<p>The most common sync failure is not timing — it is a mismatch between what was written and what was actually spoken. If the generator voiced a slightly different sentence than your script (a near-homophone, a dropped word), the caption must show what was SPOKEN, not what you planned. Check the transcription against the caption file before you export. We caught this exact problem on a GTA 6 Short where one beat's line came out different — the fix was changing the caption, not re-recording.</p>
+<h2>Step 5: The 5-second test</h2>
+<p>Before exporting, watch the first 5 seconds with the sound OFF. Can you follow the story from the captions alone? If yes, the captions work. If you have to guess what is being said, the timing or the line breaks are wrong. Fix them now — after upload it is too late.</p>
+<h2>The honest part</h2>
+<p>Perfect captions will not save a bad Short. But bad captions will kill a good one. Viewers forgive a soft visual long before they forgive words that do not match the mouth. Get the timing right once, save the settings as your template, and every Short after that takes five extra minutes.</p>
+<hr />
+<p><strong>Next reads:</strong>
+- How to Make a YouTube Short Without Showing Your Face → /how-to-make-youtube-short-without-showing-face/
+- How to Write a YouTube Shorts Script That Hooks in the First 3 Seconds → /youtube-shorts-script-hook-3-seconds/
+- AI Video Character Keeps Changing Face? How to Fix It → /ai-video-character-face-changing-fix/</p>
+<p><em>Last updated: 30 November 2026 · Written from the production workflow of a working faceless-Shorts channel.</em></p>
+</div>
+<footer>© 2026 AICreatorLab — AI video tools, prompts &amp; workflows for creators worldwide. <a href="/">Back to home</a></footer>
+</body>
+</html>

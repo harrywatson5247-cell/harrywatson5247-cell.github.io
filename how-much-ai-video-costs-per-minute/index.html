@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How Much Does AI Video Cost Per Minute? (Real Breakdown) | AICreatorLab</title>
+<meta name="description" content="AI video pricing is deliberately confusing — credits, seconds, generations. Here is the real cost per finished minute of Shorts, with the free and paid math worked out.">
+<style>
+  body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#0f1115;color:#e8eaf0;line-height:1.7}
+  header{border-bottom:1px solid #262b36;padding:16px 20px}
+  header a{color:#e8eaf0;text-decoration:none;font-weight:800;font-size:19px}
+  header a span{color:#6ea8fe}
+  .wrap{max-width:760px;margin:0 auto;padding:28px 20px 64px}
+  h1{font-size:30px;line-height:1.25;margin:6px 0 22px}
+  h2{font-size:22px;margin:34px 0 10px}
+  h3{font-size:18px;margin:26px 0 8px}
+  p,li{font-size:16.5px;color:#d5d9e2}
+  a{color:#6ea8fe}
+  code{background:#171a21;border:1px solid #262b36;border-radius:6px;padding:1px 6px;font-size:14.5px}
+  pre{background:#171a21;border:1px solid #262b36;border-radius:10px;padding:14px;overflow-x:auto}
+  pre code{border:none;background:none;padding:0}
+  table{border-collapse:collapse;width:100%;margin:16px 0}
+  th,td{border:1px solid #262b36;padding:8px 10px;text-align:left;font-size:15px}
+  blockquote{border-left:3px solid #6ea8fe;margin:16px 0;padding:4px 16px;color:#c8cede;background:#171a21}
+  hr{border:none;border-top:1px solid #262b36;margin:30px 0}
+  footer{border-top:1px solid #262b36;padding:20px;text-align:center;color:#9aa3b2;font-size:14px}
+</style>
+</head>
+<body>
+<header><a href="/">AI<span>Creator</span>Lab</a></header>
+<div class="wrap">
+<h1>How Much Does AI Video Cost Per Minute? (Real Breakdown)</h1>
+<p>Every AI video tool prices itself in credits, and every tool defines a credit differently. One tool's credit is a second of video, another's is a generation attempt, a third's is a resolution tier. The only number that matters for a channel is: what does one finished minute of publishable video cost?</p>
+<h2>The real math: attempts, not seconds</h2>
+<p>A finished minute of AI video is never one minute of generation. Our production numbers, from a working Shorts channel:</p>
+<ul>
+<li><strong>4 clips per 40-second Short</strong>, each about 10 seconds.</li>
+<li><strong>2–3 generations per clip</strong> to get one usable take. Faces drift, hands warp, a camera move fails. Roughly half of all generations are rejected.</li>
+<li><strong>So one finished Short costs 8–12 generations</strong>, not 4.</li>
+</ul>
+<p>That attempt rate is the number nobody puts on their pricing page. Budget for it, or your credits vanish twice as fast as the plan promised.</p>
+<h2>What a minute actually costs</h2>
+<p>Using published credit pricing in November 2026, and counting 2–3 attempts per usable clip:</p>
+<ul>
+<li><strong>Free tiers:</strong> $0 per minute — but capped at a handful of generations per day, and usually watermarked or low resolution. Enough to learn, not enough to run a channel.</li>
+<li><strong>Entry paid tiers (roughly $10–20/month):</strong> about <strong>$0.50–$2 per finished minute</strong> of Shorts, depending on the tool and how many of your generations are usable. A daily Short (40 seconds) lands at roughly $0.30–$1.30 in generation cost.</li>
+<li><strong>Mid tiers (roughly $30–60/month):</strong> about <strong>$0.30–$1 per finished minute</strong>, plus faster generation and higher resolution. This is where a channel posting daily usually lands.</li>
+<li><strong>Voice and editing:</strong> ElevenLabs' free tier covers a Short a day; CapCut is free for the edit. Budget $0 extra at the start, $5–15/month once you scale.</li>
+</ul>
+<h2>The hidden costs</h2>
+<ul>
+<li><strong>Reference images.</strong> Generating the character reference still costs image credits, but one good reference serves dozens of clips. Cheap per clip.</li>
+<li><strong>Failed generations you keep.</strong> The most expensive generation is the one you polish for an hour before discovering the face drifted. Check frame one of every clip before you do anything else — it is the cheapest quality control there is.</li>
+<li><strong>Smoothing.</strong> Interpolating to 48fps with ffmpeg is free, but it costs CPU time. On a modest machine, a 40-second Short takes minutes; a 5-minute video takes well over an hour. Ship the native-fps version first and smooth in the background.</li>
+</ul>
+<h2>How to cut the cost in half</h2>
+<ol>
+<li><strong>One action per clip.</strong> Asking a model for three actions in ten seconds guarantees a reject. One clip, one action — your usable rate doubles.</li>
+<li><strong>Image-to-video, not text-to-video.</strong> Starting from a reference image fixes the face, outfit and setting. Most of our rejected generations were text-to-video attempts.</li>
+<li><strong>Generate variations, judge on motion.</strong> Generate two or three takes of the same shot and pick on motion quality, not prettiness. A plain clip with clean movement beats a gorgeous frame that melts.</li>
+<li><strong>Reuse the reference.</strong> Never re-describe the character in words. The reference image is the character; the prompt describes only what changes.</li>
+</ol>
+<h2>The honest part</h2>
+<p>AI video is cheap compared to a camera crew and expensive compared to free. A daily Shorts channel costs roughly $10–30 a month in generation once it is running properly — less than a takeaway meal, more than zero. The cost that actually kills channels is not the subscription. It is generating 40 clips to get 4 usable ones because the prompts were sloppy. Fix the prompts first; the bill follows.</p>
+<hr />
+<p><strong>Next reads:</strong>
+- Best Free AI Video Generator for YouTube Shorts → /best-free-ai-video-generator-youtube-shorts/
+- How Much Do 1,000 YouTube Views Actually Pay? → /youtube-rpm-calculator-guide/
+- Why Does My AI Video Look Fake? 7 Fixes → /why-ai-video-looks-fake/</p>
+<p><em>Last updated: 30 November 2026 · Pricing from tools' published plans in November 2026 — confirm current prices on the official site before budgeting.</em></p>
+</div>
+<footer>© 2026 AICreatorLab — AI video tools, prompts &amp; workflows for creators worldwide. <a href="/">Back to home</a></footer>
+</body>
+</html>
