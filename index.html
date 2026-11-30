@@ -1030,7 +1030,16 @@ section.block#worldwide,section.block#prompt-builder,section.block#compare,secti
         var k = v.getAttribute('data-key');
         if(D[k + 'Poster']) v.poster = D[k + 'Poster'];
         if(D[k]){
-          try { v.src = toBlobUrl(D[k]); } catch(e) { v.src = D[k]; }
+          var srcs = [];
+          if(D[k + 'Webm']) srcs.push([D[k + 'Webm'], 'video/webm']);
+          srcs.push([D[k], 'video/mp4']);
+          srcs.forEach(function(pair){
+            var so = document.createElement('source');
+            try { so.src = toBlobUrl(pair[0]); } catch(e) { so.src = pair[0]; }
+            so.type = pair[1];
+            v.appendChild(so);
+          });
+          v.load();
           v.addEventListener('playing', function(){ v.parentNode.classList.add('playing'); });
           v.parentNode.addEventListener('click', function(){ if(v.paused) tryPlay(v); else v.pause(); });
           tryPlay(v);
