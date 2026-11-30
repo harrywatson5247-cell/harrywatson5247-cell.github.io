@@ -870,6 +870,136 @@ section.block#worldwide,section.block#prompt-builder,section.block#compare,secti
       </section>
 
       <!-- TOOLS -->
+      <style>
+#live-demo .demo-head{max-width:760px;margin:0 auto 26px;text-align:center}
+#live-demo .demo-kicker{display:inline-block;color:#FF6A3D;font-weight:700;letter-spacing:.18em;font-size:12px;border:1px solid rgba(255,106,61,.45);padding:6px 12px;border-radius:999px;background:rgba(255,106,61,.08)}
+#live-demo .demo-head h2{margin:14px 0 8px}
+#live-demo .demo-head p{opacity:.75;margin:0}
+.demo-player{max-width:820px;margin:0 auto;border-radius:18px;overflow:hidden;background:#171310;border:1px solid rgba(255,255,255,.09);box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.demo-bar{display:flex;align-items:center;gap:10px;padding:10px 16px;background:#100D0B;color:#EDE6DF;font-size:12px;letter-spacing:.14em;font-weight:700}
+.demo-rec{width:10px;height:10px;border-radius:50%;background:#FF3B30;animation:demoPulse 1.2s ease-in-out infinite}
+@keyframes demoPulse{0%,100%{opacity:1}50%{opacity:.25}}
+.demo-tc{margin-left:auto;font-variant-numeric:tabular-nums;color:#FFB03A}
+.demo-screen{padding:22px 22px 16px;background:radial-gradient(120% 140% at 20% 0%,#241B16 0%,#14100E 60%)}
+.demo-prompt{display:flex;gap:10px;align-items:baseline;color:#F5EFE8;font-size:17px;min-height:26px}
+.demo-label{font-size:11px;letter-spacing:.16em;color:#0E0B09;background:#FFB03A;font-weight:800;padding:3px 8px;border-radius:6px;flex:none}
+.demo-caret{display:inline-block;width:9px;height:18px;background:#FF6A3D;vertical-align:-3px;animation:demoPulse .8s steps(1) infinite}
+.demo-progress{margin-top:18px;height:26px;border-radius:8px;background:rgba(255,255,255,.07);position:relative;overflow:hidden;opacity:0;transition:opacity .3s}
+.demo-progress-fill{position:absolute;inset:0;width:0%;background:linear-gradient(90deg,#FF6A3D,#FFB03A);transition:width 2.1s cubic-bezier(.3,.7,.3,1)}
+.demo-progress-text{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12px;letter-spacing:.12em;font-weight:700;color:#FFF}
+.demo-clips{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
+.demo-clip{aspect-ratio:9/16;border-radius:12px;position:relative;overflow:hidden;opacity:0;transform:translateY(14px) scale(.96);transition:opacity .45s ease,transform .45s ease;background-size:160% 160%;animation:demoPan 7s ease-in-out infinite alternate}
+.demo-clip.on{opacity:1;transform:none}
+.demo-clip:nth-child(1){background:linear-gradient(160deg,#3B2B4F,#8A4B2A);animation-delay:0s}
+.demo-clip:nth-child(2){background:linear-gradient(160deg,#173A3A,#B3541E);animation-delay:.6s}
+.demo-clip:nth-child(3){background:linear-gradient(160deg,#40202B,#C97B2D);animation-delay:1.2s}
+.demo-clip:nth-child(4){background:linear-gradient(160deg,#1E2A4A,#D1495B);animation-delay:1.8s}
+@keyframes demoPan{from{background-position:0% 0%}to{background-position:100% 100%}}
+.demo-clip b{position:absolute;top:8px;left:8px;font-size:10px;letter-spacing:.14em;color:#FFF;background:rgba(0,0,0,.45);padding:3px 7px;border-radius:6px}
+.demo-clip i{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-style:normal;color:rgba(255,255,255,.9);font-size:26px}
+.demo-clip s{position:absolute;bottom:8px;right:8px;text-decoration:none;font-size:10px;color:#FFF;background:rgba(0,0,0,.45);padding:3px 7px;border-radius:6px}
+.demo-caption{margin-top:16px;min-height:30px;text-align:center;font-size:19px;font-weight:700;color:#FFF;opacity:0;transition:opacity .3s}
+.demo-caption.hot{color:#FF6A3D}
+.demo-timeline{display:flex;gap:4px;margin-top:6px;position:relative}
+.demo-timeline span{height:8px;border-radius:4px;flex:1}
+.demo-timeline span:nth-child(1){background:#FF6A3D}.demo-timeline span:nth-child(2){background:#FFB03A}.demo-timeline span:nth-child(3){background:#D1495B}.demo-timeline span:nth-child(4){background:#7A5AF8}
+.demo-playhead{position:absolute;top:-4px;bottom:-4px;width:3px;background:#FFF;border-radius:2px;left:0%;opacity:0;box-shadow:0 0 8px rgba(255,255,255,.8)}
+.demo-steps{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:14px 16px 18px;background:#100D0B}
+.demo-steps span{font-size:12.5px;color:#EDE6DF;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);padding:7px 12px;border-radius:999px}
+.demo-steps .demo-ready{color:#0E0B09;background:#FFB03A;font-weight:800;border-color:transparent;opacity:.35;transition:opacity .4s}
+.demo-steps .demo-ready.on{opacity:1}
+.rv-init{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.rv-in{opacity:1;transform:none}
+@media (max-width:560px){.demo-clips{grid-template-columns:repeat(4,1fr);gap:6px}.demo-prompt{font-size:15px}.demo-caption{font-size:16px}}
+</style>
+<section class="block" id="live-demo">
+  <div class="demo-head">
+    <span class="demo-kicker">&#9679; LIVE DEMO</span>
+    <h2>Watch a Short get made &mdash; right here</h2>
+    <p>No signup, no install. This is exactly how a 40-second AI Short comes together with the workflow on this site: one sentence in, a finished video out.</p>
+  </div>
+  <div class="demo-player">
+    <div class="demo-bar"><span class="demo-rec"></span> DEMO &mdash; AI SHORT BUILDER <span class="demo-tc" id="demoTc">00:00:00</span></div>
+    <div class="demo-screen">
+      <div class="demo-prompt"><span class="demo-label">PROMPT</span><span id="demoType"></span><span class="demo-caret"></span></div>
+      <div class="demo-progress" id="demoProgress"><div class="demo-progress-fill" id="demoFill"></div><span class="demo-progress-text">GENERATING CLIPS&hellip;</span></div>
+      <div class="demo-clips" id="demoClips">
+        <div class="demo-clip"><b>CLIP 1</b><i>&#9654;</i><s>0:10</s></div>
+        <div class="demo-clip"><b>CLIP 2</b><i>&#9654;</i><s>0:10</s></div>
+        <div class="demo-clip"><b>CLIP 3</b><i>&#9654;</i><s>0:10</s></div>
+        <div class="demo-clip"><b>CLIP 4</b><i>&#9654;</i><s>0:10</s></div>
+      </div>
+      <div class="demo-caption" id="demoCaption"></div>
+      <div class="demo-timeline"><span></span><span></span><span></span><span></span><div class="demo-playhead" id="demoPlayhead"></div></div>
+    </div>
+    <div class="demo-steps">
+      <span>1 &middot; Type a sentence</span>
+      <span>2 &middot; AI generates 4 clips</span>
+      <span>3 &middot; Captions + smooth 48fps</span>
+      <span class="demo-ready" id="demoReady">&#10003; READY TO POST</span>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Scroll reveal for cards + demo
+  try{
+    var els = document.querySelectorAll('.article-card, .tool-card, #live-demo .demo-player');
+    if('IntersectionObserver' in window && !reduce){
+      els.forEach(function(e){e.classList.add('rv-init')});
+      var io = new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('rv-in');io.unobserve(x.target)}})},{threshold:.12});
+      els.forEach(function(e){io.observe(e)});
+    }
+  }catch(e){}
+  // Timecode
+  var tc = document.getElementById('demoTc'), t0 = Date.now();
+  setInterval(function(){ if(!tc) return; var s = Math.floor((Date.now()-t0)/1000);
+    function p(n){return (n<10?'0':'')+n} tc.textContent = p(Math.floor(s/3600))+':'+p(Math.floor(s/60)%60)+':'+p(s%60); }, 500);
+  // Demo stage machine
+  var typeEl = document.getElementById('demoType'), prog = document.getElementById('demoProgress'),
+      fill = document.getElementById('demoFill'), clips = document.querySelectorAll('#demoClips .demo-clip'),
+      cap = document.getElementById('demoCaption'), head = document.getElementById('demoPlayhead'),
+      ready = document.getElementById('demoReady');
+  if(!typeEl) return;
+  var PROMPT = 'A woman hears her own name called from the basement\u2026';
+  var CAPS = ['She heard her name\u2026 from the basement.','Nobody else was home.','Don\u2019t answer it.','SUBSCRIBE \u2014 part 2 tomorrow'];
+  function reset(){
+    typeEl.textContent=''; prog.style.opacity=0; fill.style.transition='none'; fill.style.width='0%';
+    clips.forEach(function(c){c.classList.remove('on')});
+    cap.style.opacity=0; cap.classList.remove('hot'); head.style.opacity=0; head.style.transition='none'; head.style.left='0%';
+    ready.classList.remove('on');
+  }
+  function play(){
+    reset();
+    if(reduce){ typeEl.textContent = PROMPT; clips.forEach(function(c){c.classList.add('on')});
+      cap.textContent = CAPS[0]; cap.style.opacity=1; ready.classList.add('on'); return; }
+    var i = 0;
+    var typer = setInterval(function(){ typeEl.textContent = PROMPT.slice(0, ++i);
+      if(i >= PROMPT.length){ clearInterval(typer); setTimeout(stageGen, 500); } }, 45);
+  }
+  function stageGen(){
+    prog.style.opacity=1;
+    requestAnimationFrame(function(){ fill.style.transition='width 2.1s cubic-bezier(.3,.7,.3,1)'; fill.style.width='100%'; });
+    setTimeout(stagePlay, 2400);
+  }
+  function stagePlay(){
+    clips.forEach(function(c, idx){ setTimeout(function(){ c.classList.add('on'); }, idx*260); });
+    head.style.opacity=1;
+    requestAnimationFrame(function(){ head.style.transition='left 4.6s linear'; head.style.left='100%'; });
+    var ci = 0;
+    cap.textContent = CAPS[0]; cap.style.opacity=1;
+    var capTimer = setInterval(function(){ ci++;
+      if(ci >= CAPS.length){ clearInterval(capTimer); return; }
+      cap.textContent = CAPS[ci]; cap.classList.toggle('hot', ci === CAPS.length-1);
+    }, 1500);
+    setTimeout(function(){ ready.classList.add('on'); }, 4400);
+    setTimeout(play, 8200);
+  }
+  play();
+})();
+</script>
+
       <section class="block" id="tools">
         <div class="wrap">
           <div class="sec-head">
