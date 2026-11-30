@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://harrywatson5247-cell.github.io/sitemap.xml
