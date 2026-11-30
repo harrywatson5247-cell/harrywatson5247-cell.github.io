@@ -757,6 +757,276 @@ section.block#worldwide,section.block#prompt-builder,section.block#compare,secti
 @media (max-width:600px){.articles-grid{grid-template-columns:1fr}}
 
 </style>
+  <style id="heygen-theme">
+/* ============================================================
+   HEYGEN-STYLE PREMIUM LIGHT THEME (redesign override layer)
+   Light surface, near-black text, indigo -> violet accent.
+   ============================================================ */
+:root{
+  --bg:#F7F7F8; --bg-soft:#F1F1F6; --surface:#FFFFFF; --surface-2:#F5F5FA;
+  --ink:#101014; --ink-soft:#3F3F46; --muted:#6E6E7A;
+  --line:#ECECF1; --line-strong:#101014;
+  --coral:#4F46E5; --coral-deep:#4338CA; --amber:#7C3AED; --mint:#0E9F6E;
+  --dark:#101014; --radius:22px;
+  --shadow-card:0 8px 30px rgba(16,24,40,.08);
+  --shadow-lift:0 18px 44px rgba(16,24,40,.13);
+  --grad:linear-gradient(120deg,#4F46E5,#7C3AED);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#F7F7F8; --bg-soft:#F1F1F6; --surface:#FFFFFF; --surface-2:#F5F5FA;
+    --ink:#101014; --ink-soft:#3F3F46; --muted:#6E6E7A;
+    --line:#ECECF1; --line-strong:#101014;
+    --coral:#4F46E5; --coral-deep:#4338CA; --amber:#7C3AED; --mint:#0E9F6E;
+    --dark:#101014;
+    color-scheme:light;
+  }
+  a{color:#4338CA}
+  .article-tag,.sec-label,.global-card .flag{color:#4338CA}
+  .article-card .go,.article-toggle{color:#4338CA}
+}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);background-image:none;color:var(--ink)}
+h1,h2,h3,h4{font-family:inherit;font-weight:800;letter-spacing:-.025em}
+::selection{background:#4F46E5;color:#fff}
+a{color:var(--coral-deep)}
+
+/* Header / nav — white translucent bar */
+header.site{position:sticky;top:0;z-index:60;padding:0;pointer-events:auto;background:rgba(255,255,255,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.site-inner{pointer-events:auto;max-width:1200px;margin:0 auto;background:transparent;color:var(--ink);border:0;border-radius:0;box-shadow:none;padding:10px 22px;gap:22px;flex-wrap:wrap}
+.brand{color:var(--ink);font-family:inherit}
+.brand::before{background:var(--grad);box-shadow:0 0 0 4px rgba(99,102,241,.18)}
+.brand span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0;border:0}
+nav.main a{color:#3F3F46;font-weight:600;border:0}
+nav.main a:hover{color:var(--ink);background:#F1F1F6}
+nav.main a:last-child{background:var(--grad);color:#fff;font-weight:700}
+nav.main a:last-child:hover{background:linear-gradient(120deg,#4338CA,#6D28D9);color:#fff}
+.lang-switch svg{color:var(--muted)}
+.lang-switch select{background-color:#fff;color:var(--ink);border:1px solid #E4E4EA;border-radius:999px;box-shadow:none;font-weight:600;padding:8px 30px 8px 12px;min-height:40px}
+.lang-switch select:focus-visible{outline:3px solid rgba(79,70,229,.35);outline-offset:2px}
+
+/* Ticker */
+.ticker{background:#fff;color:#55565F;border-top:0;border-bottom:1px solid var(--line);transform:none;margin:0;box-shadow:none}
+.ticker-track span{font-family:inherit;text-transform:none;letter-spacing:.01em;font-weight:600}
+.ticker-track span i{background:#6366F1;border-radius:50%;transform:none}
+.ticker-track span b{background:none;color:#4F46E5;padding:0}
+
+/* Hero — clean light */
+.hero{background:linear-gradient(180deg,#FCFCFE 0%,#F4F4FA 100%);color:var(--ink);margin-top:0;padding:72px 0 64px;overflow:hidden;position:relative}
+.hero::before{content:"";position:absolute;width:720px;height:720px;border-radius:50%;right:-220px;top:-280px;left:auto;bottom:auto;background:radial-gradient(circle,rgba(99,102,241,.16),transparent 65%);background-image:none;pointer-events:none}
+.hero::after{content:"";position:absolute;width:560px;height:560px;border-radius:50%;left:-240px;bottom:-320px;top:auto;background:radial-gradient(circle,rgba(124,58,237,.10),transparent 65%);background-image:none;background-size:auto;pointer-events:none;opacity:1}
+.hero-grid{padding-top:0;gap:52px;position:relative;z-index:2}
+.hero-badge{background:#fff;border:1px solid #E7E7EF;color:var(--ink-soft);box-shadow:var(--shadow-card);transform:none;font-weight:600}
+.hero-badge .live{background:var(--grad);color:#fff;font-family:inherit}
+.hero h1{color:#0F0F14}
+.hero h1 .grad,.hero h1 .hl{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:0;border:0;box-shadow:none;transform:none;padding:0;display:inline}
+.hero h1 em{font-style:normal;color:#0F0F14;-webkit-text-stroke:0}
+.hero h1 .pill-img{border:2px solid rgba(16,16,20,.08)}
+.hero .lede{color:#4B4B55}
+.hero .lede strong{color:var(--ink);background:linear-gradient(transparent 62%,rgba(99,102,241,.22) 62%);padding:0 2px}
+.btn{font-family:inherit;font-weight:700;border:1.5px solid transparent;box-shadow:none}
+.btn:hover{transform:translateY(-2px);box-shadow:none}
+.btn-primary{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 12px 28px rgba(79,70,229,.32)}
+.btn-primary:hover{background:linear-gradient(120deg,#4338CA,#6D28D9);box-shadow:0 14px 30px rgba(79,70,229,.36)}
+.btn-ghost{background:#fff;color:var(--ink);border-color:#E4E4EA;box-shadow:var(--shadow-card)}
+.hero .btn-ghost{background:#fff;color:var(--ink);border-color:#E4E4EA;box-shadow:var(--shadow-card)}
+.hero .btn-ghost:hover{background:#F7F7FB}
+.hero-searchbar{background:#fff;border:1px solid #E7E7EF;color:#55565F;box-shadow:var(--shadow-card);border-radius:16px}
+.hero-searchbar:hover{border-color:#6366F1}
+.hero-searchbar .mag{color:#4F46E5}
+.hero-searchbar .cursor{background:#4F46E5}
+.hero-searches p{color:#9A9AA5;font-family:inherit;letter-spacing:.13em}
+.search-pills a{color:#3F3F46;border:1px solid #E7E7EF;background:#fff;transform:none}
+.search-pills a:nth-child(odd),.search-pills a:nth-child(even){transform:none}
+.search-pills a:hover{border-color:#6366F1;color:#4338CA;background:#F5F5FF}
+.player{transform:none}
+.player-frame{border-radius:24px;border:1px solid rgba(16,16,20,.08);box-shadow:0 30px 60px rgba(16,16,26,.28)}
+.player figcaption b{color:#C4B5FD}
+.float-chip{box-shadow:0 14px 34px rgba(16,24,40,.18);border:1px solid #F0F0F5;font-family:inherit}
+.tl-clip.c1{background:#4F46E5}.tl-clip.c2{background:#7C3AED}.tl-clip.c3{background:#06B6D4}.tl-clip.c4{background:#C026D3}
+.hero-facts{gap:14px;margin-top:48px;border:0;background:none}
+.hero-facts div{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow-card);padding:17px 18px}
+.hero-facts div:first-child{border-left:1px solid var(--line)}
+.hero-facts div:nth-child(3),.hero-facts div:nth-child(4){border-top:1px solid var(--line)}
+.hero-facts strong{color:var(--ink);font-family:inherit}
+.hero-facts strong span{color:#4F46E5}
+.hero-facts small{color:var(--muted)}
+.tool-strip{border-top:1px solid var(--line)}
+.tool-strip span{color:#8A8A96;font-family:inherit;font-weight:600;opacity:1}
+.tool-strip span:hover{color:var(--ink)}
+.tool-strip small{color:#A5A5AF;font-family:inherit}
+
+/* Earn strip + FREE pill */
+.earn-strip{background:linear-gradient(92deg,#EEF0FF,#F6F1FF);border:1px solid #E1E4FB;border-radius:20px;box-shadow:var(--shadow-card);padding:18px 22px}
+.earn-strip h2{color:var(--ink)}
+.earn-links a{background:#fff;color:#4338CA;border:1px solid #E1E4FB;border-radius:999px;box-shadow:0 4px 14px rgba(16,24,40,.06);font-weight:700}
+.earn-links a:hover{background:#4F46E5;color:#fff;border-color:#4F46E5}
+.free-pill{background:#E7F8EF;color:#067647;border:1px solid #ABEFC6;border-radius:999px;box-shadow:none}
+
+/* Trending bar */
+.trend-bar{background:#fff;border-bottom:1px solid var(--line)}
+.trend-label{background:#101014;color:#fff;font-family:inherit;box-shadow:none;border:0;transform:none}
+.trend-label::before{background:#818CF8}
+.trend-list a{color:var(--ink);border-bottom:0}
+.trend-list a:hover{color:#4338CA}
+.trend-list li b{color:#4F46E5;background:none;border:0;font-family:inherit;transform:none}
+
+/* Sections */
+section.block{padding:76px 0;border-top:0}
+section.block#worldwide,section.block#prompt-builder,section.block#compare,section.block#about{background:#F1F1F6}
+.sec-label{color:#4338CA;font-family:inherit;letter-spacing:.12em;background:none;border:0;box-shadow:none;transform:none;padding:0}
+.sec-label::before{background:var(--grad)}
+.chip{font-family:inherit;border:1.5px solid #E4E4EA;font-weight:600;box-shadow:none}
+.chip:hover{border-color:#B9BCE0;color:var(--ink);background:#fff}
+.chip[aria-pressed="true"]{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 8px 20px rgba(79,70,229,.28)}
+.tool-search input{border:1.5px solid #E4E4EA;font-weight:500;box-shadow:none}
+.tool-search input:focus{outline:3px solid rgba(79,70,229,.25);outline-offset:1px;border-color:#6366F1}
+.no-results{border:1.5px dashed #D8D8E2;box-shadow:none}
+
+/* Worldwide cards */
+.global-card{border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow-card);padding:26px;transition:transform .18s ease,box-shadow .18s ease}
+.global-card::before{background:var(--grad);height:4px}
+.global-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lift)}
+.global-card:nth-child(2),.global-card:nth-child(3){transform:none;background:var(--surface)}
+.global-card:nth-child(2):hover,.global-card:nth-child(3):hover{transform:translateY(-5px)}
+.global-card .flag{background:#EEF0FF;color:#4338CA;border:0;font-family:inherit;letter-spacing:.08em}
+.lang-row span{border:1px solid var(--line);font-weight:600}
+.lang-row span:first-child{background:#101014;color:#fff;border-color:#101014}
+.lang-row span:nth-child(3n){background:var(--surface);color:var(--ink)}
+
+/* Tool cards — image-top banner cards */
+.tools-grid{gap:22px}
+.tool-card{padding:0;gap:0;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow-card);background:var(--surface)}
+.tool-card::before{content:none}
+.tool-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lift)}
+.tool-top{background:linear-gradient(120deg,#4F46E5,#7C3AED);padding:24px 22px;min-height:118px;align-items:center;gap:14px}
+.tool-card[data-cat="editor"] .tool-top{background:linear-gradient(120deg,#0891B2,#4F46E5)}
+.tool-card[data-cat="voice"] .tool-top{background:linear-gradient(120deg,#7C3AED,#C026D3)}
+.tool-mark{width:54px;height:54px;border-radius:16px;background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.35);font-size:1.35rem;font-family:inherit;transform:none}
+.tool-card[data-cat="editor"] .tool-mark,.tool-card[data-cat="voice"] .tool-mark{background:rgba(255,255,255,.18);color:#fff}
+.tool-top h3{color:#fff}
+.tool-cat{color:rgba(255,255,255,.78);font-family:inherit;letter-spacing:.08em}
+.tool-badge{top:14px;right:14px;background:#fff;color:var(--ink);box-shadow:0 6px 16px rgba(16,24,40,.18);border:0;font-family:inherit;transform:none;z-index:2}
+.tool-badge.hot{background:#fff;color:#4338CA}
+.tool-card>p{padding:18px 22px 0}
+.tool-meta{margin:14px 22px;border-top:1px solid var(--line)}
+.tool-meta dt{font-weight:500}
+.tool-link{margin:auto 22px 22px;padding:10px 18px;align-self:flex-start;background:#EEF0FF;color:#4338CA;border-radius:999px;font-family:inherit;font-size:.92rem;font-weight:700;min-height:40px;text-decoration:none}
+.tool-link:hover{background:#4F46E5;color:#fff;text-decoration:none}
+
+/* Article / guide cards — gradient cover on top */
+.articles-grid{gap:22px}
+.article-card{padding:0;gap:0;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow-card);background:#fff}
+.article-card::before{content:none}
+.article-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lift)}
+.card-cover{display:flex;align-items:flex-end;height:118px;padding:14px 18px;position:relative;overflow:hidden;flex:none;background:linear-gradient(120deg,#4F46E5,#7C3AED)}
+.card-cover::after{content:"";position:absolute;width:190px;height:190px;border-radius:50%;right:-60px;top:-90px;background:rgba(255,255,255,.14)}
+.card-cover .cv-letter{font-size:2.6rem;font-weight:800;color:rgba(255,255,255,.92);line-height:1;letter-spacing:-.02em;position:relative;z-index:1}
+.cv1{background:linear-gradient(120deg,#4F46E5,#7C3AED)}
+.cv2{background:linear-gradient(120deg,#2563EB,#06B6D4)}
+.cv3{background:linear-gradient(120deg,#7C3AED,#C026D3)}
+.cv4{background:linear-gradient(120deg,#4F46E5,#06B6D4)}
+.cv5{background:linear-gradient(120deg,#6D28D9,#2563EB)}
+.cv6{background:linear-gradient(120deg,#4338CA,#7C3AED)}
+.article-card.tool .card-cover{background:linear-gradient(120deg,#0E9F6E,#2BC98A)}
+.article-card>.article-tag{margin:16px 22px 0}
+.article-card>.free-pill{align-self:flex-start;margin:8px 22px 0}
+.article-card>h3{margin:10px 22px 0;font-size:1.16rem}
+.article-card>p{margin:8px 22px 16px}
+.article-tag{color:#4338CA;font-family:inherit;letter-spacing:.09em}
+.article-card.tool .article-tag{color:#067647}
+.article-card .go{margin:auto 22px 22px;padding:10px 18px;align-self:flex-start;background:#EEF0FF;color:#4338CA;border-radius:999px;font-family:inherit;font-size:.92rem;font-weight:700;display:inline-flex;align-items:center;gap:6px}
+.article-card.tool .go{background:#E7F8EF;color:#067647}
+.article-card:hover .go{background:#4F46E5;color:#fff;text-decoration:none}
+.article-card.tool:hover .go{background:#0E9F6E;color:#fff}
+
+/* Tutorial accordions */
+.article{border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow-card)}
+.article:hover{border-color:#C7CBF5}
+.article-num{background:var(--grad);border:0;border-radius:12px;font-family:inherit;transform:none}
+.article:nth-child(odd) .article-num{background:var(--grad)}
+.article-toggle{background:#EEF0FF;color:#4338CA;font-family:inherit}
+.article-head:hover{background:#FAFAFF}
+.article-body img{border:0;border-radius:16px;box-shadow:var(--shadow-card)}
+.article-body .callout{border:1px solid var(--line);border-left:4px solid #7C3AED;background:var(--surface-2);box-shadow:none}
+
+/* Prompt builder console — dark product panel, indigo accents */
+.console{border:1px solid #262633;border-radius:24px;box-shadow:0 30px 60px rgba(16,16,26,.25)}
+.console-bar .rec{color:#A5B4FC}
+.pb-field label{color:#A5B4FC;font-family:inherit}
+.pb-output{border:1px solid var(--console-line);border-left:4px solid #6366F1}
+.btn-light{background:var(--grad);color:#fff;box-shadow:0 10px 24px rgba(79,70,229,.35);border-color:transparent}
+.btn-light:hover{background:linear-gradient(120deg,#4338CA,#6D28D9)}
+.btn-outline-light:hover{border-color:#A5B4FC;color:#A5B4FC;box-shadow:none}
+.pb-status{color:#A5B4FC}
+.pb-field select:focus,.pb-field input:focus{border-color:#818CF8}
+
+/* Workflow steps */
+.steps::before{background:repeating-linear-gradient(90deg,#6366F1 0 10px,transparent 10px 18px);opacity:.4}
+.step{border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow-card)}
+.step .num{background:var(--grad);color:#fff;font-family:inherit;border:4px solid var(--bg)}
+.steps .step:nth-child(2) .num,.steps .step:nth-child(3) .num,.steps .step:nth-child(4) .num{background:var(--grad);color:#fff}
+
+/* Compare + FAQ + forms */
+.compare-wrap{border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow-card)}
+table.compare thead th{background:#1E1B4B;color:#fff;font-family:inherit;border-bottom:0}
+table.compare tbody tr+tr{border-top:1px solid var(--line)}
+table.compare tbody tr:hover{background:#F7F7FF}
+table.compare td:first-child{font-family:inherit}
+.faq summary{font-family:inherit}
+.faq summary::after{background:var(--grad);color:#fff;border:0}
+.faq details[open ] summary::after{background:#101014;color:#fff}
+.faq details{border-bottom:1px solid var(--line)}
+.contact-form select,.contact-form textarea{border:1.5px solid #E4E4EA}
+.contact-form select:focus,.contact-form textarea:focus{outline:3px solid rgba(79,70,229,.25);outline-offset:1px;border-color:#6366F1}
+.form-status{color:#067647}
+
+/* Live demo — stays a dark video panel; accents shifted to indigo family */
+#live-demo .demo-kicker{color:#6D5DF6;border-color:rgba(109,93,246,.4);background:rgba(109,93,246,.07)}
+#live-demo .demo-player{border-radius:24px;box-shadow:0 30px 60px rgba(16,16,26,.30)}
+#live-demo .demo-label{background:#C4B5FD;color:#17122B}
+#live-demo .demo-tc{color:#C4B5FD}
+#live-demo .demo-caret{background:#8B7CF6}
+#live-demo .demo-progress-fill{background:linear-gradient(90deg,#6D5DF6,#C4B5FD)}
+#live-demo .demo-caption.hot{color:#A78BFA}
+#live-demo .demo-timeline span:nth-child(1){background:#6D5DF6}
+#live-demo .demo-timeline span:nth-child(2){background:#8B7CF6}
+#live-demo .demo-timeline span:nth-child(3){background:#06B6D4}
+#live-demo .demo-timeline span:nth-child(4){background:#C026D3}
+#live-demo .demo-steps .demo-ready{background:#C4B5FD;color:#17122B}
+
+/* Final CTA — indigo gradient band */
+.cta-band{background:linear-gradient(120deg,#4F46E5,#7C3AED);color:#fff;padding:60px 0;border-top:0;border-bottom:0}
+.cta-band::before{background:radial-gradient(circle,rgba(255,255,255,.22),transparent 65%)}
+.cta-band h2{color:#fff}
+.cta-band h2 em{font-style:normal;background:rgba(255,255,255,.2);background-clip:border-box;-webkit-background-clip:border-box;color:#fff;-webkit-text-fill-color:#fff;padding:0 .18em;border-radius:8px;display:inline-block;transform:none}
+.cta-band p{color:rgba(255,255,255,.85)}
+.cta-band .btn-primary{background:#fff;color:#4338CA;box-shadow:0 12px 28px rgba(16,16,40,.25)}
+.cta-band .btn-primary:hover{background:#EEF0FF;color:#4338CA}
+.cta-band .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.55);box-shadow:none}
+.cta-band .btn-ghost:hover{background:rgba(255,255,255,.12)}
+
+/* Footer */
+footer.site{background:#fff;border-top:1px solid var(--line)}
+.footer-grid nav a:hover{color:#4338CA}
+
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:1fr}
+  .player{max-width:560px}
+}
+@media (max-width:600px){
+  header.site{top:0;padding:0}
+  .site-inner{border-radius:0;padding:10px 14px}
+  nav.main{margin-left:0}
+  .hero{margin-top:0;padding:44px 0 48px}
+  .hero h1 .pill-img{display:none}
+  .hero-grid{padding-top:0;gap:40px}
+  .player{transform:none}
+  .float-chip{display:none}
+  .console{box-shadow:0 20px 44px rgba(10,10,16,.3)}
+  .ticker{transform:none;margin:0;box-shadow:none}
+}
+</style>
   </head>
   <body>
     <header class="site">
@@ -1441,184 +1711,184 @@ section.block#worldwide,section.block#prompt-builder,section.block#compare,secti
             <p>Full-length articles on the AICreatorLab site — the exact fixes and workflows behind the Shorts and faceless channels we produce. Each one opens as its own page.</p>
           </div>
           <div class="articles-grid">
-            <a class="article-card" href="/how-to-make-youtube-short-without-showing-face/">
+            <a class="article-card" href="/how-to-make-youtube-short-without-showing-face/"><span class="card-cover cv1" aria-hidden="true"><span class="cv-letter">H</span></span>
               <span class="article-tag">Faceless Shorts</span>
               <h3>How to Make a YouTube Short Without Showing Your Face</h3>
               <p>The complete faceless workflow — one reference image, image-to-video clips, an AI voice and burned-in captions. No camera, no face on screen.</p>
               <span class="go">Read article &rarr;</span>
             </a>
-            <a class="article-card" href="/ai-video-character-face-changing-fix/">
+            <a class="article-card" href="/ai-video-character-face-changing-fix/"><span class="card-cover cv2" aria-hidden="true"><span class="cv-letter">A</span></span>
               <span class="article-tag">Character consistency</span>
               <h3>AI Video Character Keeps Changing Face? How to Fix It</h3>
               <p>Why your character drifts between clips, and the reference-image workflow that locks the same face and outfit into every single shot.</p>
               <span class="go">Read article &rarr;</span>
             </a>
-            <a class="article-card" href="/turn-long-video-into-shorts/">
+            <a class="article-card" href="/turn-long-video-into-shorts/"><span class="card-cover cv3" aria-hidden="true"><span class="cv-letter">H</span></span>
               <span class="article-tag">Repurposing</span>
               <h3>How to Turn One Long Video Into 5 Shorts</h3>
               <p>One recording, five publishable Shorts: how to find the beats worth cutting, and how to title each clip around its own payoff.</p>
               <span class="go">Read article &rarr;</span>
             </a>
-            <a class="article-card" href="/youtube-shorts-stuck-low-views-wrong-file/">
+            <a class="article-card" href="/youtube-shorts-stuck-low-views-wrong-file/"><span class="card-cover cv4" aria-hidden="true"><span class="cv-letter">Y</span></span>
               <span class="article-tag">Troubleshooting</span>
               <h3>YouTube Shorts Stuck at Low Views? Check This One Mistake</h3>
               <p>Uploading the wrong file version can quietly cap a Short&rsquo;s reach. The one check to make before every upload goes live.</p>
               <span class="go">Read article &rarr;</span>
             </a>
-            <a class="article-card" href="/smooth-video-to-48fps-ffmpeg/">
+            <a class="article-card" href="/smooth-video-to-48fps-ffmpeg/"><span class="card-cover cv5" aria-hidden="true"><span class="cv-letter">H</span></span>
               <span class="article-tag">Free workflow</span>
               <h3>How to Smooth a Video to 48fps for Free</h3>
               <p>Frame interpolation with FFmpeg, step by step — the free workflow that makes AI clips move like real, fluid footage.</p>
               <span class="go">Read article &rarr;</span>
             </a>
-            <a class="article-card" href="/youtube-shorts-script-hook-3-seconds/">
+            <a class="article-card" href="/youtube-shorts-script-hook-3-seconds/"><span class="card-cover cv6" aria-hidden="true"><span class="cv-letter">H</span></span>
               <span class="article-tag">Scriptwriting</span>
               <h3>How to Write a YouTube Shorts Script That Hooks in the First 3 Seconds</h3>
               <p>A hook-first script structure — the opening line, the escalation and the payoff — written before you generate a single clip.</p>
               <span class="go">Read article &rarr;</span>
             </a>
-            <a class="article-card" href="/best-ai-voice-generator-horror-stories/">
+            <a class="article-card" href="/best-ai-voice-generator-horror-stories/"><span class="card-cover cv1" aria-hidden="true"><span class="cv-letter">B</span></span>
               <span class="article-tag">AI voice · Horror</span>
               <h3>Best AI Voice Generator for Horror Story Channels</h3>
               <p>Which AI voices actually sound scary — pacing, whisper control and narration settings that keep horror listeners watching to the end.</p>
               <span class="go">Read article &rarr;</span>
             </a>
-            <a class="article-card" href="/gta-6-clipping-guide/">
+            <a class="article-card" href="/gta-6-clipping-guide/"><span class="card-cover cv2" aria-hidden="true"><span class="cv-letter">G</span></span>
               <span class="article-tag">GTA 6 · Clipping</span>
               <h3>GTA 6 Clipping Guide — Viral Shorts Without Stealing Footage</h3>
               <p>Ride the clipping trend the safe way: recreate viral GTA 6 moments as your own original footage instead of re-uploading someone else&rsquo;s clips.</p>
               <span class="go">Read article &rarr;</span>
             </a>
-            <a class="article-card" href="/ai-video-prompt-examples/">
+            <a class="article-card" href="/ai-video-prompt-examples/"><span class="card-cover cv3" aria-hidden="true"><span class="cv-letter">A</span></span>
               <span class="article-tag">Prompts · Library</span>
               <h3>AI Video Prompt Examples That Actually Work</h3>
               <p>12 copy-paste prompts grouped by job — product shots, characters, horror mood and sports action — each with a note on why it works.</p>
               <span class="go">Read article &rarr;</span>
             </a>
-            <a class="article-card" href="/ai-video-generator-for-instagram-reels/">
+            <a class="article-card" href="/ai-video-generator-for-instagram-reels/"><span class="card-cover cv4" aria-hidden="true"><span class="cv-letter">B</span></span>
               <span class="article-tag">Reels · 9:16</span>
               <h3>Best AI Video Generator for Instagram Reels (2026)</h3>
               <p>The 9:16 workflow compared — Runway, Kling, Pika, Luma and CapCut — plus the hook and caption rules Reels actually reward.</p>
               <span class="go">Read article &rarr;</span>
             </a>
-            <a class="article-card" href="/how-to-make-money-with-ai-videos/">
+            <a class="article-card" href="/how-to-make-money-with-ai-videos/"><span class="card-cover cv5" aria-hidden="true"><span class="cv-letter">H</span></span>
               <span class="article-tag">Money · Honest guide</span>
               <h3>How to Make Money With AI Videos: 5 Real Routes</h3>
               <p>Faceless channels, freelance Shorts editing, digital products, stock footage and AdSense websites — honest timelines, no income hype.</p>
               <span class="go">Read article &rarr;</span>
             </a>
-            <a class="article-card" href="/shorts-hook-generator/">
+            <a class="article-card" href="/shorts-hook-generator/"><span class="card-cover cv6" aria-hidden="true"><span class="cv-letter">S</span></span>
               <span class="article-tag">Free tool · Hooks</span>
               <span class="free-pill">FREE</span>
               <h3>Shorts Hook Generator — Free</h3>
               <p>Pick a niche, type a topic, get 10 first-3-seconds hook lines that hold viewers. Free, no sign-up.</p>
-              <span class="go">Open tool &rarr;</span>
+              <span class="go">Try free &rarr;</span>
             </a>
-            <a class="article-card" href="/youtube-title-generator/">
+            <a class="article-card" href="/youtube-title-generator/"><span class="card-cover cv1" aria-hidden="true"><span class="cv-letter">Y</span></span>
               <span class="article-tag">Free tool · Titles</span>
               <span class="free-pill">FREE</span>
               <h3>YouTube Title Generator — Free</h3>
               <p>10 title options per topic with character counts and a strength score. Free, no sign-up.</p>
-              <span class="go">Open tool &rarr;</span>
+              <span class="go">Try free &rarr;</span>
             </a>
-            <a class="article-card" href="/free-ai-tools-for-video-creators/">
+            <a class="article-card" href="/free-ai-tools-for-video-creators/"><span class="card-cover cv2" aria-hidden="true"><span class="cv-letter">F</span></span>
               <span class="article-tag">Free tools · Honest list</span>
               <h3>Free AI Tools for Video Creators (2026)</h3>
               <p>The honest list by job — generation, voice, editing, thumbnails — with what "free" really means for each.</p>
               <span class="go">Read article &rarr;</span>
             </a>
-            <a class="article-card" href="/how-to-make-viral-ai-videos-youtube-shorts/">
+            <a class="article-card" href="/how-to-make-viral-ai-videos-youtube-shorts/"><span class="card-cover cv3" aria-hidden="true"><span class="cv-letter">H</span></span>
               <span class="article-tag">Viral · Shorts</span>
               <h3>How to Make Viral AI Videos for YouTube Shorts</h3>
               <p>What actually works in 2026: the 2-second hook, one big question, re-hooks, a late payoff and a loop ending — no guarantees, just the real checklist.</p>
               <span class="go">Read article &rarr;</span>
             </a>
-            <a class="article-card" href="/ai-thumbnail-maker-vs-manual-design/">
+            <a class="article-card" href="/ai-thumbnail-maker-vs-manual-design/"><span class="card-cover cv4" aria-hidden="true"><span class="cv-letter">A</span></span>
               <span class="article-tag">Thumbnails</span>
               <h3>AI Thumbnail Maker vs Manual Design</h3>
               <p>Speed vs control: when an AI thumbnail maker is enough, when manual design wins the click, and how to combine both in one workflow.</p>
               <span class="go">Read article &rarr;</span>
             </a>
-            <a class="article-card" href="/youtube-rpm-calculator-guide/">
+            <a class="article-card" href="/youtube-rpm-calculator-guide/"><span class="card-cover cv5" aria-hidden="true"><span class="cv-letter">H</span></span>
               <span class="article-tag">Monetization · RPM</span>
               <h3>How Much Do 1,000 YouTube Views Actually Pay?</h3>
               <p>RPM explained with real math — what 1,000 views pay in different niches, and why two channels with the same views earn very different money.</p>
               <span class="go">Read article &rarr;</span>
             </a>
-            <a class="article-card" href="/best-ai-tools-faceless-youtube-channels/">
+            <a class="article-card" href="/best-ai-tools-faceless-youtube-channels/"><span class="card-cover cv6" aria-hidden="true"><span class="cv-letter">B</span></span>
               <span class="article-tag">Faceless channels</span>
               <h3>Best AI Tools for Faceless YouTube Channels</h3>
               <p>The full faceless stack in one place — video generation, voice, editing and thumbnails — picked for channels that never show a face.</p>
               <span class="go">Read article &rarr;</span>
             </a>
-            <a class="article-card" href="/runway-vs-kling-vs-pika-shorts/">
+            <a class="article-card" href="/runway-vs-kling-vs-pika-shorts/"><span class="card-cover cv1" aria-hidden="true"><span class="cv-letter">R</span></span>
               <span class="article-tag">Tool comparison</span>
               <h3>Runway vs Kling vs Pika for Shorts</h3>
               <p>Three generators, one job: vertical Shorts. Motion quality, character consistency, free plans and cost per finished clip, compared head to head.</p>
               <span class="go">Read article &rarr;</span>
             </a>
-            <a class="article-card" href="/how-to-add-captions-shorts-match-voice/">
+            <a class="article-card" href="/how-to-add-captions-shorts-match-voice/"><span class="card-cover cv2" aria-hidden="true"><span class="cv-letter">H</span></span>
               <span class="article-tag">Captions · Editing</span>
               <h3>How to Add Captions to Shorts That Actually Match the Voice</h3>
               <p>Captions that lag behind the narration lose viewers. How to sync every word to the voice — timing, styling and the fixes for auto-caption drift.</p>
               <span class="go">Read article &rarr;</span>
             </a>
-            <a class="article-card" href="/best-free-ai-video-generator-youtube-shorts/">
+            <a class="article-card" href="/best-free-ai-video-generator-youtube-shorts/"><span class="card-cover cv3" aria-hidden="true"><span class="cv-letter">B</span></span>
               <span class="article-tag">Free tools · Shorts</span>
               <h3>Best Free AI Video Generator (No Watermark) for Shorts</h3>
               <p>Every genuinely free generator, tested for vertical Shorts — watermarks, credit limits and motion quality, so you know which free tier is worth your time.</p>
               <span class="go">Read article &rarr;</span>
             </a>
-            <a class="article-card" href="/how-much-ai-video-costs-per-minute/">
+            <a class="article-card" href="/how-much-ai-video-costs-per-minute/"><span class="card-cover cv4" aria-hidden="true"><span class="cv-letter">H</span></span>
               <span class="article-tag">Costs · Planning</span>
               <h3>How Much Does AI Video Cost Per Minute?</h3>
               <p>The real per-minute math behind AI video — credits, retries and failed generations included — so you can budget a channel before you spend anything.</p>
               <span class="go">Read article &rarr;</span>
             </a>
-            <a class="article-card" href="/faceless-youtube-channel-niches-ranked-rpm/">
+            <a class="article-card" href="/faceless-youtube-channel-niches-ranked-rpm/"><span class="card-cover cv5" aria-hidden="true"><span class="cv-letter">F</span></span>
               <span class="article-tag">Faceless channels · RPM</span>
               <h3>Faceless YouTube Channel Ideas &amp; Niches Ranked by RPM</h3>
               <p>Not all faceless niches pay the same. The niches ranked by what they actually earn per thousand views — and which ones AI video can realistically produce.</p>
               <span class="go">Read article &rarr;</span>
             </a>
-            <a class="article-card" href="/capcut-ai-vs-dedicated-ai-generators-shorts/">
+            <a class="article-card" href="/capcut-ai-vs-dedicated-ai-generators-shorts/"><span class="card-cover cv6" aria-hidden="true"><span class="cv-letter">C</span></span>
               <span class="article-tag">Tool comparison</span>
               <h3>CapCut AI vs Dedicated AI Generators for Shorts</h3>
               <p>CapCut&rsquo;s built-in AI is free and fast — but when does a dedicated generator like Runway or Kling actually beat it? A head-to-head for Shorts creators.</p>
               <span class="go">Read article &rarr;</span>
             </a>
-            <a class="article-card" href="/best-ai-christmas-video-templates-creators/">
+            <a class="article-card" href="/best-ai-christmas-video-templates-creators/"><span class="card-cover cv1" aria-hidden="true"><span class="cv-letter">B</span></span>
               <span class="article-tag">Seasonal · Templates</span>
               <h3>Best AI Christmas Video Templates for Creators</h3>
               <p>Christmas is the biggest Shorts season of the year. The AI templates worth using for festive videos — greetings, countdowns and seasonal channel content.</p>
               <span class="go">Read article &rarr;</span>
             </a>
-            <a class="article-card" href="/how-to-start-faceless-youtube-channel-2026/">
+            <a class="article-card" href="/how-to-start-faceless-youtube-channel-2026/"><span class="card-cover cv2" aria-hidden="true"><span class="cv-letter">H</span></span>
               <span class="article-tag">Faceless channels · Start here</span>
               <h3>How to Start a Faceless YouTube Channel in 2026</h3>
               <p>From niche and tools to your first upload and monetization rules — the complete 2026 roadmap for launching a channel that never shows a face.</p>
               <span class="go">Read article &rarr;</span>
             </a>
-            <a class="article-card tool" href="/adsense-earnings-calculator/">
+            <a class="article-card tool" href="/adsense-earnings-calculator/"><span class="card-cover cv3" aria-hidden="true"><span class="cv-letter">A</span></span>
               <span class="article-tag">Free tool</span>
               <span class="free-pill">FREE</span>
               <h3>AdSense Earnings Calculator</h3>
               <p>Estimate what your traffic could earn: enter your pageviews and RPM to see daily, monthly and yearly AdSense revenue.</p>
               <span class="go">Open the calculator &rarr;</span>
             </a>
-            <a class="article-card" href="/how-to-make-ai-videos-free-google-flow/">
+            <a class="article-card" href="/how-to-make-ai-videos-free-google-flow/"><span class="card-cover cv4" aria-hidden="true"><span class="cv-letter">H</span></span>
               <span class="article-tag">Free guide · Google Flow</span>
               <h3>How to Make AI Videos Free With Google Flow (50 Credits a Day, No Subscription)</h3>
               <p>Google Flow gives free accounts 50 credits a day. Here is the shot-by-shot workflow that turns them into one finished Short a day — plus the honest limits of the free tier.</p>
               <span class="go">Read article &rarr;</span>
             </a>
-            <a class="article-card" href="/kling-vs-veo-vs-seedance/">
+            <a class="article-card" href="/kling-vs-veo-vs-seedance/"><span class="card-cover cv5" aria-hidden="true"><span class="cv-letter">K</span></span>
               <span class="article-tag">Comparison · December 2026</span>
               <h3>Kling 4.0 vs Veo 3.1 vs Seedance 2.5: Which AI Video Generator Should Creators Use?</h3>
               <p>Clip length, dialogue and lip-sync, character consistency and the real cost per finished Short — the three December 2026 heavyweights compared job by job, not by hype.</p>
               <span class="go">Read article &rarr;</span>
             </a>
-            <a class="article-card" href="/ai-ugc-ads-make-and-sell/">
+            <a class="article-card" href="/ai-ugc-ads-make-and-sell/"><span class="card-cover cv6" aria-hidden="true"><span class="cv-letter">A</span></span>
               <span class="article-tag">Make money · UGC ads</span>
               <h3>AI UGC Ads: How to Make Them, What to Charge, and the Legal Line</h3>
               <p>The brief-to-delivery workflow, the pricing creators report charging ($50–$150 per video, retainers $500–$1,500/mo), and the FTC line on fake testimonials you cannot cross.</p>
