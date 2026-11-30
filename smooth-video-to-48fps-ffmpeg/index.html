@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to Smooth a Video to 48fps for Free (The ffmpeg Workflow Creators Actually Use) | AICreatorLab</title>
+<meta name="description" content="Jerky, uneven AI video? Interpolate it to a buttery constant 48fps with one free ffmpeg command — the exact settings, the crash-proof method for long files, and when NOT to use it.">
+<style>
+  body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#0f1115;color:#e8eaf0;line-height:1.7}
+  header{border-bottom:1px solid #262b36;padding:16px 20px}
+  header a{color:#e8eaf0;text-decoration:none;font-weight:800;font-size:19px}
+  header a span{color:#6ea8fe}
+  .wrap{max-width:760px;margin:0 auto;padding:28px 20px 64px}
+  h1{font-size:30px;line-height:1.25;margin:6px 0 22px}
+  h2{font-size:22px;margin:34px 0 10px}
+  h3{font-size:18px;margin:26px 0 8px}
+  p,li{font-size:16.5px;color:#d5d9e2}
+  a{color:#6ea8fe}
+  code{background:#171a21;border:1px solid #262b36;border-radius:6px;padding:1px 6px;font-size:14.5px}
+  pre{background:#171a21;border:1px solid #262b36;border-radius:10px;padding:14px;overflow-x:auto}
+  pre code{border:none;background:none;padding:0}
+  table{border-collapse:collapse;width:100%;margin:16px 0}
+  th,td{border:1px solid #262b36;padding:8px 10px;text-align:left;font-size:15px}
+  blockquote{border-left:3px solid #6ea8fe;margin:16px 0;padding:4px 16px;color:#c8cede;background:#171a21}
+  hr{border:none;border-top:1px solid #262b36;margin:30px 0}
+  footer{border-top:1px solid #262b36;padding:20px;text-align:center;color:#9aa3b2;font-size:14px}
+</style>
+</head>
+<body>
+<header><a href="/">AI<span>Creator</span>Lab</a></header>
+<div class="wrap">
+<h1>How to Smooth a Video to 48fps for Free (The ffmpeg Workflow Creators Actually Use)</h1>
+<p>If your AI-generated videos look "almost real but somehow cheap," check the frame rate before you touch anything else. Generated clips often come out at uneven or low frame rates, and that subtle judder is one of the biggest reasons footage reads as artificial. The fix used in professional faceless-channel production is frame interpolation to a <strong>constant 48fps</strong> — and it is completely free with ffmpeg.</p>
+<h2>What you need</h2>
+<ul>
+<li><strong>ffmpeg</strong> (free, Windows/Mac/Linux — <code>ffmpeg -version</code> in a terminal confirms it is installed)</li>
+<li>Your finished video file (interpolate the <em>final edit</em>, not the raw clips — one pass, no wasted hours)</li>
+</ul>
+<h2>The one command that does it</h2>
+<pre><code class="language-bash">ffmpeg -i input.mp4 -vf &quot;minterpolate=fps=48:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1&quot; -c:v libx264 -crf 18 -preset medium -c:a copy output_48fps.mp4
+</code></pre>
+<p>What each part means:</p>
+<ul>
+<li><code>minterpolate=fps=48</code> — the motion-interpolation filter, targeting 48 frames per second</li>
+<li><code>mi_mode=mci</code> — motion-compensated interpolation (the high-quality mode; this is the setting that matters most)</li>
+<li><code>mc_mode=aobmc</code> + <code>me_mode=bidir</code> — overlapped-block motion compensation with bidirectional estimation: smoother edges on fast movement</li>
+<li><code>vsbmc=1</code> — variable-size block matching, better handling of complex motion</li>
+<li><code>-crf 18</code> — near-lossless quality. Use 19–20 for a smaller upload file; avoid going above 23 or you will soften the detail you just paid for in generation</li>
+<li><code>-c:a copy</code> — audio passes through untouched</li>
+</ul>
+<h2>The crash-proof method for long videos (learned the hard way)</h2>
+<p>Interpolating a 5-minute video can take well over an hour of CPU time, and computers sleep, updates reboot, processes get killed. If ffmpeg is writing an <strong>MP4</strong> when it dies, the file is usually unrecoverable — an MP4 without its finishing index is a brick.</p>
+<p>The fix: <strong>encode to MKV first, then remux.</strong></p>
+<pre><code class="language-bash"># Step 1: interpolate into an MKV (survives interruptions far better)
+ffmpeg -i input.mp4 -vf &quot;minterpolate=fps=48:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1&quot; -c:v libx264 -crf 18 -preset medium -c:a copy smooth.mkv
+
+# Step 2: remux to MP4 (takes seconds, no re-encoding)
+ffmpeg -i smooth.mkv -c copy smooth_48fps.mp4
+</code></pre>
+<p>For a 40-second Short the direct MP4 route is fine. For anything minutes long, MKV-first has saved us more than once.</p>
+<h2>Verify before you upload (30 seconds)</h2>
+<pre><code class="language-bash">ffprobe -v error -show_entries stream=width,height,r_frame_rate -show_entries format=duration output_48fps.mp4
+</code></pre>
+<p>Confirm: <code>r_frame_rate=48/1</code>, dimensions unchanged, duration matches the original within a fraction of a second. If the frame rate says 24 or 30, the filter did not run — check for typos in the filter string before re-encoding.</p>
+<h2>When NOT to interpolate</h2>
+<ul>
+<li><strong>Already-smooth footage.</strong> Real camera footage at a constant 24/30fps does not need it; interpolation invents frames and can add a "soap opera" feel.</li>
+<li><strong>Very fast, chaotic motion</strong> (explosions, whip-pans) can produce warping artifacts around edges. Spot-check the busiest 5 seconds before committing to a full encode.</li>
+<li><strong>Before editing.</strong> Always interpolate the final assembled video, once — interpolating every raw clip multiplies your processing time for nothing.</li>
+</ul>
+<h2>Why 48fps specifically?</h2>
+<p>It doubles the common 24fps generation rate cleanly, plays back smoothly on every platform, and YouTube accepts it without complaint. 60fps works too, but file sizes grow and the visible gain over 48 is small for this kind of content. In our production, every delivered Short and match video goes out at 48fps — it is a standing quality rule, not an optional polish, because viewers consistently rate the smooth version as "more real" without knowing why.</p>
+<p>Smoothness is invisible when it is there and obvious when it is not. That is exactly why it works.</p>
+<hr />
+<p><strong>Next reads:</strong>
+- AI Video Character Keeps Changing Face? How to Fix It → /ai-video-character-face-changing-fix/
+- How to Make a YouTube Short Without Showing Your Face → /how-to-make-youtube-short-without-showing-face/
+- YouTube Shorts Stuck at Low Views? Check This Mistake → /youtube-shorts-stuck-low-views-wrong-file/</p>
+<p><em>Last updated: 29 November 2026 · Commands tested in AICreatorLab's production pipeline (ffmpeg, libx264).</em></p>
+</div>
+<footer>© 2026 AICreatorLab — AI video tools, prompts &amp; workflows for creators worldwide. <a href="/">Back to home</a></footer>
+</body>
+</html>

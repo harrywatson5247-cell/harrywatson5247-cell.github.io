@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AdSense Earnings Calculator — Estimate Website Revenue by Niche | AICreatorLab</title>
+<meta name="description" content="Free AdSense earnings calculator: pick your niche and monthly pageviews to estimate monthly and yearly revenue using 2026 US-traffic RPM benchmarks.">
+<style>
+  body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#0f1115;color:#e8eaf0}
+  .wrap{max-width:720px;margin:0 auto;padding:32px 20px 56px}
+  h1{font-size:28px;margin:0 0 8px}
+  p.sub{color:#9aa3b2;margin:0 0 28px;line-height:1.5}
+  .card{background:#171a21;border:1px solid #262b36;border-radius:14px;padding:24px}
+  label{display:block;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#9aa3b2;margin:18px 0 8px}
+  label:first-child{margin-top:0}
+  select,input[type=number]{width:100%;box-sizing:border-box;background:#0f1115;color:#e8eaf0;border:1px solid #333a47;border-radius:10px;padding:12px;font-size:16px}
+  input[type=range]{width:100%}
+  .views-val{font-size:15px;color:#e8eaf0;margin-top:6px}
+  .out{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}
+  .stat{background:#0f1115;border:1px solid #262b36;border-radius:12px;padding:16px}
+  .stat .k{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:#9aa3b2}
+  .stat .v{font-size:24px;font-weight:700;margin-top:6px}
+  .note{color:#9aa3b2;font-size:14px;line-height:1.6;margin-top:22px}
+  a{color:#6ea8fe}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>AdSense Earnings Calculator</h1>
+  <p class="sub">Estimate what a website can earn from Google AdSense. Pick a niche, set your monthly pageviews, and see monthly and yearly estimates based on 2026 US-traffic RPM benchmarks.</p>
+
+  <div class="card">
+    <label for="niche">Website niche</label>
+    <select id="niche">
+      <option value="15,40">Finance &amp; insurance ($15–$40 RPM)</option>
+      <option value="10,30">Legal ($10–$30 RPM)</option>
+      <option value="8,20" selected>AI tools &amp; tech/software ($8–$20 RPM)</option>
+      <option value="8,20">Food blogs, established ($8–$20 RPM)</option>
+      <option value="6,18">Home, DIY &amp; smart home ($6–$18 RPM)</option>
+      <option value="5,15">Health &amp; wellness ($5–$15 RPM)</option>
+      <option value="5,15">Travel ($5–$15 RPM)</option>
+      <option value="3,10">Online tools &amp; calculators ($3–$10 RPM)</option>
+      <option value="3,10">Education ($3–$10 RPM)</option>
+      <option value="0.4,5">Entertainment &amp; gaming ($0.40–$5 RPM)</option>
+    </select>
+
+    <label for="views">Monthly pageviews</label>
+    <input type="range" id="views" min="1000" max="1000000" step="1000" value="50000">
+    <div class="views-val"><span id="viewsVal">50,000</span> pageviews / month</div>
+
+    <div class="out">
+      <div class="stat"><div class="k">Estimated monthly</div><div class="v" id="mOut">$400 – $1,000</div></div>
+      <div class="stat"><div class="k">Estimated yearly</div><div class="v" id="yOut">$4,800 – $12,000</div></div>
+    </div>
+  </div>
+
+  <p class="note"><strong>Read this before budgeting:</strong> RPM ranges are triangulated 2026 publisher benchmarks for US traffic once a site is ranking — Google publishes no official RPM table. A brand-new site on plain AdSense typically earns only about <strong>$0.40–$4 per 1,000 pageviews</strong> in its first months, well below its niche benchmark, and climbs as rankings and traffic quality improve. Traffic country matters enormously: the same niche can pay 5–10× less for non-US/UK traffic. Use this calculator for planning, not promises.</p>
+  <p class="note">More creator tools and guides at <a href="/">AICreatorLab</a>.</p>
+</div>
+
+<script>
+  var niche = document.getElementById('niche');
+  var views = document.getElementById('views');
+  var viewsVal = document.getElementById('viewsVal');
+  var mOut = document.getElementById('mOut');
+  var yOut = document.getElementById('yOut');
+  function fmt(n){ return '$' + Math.round(n).toLocaleString('en-US'); }
+  function calc(){
+    var parts = niche.value.split(',');
+    var lo = parseFloat(parts[0]), hi = parseFloat(parts[1]);
+    var v = parseInt(views.value, 10);
+    viewsVal.textContent = v.toLocaleString('en-US');
+    var mLo = v * lo / 1000, mHi = v * hi / 1000;
+    mOut.textContent = fmt(mLo) + ' – ' + fmt(mHi);
+    yOut.textContent = fmt(mLo * 12) + ' – ' + fmt(mHi * 12);
+  }
+  niche.addEventListener('change', calc);
+  views.addEventListener('input', calc);
+  calc();
+</script>
+</body>
+</html>

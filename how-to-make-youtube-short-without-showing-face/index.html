@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to Make a YouTube Short Without Showing Your Face (The Exact Workflow I Use) | AICreatorLab</title>
+<meta name="description" content="A step-by-step faceless Shorts workflow that actually works in 2026: script, AI video clips, lip-synced voice lines, captions, smoothing and upload settings — from a channel that produces these daily.">
+<style>
+  body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#0f1115;color:#e8eaf0;line-height:1.7}
+  header{border-bottom:1px solid #262b36;padding:16px 20px}
+  header a{color:#e8eaf0;text-decoration:none;font-weight:800;font-size:19px}
+  header a span{color:#6ea8fe}
+  .wrap{max-width:760px;margin:0 auto;padding:28px 20px 64px}
+  h1{font-size:30px;line-height:1.25;margin:6px 0 22px}
+  h2{font-size:22px;margin:34px 0 10px}
+  h3{font-size:18px;margin:26px 0 8px}
+  p,li{font-size:16.5px;color:#d5d9e2}
+  a{color:#6ea8fe}
+  code{background:#171a21;border:1px solid #262b36;border-radius:6px;padding:1px 6px;font-size:14.5px}
+  pre{background:#171a21;border:1px solid #262b36;border-radius:10px;padding:14px;overflow-x:auto}
+  pre code{border:none;background:none;padding:0}
+  table{border-collapse:collapse;width:100%;margin:16px 0}
+  th,td{border:1px solid #262b36;padding:8px 10px;text-align:left;font-size:15px}
+  blockquote{border-left:3px solid #6ea8fe;margin:16px 0;padding:4px 16px;color:#c8cede;background:#171a21}
+  hr{border:none;border-top:1px solid #262b36;margin:30px 0}
+  footer{border-top:1px solid #262b36;padding:20px;text-align:center;color:#9aa3b2;font-size:14px}
+</style>
+</head>
+<body>
+<header><a href="/">AI<span>Creator</span>Lab</a></header>
+<div class="wrap">
+<h1>How to Make a YouTube Short Without Showing Your Face (The Exact Workflow I Use)</h1>
+<p>You do not need a camera, a studio, or your own face to grow on YouTube Shorts. What you need is a repeatable workflow — because one lucky video does nothing for a channel, but a system that produces a good Short every day does. This is the exact system used to produce faceless Shorts on our channels, including the mistakes we made so you do not have to repeat them.</p>
+<h2>Step 1: Write the script backwards</h2>
+<p>Most beginners write a script and then look for footage. Do the opposite of what feels natural: decide the <strong>last line first</strong>. A Short lives or dies on its ending — if the final three seconds are weak, nobody subscribes and nobody rewatches.</p>
+<p>For a 30–40 second Short you need roughly 90–110 spoken words. Structure it like this:</p>
+<ul>
+<li><strong>Hook (0–3s):</strong> one shocking or curious line. No intro, no "hey guys."</li>
+<li><strong>Build (3–25s):</strong> the story or demonstration, one beat every ~10 seconds.</li>
+<li><strong>Payoff (25–35s):</strong> the twist, the result, the reveal.</li>
+<li><strong>Subscribe line (last 3s):</strong> one short line tied to the content, not a generic "please subscribe."</li>
+</ul>
+<h2>Step 2: Generate clips in the right format — before anything else</h2>
+<p>This is the mistake that cost us the most time: generating clips in the wrong orientation and trying to fix it later. A Short is <strong>vertical 9:16 (720×1280)</strong>. Write the orientation into every generation prompt: <em>"Vertical 9:16 portrait video, filmed upright."</em> Never stretch or blur-pad a horizontal clip into a vertical one — viewers can smell it instantly and retention dies.</p>
+<p>Generate one clip per script beat (about 10 seconds each). Four clips is the sweet spot for a 40-second Short.</p>
+<h2>Step 3: Keep the same character in every clip</h2>
+<p>If your Short has a character, viewers notice immediately when the face changes between clips — it is the number one reason AI Shorts get called "fake" in the comments. The fix that works:</p>
+<ol>
+<li>Generate <strong>one reference photo</strong> of your character first.</li>
+<li>Pass that same image into <strong>every</strong> clip generation.</li>
+<li>Add explicit wording: <em>"Exact same person — same face, same hairstyle, same outfit. Do not change."</em></li>
+<li>Before assembling, extract a frame from each clip and compare them side by side. If one clip drifted, regenerate that clip only.</li>
+</ol>
+<h2>Step 4: Put the voice line inside the generation prompt</h2>
+<p>Here is the workflow detail that changed everything for us. If your character speaks, do <strong>not</strong> record a voice-over and dub it on later — the lips will never match and viewers will feel it even if they cannot name it.</p>
+<p>Instead, write the character's exact line <strong>inside the video generation prompt</strong> as their spoken words. Modern generators voice the line natively, with matching lip movement. Then verify it: run the clip's audio through a free transcription tool (we use Whisper locally) and check the words match your script. Near-matches on hard words are fine; a different sentence is not — regenerate.</p>
+<p>If a speaking clip fails or gets refused, the accepted fallback is: use the scene clip with the line as a <strong>burned-in caption</strong> instead. Never publish a clip where the character mouths different words than the caption says.</p>
+<h2>Step 5: Captions are not optional</h2>
+<p>Most Shorts are watched on mute first. Burn captions into the video itself (not just the platform's auto-captions):</p>
+<ul>
+<li>Bold sans-serif font, white text with a thick black outline</li>
+<li>One short line at a time, timed to the speech</li>
+<li>Keep lines short — long lines overflow a vertical frame; split them instead</li>
+</ul>
+<h2>Step 6: Smooth it — judder reads as "AI"</h2>
+<p>Raw generated clips often play at uneven frame rates, and that subtle stutter is a big part of why AI video "looks AI." Before uploading, interpolate the finished Short to a <strong>constant 48fps</strong> (ffmpeg's <code>minterpolate</code> filter does this for free). The difference in perceived quality is larger than any prompt trick we have tried. Ship a fast version to yourself for checking first; upload only the smooth final.</p>
+<h2>Step 7: Upload like a channel, not a lottery ticket</h2>
+<ul>
+<li><strong>Title:</strong> put the exact phrase people search first, hook second. Example pattern: <em>"Women Wrestling — Girl vs Girl BRUTAL Slams!"</em> works better than a clever title nobody types.</li>
+<li><strong>Thumbnail:</strong> one clear subject, two short lines of text maximum, readable at tiny size.</li>
+<li><strong>Settings:</strong> schedule your uploads instead of posting randomly — consistency at the same time daily trains both the algorithm and your audience. For a US audience from Asia, late evening local time works well.</li>
+<li><strong>Honesty settings:</strong> if your video is AI-generated, set YouTube's "AI-generated content" disclosure to Yes. It does not hurt reach, and hiding it risks the channel.</li>
+<li><strong>First 24 hours:</strong> let the platform find your audience itself. Do not blast the link to friends and family groups in another country — those early wrong-audience clicks teach the algorithm to show your video to the wrong people.</li>
+</ul>
+<h2>The honest part nobody tells you</h2>
+<p>None of this makes a single Short go viral on command. What it does is remove every self-inflicted reason a good Short fails: wrong format, drifting characters, mismatched lips, missing captions, judder, bad titles, wrong first audience. Our own early uploads broke half these rules — including uploading the wrong file versions entirely — and the view counts showed it (some sat under 20 views while correctly-made ones passed 1,000).</p>
+<p>Fix the system, publish daily, and let the catalogue compound. That is the whole secret.</p>
+<hr />
+<p><strong>Next reads:</strong>
+- Why Does My AI Video Look Fake? 7 Fixes → /why-ai-video-looks-fake/
+- AI Video Character Keeps Changing Face? How to Fix It → /ai-video-character-face-changing-fix/
+- How Much Do 1,000 YouTube Views Actually Pay? → /youtube-rpm-calculator-guide/</p>
+<p><em>Last updated: 29 November 2026 · Written from the production workflow of a working faceless-Shorts channel.</em></p>
+</div>
+<footer>© 2026 AICreatorLab — AI video tools, prompts &amp; workflows for creators worldwide. <a href="/">Back to home</a></footer>
+</body>
+</html>

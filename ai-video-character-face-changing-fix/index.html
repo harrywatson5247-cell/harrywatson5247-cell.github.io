@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Video Character Keeps Changing Face? How to Fix It (For Good) | AICreatorLab</title>
+<meta name="description" content="Your AI video character changes face, hair or outfit between clips? Here is the reference-image workflow that keeps the exact same character from the first second to the last — tested on real Shorts production.">
+<style>
+  body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#0f1115;color:#e8eaf0;line-height:1.7}
+  header{border-bottom:1px solid #262b36;padding:16px 20px}
+  header a{color:#e8eaf0;text-decoration:none;font-weight:800;font-size:19px}
+  header a span{color:#6ea8fe}
+  .wrap{max-width:760px;margin:0 auto;padding:28px 20px 64px}
+  h1{font-size:30px;line-height:1.25;margin:6px 0 22px}
+  h2{font-size:22px;margin:34px 0 10px}
+  h3{font-size:18px;margin:26px 0 8px}
+  p,li{font-size:16.5px;color:#d5d9e2}
+  a{color:#6ea8fe}
+  code{background:#171a21;border:1px solid #262b36;border-radius:6px;padding:1px 6px;font-size:14.5px}
+  pre{background:#171a21;border:1px solid #262b36;border-radius:10px;padding:14px;overflow-x:auto}
+  pre code{border:none;background:none;padding:0}
+  table{border-collapse:collapse;width:100%;margin:16px 0}
+  th,td{border:1px solid #262b36;padding:8px 10px;text-align:left;font-size:15px}
+  blockquote{border-left:3px solid #6ea8fe;margin:16px 0;padding:4px 16px;color:#c8cede;background:#171a21}
+  hr{border:none;border-top:1px solid #262b36;margin:30px 0}
+  footer{border-top:1px solid #262b36;padding:20px;text-align:center;color:#9aa3b2;font-size:14px}
+</style>
+</head>
+<body>
+<header><a href="/">AI<span>Creator</span>Lab</a></header>
+<div class="wrap">
+<h1>AI Video Character Keeps Changing Face? How to Fix It (For Good)</h1>
+<p>It is the most common complaint in AI video comments: <em>"Why does she look like a different person in every scene?"</em> If your character's face, hairstyle or outfit drifts between clips, viewers stop believing the video within seconds — and "AI-generated" becomes the top comment instead of your story.</p>
+<p>This is not a prompt-writing talent problem. It is a workflow problem. Here is the exact fix we use in daily production, learned the hard way after having finished Shorts rejected for exactly this issue.</p>
+<h2>Why AI video characters drift</h2>
+<p>Most AI video generators create each clip independently. When you describe a character in words — "a blonde woman in a turquoise top" — the model invents a new interpretation of that description every single time. Same words, different woman. Text alone cannot lock an identity; it can only describe a <em>type</em>.</p>
+<p>The second cause is subtler: even with a reference, long or action-heavy prompts make the model prioritise motion over identity, and the face quietly becomes someone else mid-clip.</p>
+<h2>The fix: one reference photo, every clip, no exceptions</h2>
+<p><strong>Step 1 — Generate the reference first, separately.</strong>
+Before making any video clip, generate one clean still photo of your character (or your pair of characters, framed together if they appear together). Front-facing, clear light, the exact outfit they will wear in every scene. This photo is now the single source of truth.</p>
+<p><strong>Step 2 — Pass the reference into every clip.</strong>
+Attach that image to every single clip generation — clip 1 and clip 7 alike. Never generate a clip from text alone "just for a simple scene." The simple scene is where drift sneaks in.</p>
+<p><strong>Step 3 — Say it in words too.</strong>
+Add explicit identity wording to each prompt:</p>
+<blockquote>
+<p>"The characters are the EXACT same people as in the reference image — same faces, same hairstyles, same outfits. Do not change them."</p>
+</blockquote>
+<p>Redundant? Yes. Effective? Also yes — image plus instruction locks identity far better than either alone.</p>
+<p><strong>Step 4 — Verify frames before you assemble.</strong>
+This is the step everyone skips and the one that saves the whole video. Extract a frame from the start and middle of every finished clip and lay them side by side. You are checking three things:</p>
+<ul>
+<li>Same face and hairstyle as the reference</li>
+<li>Same outfit, including colours</li>
+<li><strong>No reference-image leak:</strong> some generators flash the reference photo itself as the first frame. Check frame zero specifically — if the still photo appears, trim the opening half-second or regenerate.</li>
+</ul>
+<p>If one clip drifted, regenerate <strong>that clip only</strong>, with the reference attached again. Never "fix it in editing" — you cannot.</p>
+<p><strong>Step 5 — Keep clips short and single-action.</strong>
+Identity holds best in clips of about 10 seconds with one clear action. A clip that tries to fit a conversation, a walk and a fight will sacrifice the face to do it. Split it into beats instead.</p>
+<h2>What about talking scenes?</h2>
+<p>Dialogue is where drift and weirdness multiply, because the model is animating the mouth and face hardest. Two rules from production:</p>
+<ul>
+<li>If a character speaks, write the <strong>exact line</strong> into the generation prompt so the voice and lips are generated together — never dub audio on afterwards.</li>
+<li>For pure action content (fights, sports, chases), ask for <strong>no talking at all</strong>: <em>"No dialogue, no lip movement, mouths closed, wide shots."</em> Standing face-to-face "conversation" shots are where AI faces melt first — and where viewers smell AI fastest.</li>
+</ul>
+<h2>A real example of the cost of skipping this</h2>
+<p>In our own production, a beach-wrestling Short went through three versions: the first had characters whose faces changed between clips; the second kept the characters but added standing talking scenes that read as fake; only the third — one reference photo in every clip, fight action only, no talking — passed the side-by-side frame check and got published. The tools were identical in all three versions. Only the workflow changed.</p>
+<h2>Quick checklist (pin this)</h2>
+<ul>
+<li>[ ] Reference photo generated before any clip</li>
+<li>[ ] Reference attached to <strong>every</strong> clip prompt</li>
+<li>[ ] "Exact same person, same face, same outfit" wording in every prompt</li>
+<li>[ ] Frame 0 + mid-frame of each clip compared against the reference</li>
+<li>[ ] No reference-photo flash at clip starts</li>
+<li>[ ] Clips ~10s, one action each</li>
+<li>[ ] Speaking lines written into the prompt; action scenes set to no-talking</li>
+</ul>
+<p>Do this and the "different person every scene" comments disappear — because for the first time, it actually is the same person.</p>
+<hr />
+<p><strong>Next reads:</strong>
+- How to Make a YouTube Short Without Showing Your Face → /how-to-make-youtube-short-without-showing-face/
+- Why Does My AI Video Look Fake? 7 Fixes → /why-ai-video-looks-fake/
+- How to Turn One Long Video Into 5 Shorts → /turn-long-video-into-shorts/</p>
+<p><em>Last updated: 29 November 2026 · From the AICreatorLab production workflow — every rule above is one we broke first and fixed after.</em></p>
+</div>
+<footer>© 2026 AICreatorLab — AI video tools, prompts &amp; workflows for creators worldwide. <a href="/">Back to home</a></footer>
+</body>
+</html>
