@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Why Does My AI Video Look Fake? 7 Fixes | AICreatorLab</title>
+<meta name="description" content="AI videos look fake for seven fixable reasons: over-polished skin, drifting faces, forced lip-sync, too many actions per clip and perfect light. Here's each fix, tested in production.">
+<style>
+  body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#0f1115;color:#e8eaf0;line-height:1.7}
+  header{border-bottom:1px solid #262b36;padding:16px 20px}
+  header a{color:#e8eaf0;text-decoration:none;font-weight:800;font-size:19px}
+  header a span{color:#6ea8fe}
+  .wrap{max-width:760px;margin:0 auto;padding:28px 20px 64px}
+  h1{font-size:30px;line-height:1.25;margin:6px 0 22px}
+  h2{font-size:22px;margin:34px 0 10px}
+  h3{font-size:18px;margin:26px 0 8px}
+  p,li{font-size:16.5px;color:#d5d9e2}
+  a{color:#6ea8fe}
+  code{background:#171a21;border:1px solid #262b36;border-radius:6px;padding:1px 6px;font-size:14.5px}
+  pre{background:#171a21;border:1px solid #262b36;border-radius:10px;padding:14px;overflow-x:auto}
+  pre code{border:none;background:none;padding:0}
+  table{border-collapse:collapse;width:100%;margin:16px 0}
+  th,td{border:1px solid #262b36;padding:8px 10px;text-align:left;font-size:15px}
+  blockquote{border-left:3px solid #6ea8fe;margin:16px 0;padding:4px 16px;color:#c8cede;background:#171a21}
+  hr{border:none;border-top:1px solid #262b36;margin:30px 0}
+  footer{border-top:1px solid #262b36;padding:20px;text-align:center;color:#9aa3b2;font-size:14px}
+</style>
+</head>
+<body>
+<header><a href="/">AI<span>Creator</span>Lab</a></header>
+<div class="wrap">
+<h1>Why Does My AI Video Look Fake? 7 Fixes</h1>
+<p>Viewers can smell an AI video in two seconds. It is rarely the resolution. It is a cluster of small tells — and every one of them has a fix. We learned these the hard way, producing faceless Shorts and full AI films every week: the clips our audience called "fake" always broke one of these seven rules, and the clips they believed always followed them.</p>
+<h2>1. You are asking for "cinematic" — ask for footage instead</h2>
+<p>"Cinematic, ultra-detailed, 8K" produces the glossy commercial look that screams AI. Real viral footage looks like it was shot on a phone by a bystander. Prompt for <strong>handheld smartphone footage, natural light, slight shake, unpolished</strong> — the imperfections are the realism. This single change did more for our videos than any tool upgrade.</p>
+<h2>2. Your character is redesigned every clip</h2>
+<p>Text prompts re-imagine faces. Every time. The fix:</p>
+<ol>
+<li>Generate <strong>one reference photo</strong> of your character first.</li>
+<li>Pass that same image into <strong>every</strong> clip generation (image-to-video, not text-to-video).</li>
+<li>Repeat two or three fixed details in each prompt: "same woman, same jacket, same hairstyle."</li>
+<li>Before assembling, extract frame one of every clip and compare them side by side. If one drifted, regenerate that clip only.</li>
+</ol>
+<p>We wrote a full guide on this: <a href="/ai-video-character-face-changing-fix/">AI Video Character Keeps Changing Face? How to Fix It</a>.</p>
+<h2>3. You are forcing lip-sync dialogue</h2>
+<p>Talking heads are where models fail hardest — mouths warp, teeth swim, and viewers feel it even if they cannot name it. Tell the story with action and a voice-over instead. If a character must speak, there are two safe ways:</p>
+<ul>
+<li><strong>Write the exact line into the generation prompt</strong> so the generator voices it natively with matching lips — then verify the audio with a transcription tool before you assemble.</li>
+<li><strong>Keep the line with the narrator, off-screen</strong>, and let the character act silently.</li>
+</ul>
+<p>Never dub a voice over lips that are saying something else. We tried it. It never works.</p>
+<h2>4. Too many actions per clip</h2>
+<p>"She runs, jumps, dives and swims" in ten seconds guarantees morphing. <strong>One clip, one action.</strong> Chain four clean clips and the edit supplies the energy. Our standard is four clips of ~10 seconds for a 40-second Short, one action each.</p>
+<h2>5. The light is too perfect</h2>
+<p>AI generators love golden hour. Real life does not. Ask for the light that would actually be there: flat overcast, harsh noon sun, a single lamp in a dark room. Mixed, imperfect lighting hides a multitude of rendering sins — and flat, even, "beautiful" light exposes every one of them.</p>
+<h2>6. The motion stutters — smooth it to 48fps</h2>
+<p>Raw generated clips often play at uneven frame rates, and that subtle stutter is a big part of why AI video "looks AI." Before uploading, interpolate the finished video to a <strong>constant 48fps</strong> with ffmpeg's <code>minterpolate</code> filter — it is free, and the difference in perceived quality is larger than any prompt trick. Full command and the crash-safe method in our guide: <a href="/smooth-video-to-48fps-ffmpeg/">How to Smooth a Video to 48fps for Free</a>.</p>
+<h2>7. It is silent — add a floor of sound</h2>
+<p>A silent AI clip feels like a demo. Sound is half of why a clip feels real. Under everything, lay a quiet ambient bed — wind, room tone, street noise, a distant bell — and keep it ducked under the voice. Viewers forgive soft visuals long before they forgive dead silence. Add the voice first (your own, or a text-to-speech voice), then the bed underneath at low volume.</p>
+<h2>The 60-second checklist before you upload</h2>
+<ul>
+<li>[ ] Reference image used for every clip, frame one checked</li>
+<li>[ ] One action per clip, nothing more</li>
+<li>[ ] No dialogue on a visible face unless the lips were verified</li>
+<li>[ ] Light is imperfect — overcast, harsh, or single-source</li>
+<li>[ ] Interpolated to 48fps, no stutter</li>
+<li>[ ] Voice + ambient bed present, captions burned in</li>
+<li>[ ] Watched once on mute: does it still make sense?</li>
+</ul>
+<h2>The honest part</h2>
+<p>No fix makes a bad idea good. But a good idea, shot with these seven rules, is routinely mistaken for real footage — our own wrestling and GTA recreations get comments from viewers who never suspect they are generated. The goal is not to deceive anyone (always set YouTube's AI-generated content disclosure to Yes). The goal is to make the video <em>feel</em> real enough that the story, not the technology, is what the viewer remembers.</p>
+<hr />
+<p><strong>Next reads:</strong>
+- AI Video Character Keeps Changing Face? How to Fix It → /ai-video-character-face-changing-fix/
+- How to Smooth a Video to 48fps for Free → /smooth-video-to-48fps-ffmpeg/
+- How to Make a YouTube Short Without Showing Your Face → /how-to-make-youtube-short-without-showing-face/</p>
+<p><em>Last updated: 30 November 2026 · Written from the production workflow of a working faceless-Shorts channel.</em></p>
+</div>
+<footer>© 2026 AICreatorLab — AI video tools, prompts &amp; workflows for creators worldwide. <a href="/">Back to home</a></footer>
+</body>
+</html>
