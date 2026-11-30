@@ -898,6 +898,7 @@ section.block#worldwide,section.block#prompt-builder,section.block#compare,secti
 .demo-clip b{position:absolute;top:8px;left:8px;font-size:10px;letter-spacing:.14em;color:#FFF;background:rgba(0,0,0,.45);padding:3px 7px;border-radius:6px}
 .demo-clip i{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-style:normal;color:rgba(255,255,255,.9);font-size:26px}
 .demo-clip s{position:absolute;bottom:8px;right:8px;text-decoration:none;font-size:10px;color:#FFF;background:rgba(0,0,0,.45);padding:3px 7px;border-radius:6px}
+.demo-clip video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .demo-caption{margin-top:16px;min-height:30px;text-align:center;font-size:19px;font-weight:700;color:#FFF;opacity:0;transition:opacity .3s}
 .demo-caption.hot{color:#FF6A3D}
 .demo-timeline{display:flex;gap:4px;margin-top:6px;position:relative}
@@ -916,7 +917,7 @@ section.block#worldwide,section.block#prompt-builder,section.block#compare,secti
   <div class="demo-head">
     <span class="demo-kicker">&#9679; LIVE DEMO</span>
     <h2>Watch a Short get made &mdash; right here</h2>
-    <p>No signup, no install. This is exactly how a 40-second AI Short comes together with the workflow on this site: one sentence in, a finished video out.</p>
+    <p>No signup, no install. The four clips below are real &mdash; made with the exact workflow this site teaches: one sentence in, a finished video out.</p>
   </div>
   <div class="demo-player">
     <div class="demo-bar"><span class="demo-rec"></span> DEMO &mdash; AI SHORT BUILDER <span class="demo-tc" id="demoTc">00:00:00</span></div>
@@ -924,10 +925,10 @@ section.block#worldwide,section.block#prompt-builder,section.block#compare,secti
       <div class="demo-prompt"><span class="demo-label">PROMPT</span><span id="demoType"></span><span class="demo-caret"></span></div>
       <div class="demo-progress" id="demoProgress"><div class="demo-progress-fill" id="demoFill"></div><span class="demo-progress-text">GENERATING CLIPS&hellip;</span></div>
       <div class="demo-clips" id="demoClips">
-        <div class="demo-clip"><b>CLIP 1</b><i>&#9654;</i><s>0:10</s></div>
-        <div class="demo-clip"><b>CLIP 2</b><i>&#9654;</i><s>0:10</s></div>
-        <div class="demo-clip"><b>CLIP 3</b><i>&#9654;</i><s>0:10</s></div>
-        <div class="demo-clip"><b>CLIP 4</b><i>&#9654;</i><s>0:10</s></div>
+        <div class="demo-clip"><video muted loop playsinline preload="none" data-key="demo1"></video><b>GAMEPLAY</b><s>0:08</s></div>
+        <div class="demo-clip"><video muted loop playsinline preload="none" data-key="demo2"></video><b>FACECAM</b><s>0:08</s></div>
+        <div class="demo-clip"><video muted loop playsinline preload="none" data-key="demo3"></video><b>HORROR</b><s>0:08</s></div>
+        <div class="demo-clip"><video muted loop playsinline preload="none" data-key="demo4"></video><b>ACTION</b><s>0:08</s></div>
       </div>
       <div class="demo-caption" id="demoCaption"></div>
       <div class="demo-timeline"><span></span><span></span><span></span><span></span><div class="demo-playhead" id="demoPlayhead"></div></div>
@@ -966,12 +967,13 @@ section.block#worldwide,section.block#prompt-builder,section.block#compare,secti
   var CAPS = ['She heard her name\u2026 from the basement.','Nobody else was home.','Don\u2019t answer it.','SUBSCRIBE \u2014 part 2 tomorrow'];
   function reset(){
     typeEl.textContent=''; prog.style.opacity=0; fill.style.transition='none'; fill.style.width='0%';
-    clips.forEach(function(c){c.classList.remove('on')});
+    
     cap.style.opacity=0; cap.classList.remove('hot'); head.style.opacity=0; head.style.transition='none'; head.style.left='0%';
     ready.classList.remove('on');
   }
   function play(){
     reset();
+    clips.forEach(function(c){c.classList.add('on')});
     if(reduce){ typeEl.textContent = PROMPT; clips.forEach(function(c){c.classList.add('on')});
       cap.textContent = CAPS[0]; cap.style.opacity=1; ready.classList.add('on'); return; }
     var i = 0;
@@ -997,6 +999,36 @@ section.block#worldwide,section.block#prompt-builder,section.block#compare,secti
     setTimeout(play, 8200);
   }
   play();
+})();
+</script>
+
+      
+<script>
+(function(){
+  var vids = document.querySelectorAll('#demoClips video');
+  if(!vids.length) return;
+  var started = false;
+  function start(){
+    if(started) return; started = true;
+    var s = document.createElement('script');
+    s.src = 'videos-data.js';
+    s.onload = function(){
+      var D = window.DEMO_VIDEOS || {};
+      vids.forEach(function(v){
+        var k = v.getAttribute('data-key');
+        if(D[k + 'Poster']) v.poster = D[k + 'Poster'];
+        if(D[k]){ v.src = D[k]; var p = v.play(); if(p && p.catch) p.catch(function(){}); }
+      });
+    };
+    document.body.appendChild(s);
+  }
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(en){ en.forEach(function(x){
+      if(x.isIntersecting){ start(); var p = x.target.play(); if(p && p.catch) p.catch(function(){}); }
+      else { x.target.pause(); }
+    })}, {threshold:.25});
+    vids.forEach(function(v){ io.observe(v); });
+  } else { start(); }
 })();
 </script>
 
