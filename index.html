@@ -721,6 +721,23 @@ body{background-image:none}
 .hero{padding-bottom:0}
 section.block#worldwide,section.block#prompt-builder,section.block#compare,section.block#about{background:var(--bg-soft)}
 .chip{font-family:"Sora",sans-serif}
+.articles-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.article-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:25px;display:flex;flex-direction:column;gap:11px;position:relative;overflow:hidden;text-decoration:none;color:inherit;transition:transform .18s ease,box-shadow .18s ease}
+.article-card:hover{transform:translateY(-5px);box-shadow:0 22px 44px rgba(20,19,26,.13)}
+@media (prefers-reduced-motion:reduce){.article-card{transition:none}.article-card:hover{transform:none;box-shadow:none}}
+.article-card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--coral),var(--amber))}
+.article-card.tool::before{background:linear-gradient(90deg,#0E9F6E,#2BC98A)}
+.article-tag{font-family:"JetBrains Mono",monospace;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--coral-deep);font-weight:700}
+@media (prefers-color-scheme:dark){.article-tag{color:#FF8A66}}
+.article-card.tool .article-tag{color:var(--mint)}
+.article-card h3{font-size:1.18rem;font-weight:700;line-height:1.32}
+.article-card p{color:var(--ink-soft);font-size:.95rem}
+.article-card .go{margin-top:auto;padding-top:6px;font-weight:700;font-family:"Sora",sans-serif;font-size:.95rem;color:var(--coral-deep);display:inline-flex;align-items:center;gap:6px}
+@media (prefers-color-scheme:dark){.article-card .go{color:#FF8A66}}
+.article-card.tool .go{color:var(--mint)}
+.article-card:hover .go{text-decoration:underline;text-underline-offset:4px}
+@media (max-width:900px){.articles-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.articles-grid{grid-template-columns:1fr}}
 
 </style>
   </head>
@@ -733,6 +750,7 @@ section.block#worldwide,section.block#prompt-builder,section.block#compare,secti
           <a href="#worldwide">Worldwide</a>
           <a href="#prompt-builder">Prompt Builder</a>
           <a href="#tutorials">Tutorials</a>
+          <a href="#articles">Articles</a>
           <a href="#compare">Compare</a>
           <a href="#faq">FAQ</a>
           <a href="#about">About</a>
@@ -1197,6 +1215,61 @@ section.block#worldwide,section.block#prompt-builder,section.block#compare,secti
         </div>
       </section>
 
+      <!-- ARTICLES -->
+      <section class="block" id="articles">
+        <div class="wrap">
+          <div class="sec-head">
+            <span class="sec-label">Articles — Published guides</span>
+            <h2>Latest articles from the lab</h2>
+            <p>Full-length articles on the AICreatorLab site — the exact fixes and workflows behind the Shorts and faceless channels we produce. Each one opens as its own page.</p>
+          </div>
+          <div class="articles-grid">
+            <a class="article-card" href="/how-to-make-youtube-short-without-showing-face/">
+              <span class="article-tag">Faceless Shorts</span>
+              <h3>How to Make a YouTube Short Without Showing Your Face</h3>
+              <p>The complete faceless workflow — one reference image, image-to-video clips, an AI voice and burned-in captions. No camera, no face on screen.</p>
+              <span class="go">Read article &rarr;</span>
+            </a>
+            <a class="article-card" href="/ai-video-character-face-changing-fix/">
+              <span class="article-tag">Character consistency</span>
+              <h3>AI Video Character Keeps Changing Face? How to Fix It</h3>
+              <p>Why your character drifts between clips, and the reference-image workflow that locks the same face and outfit into every single shot.</p>
+              <span class="go">Read article &rarr;</span>
+            </a>
+            <a class="article-card" href="/turn-long-video-into-shorts/">
+              <span class="article-tag">Repurposing</span>
+              <h3>How to Turn One Long Video Into 5 Shorts</h3>
+              <p>One recording, five publishable Shorts: how to find the beats worth cutting, and how to title each clip around its own payoff.</p>
+              <span class="go">Read article &rarr;</span>
+            </a>
+            <a class="article-card" href="/youtube-shorts-stuck-low-views-wrong-file/">
+              <span class="article-tag">Troubleshooting</span>
+              <h3>YouTube Shorts Stuck at Low Views? Check This One Mistake</h3>
+              <p>Uploading the wrong file version can quietly cap a Short&rsquo;s reach. The one check to make before every upload goes live.</p>
+              <span class="go">Read article &rarr;</span>
+            </a>
+            <a class="article-card" href="/smooth-video-to-48fps-ffmpeg/">
+              <span class="article-tag">Free workflow</span>
+              <h3>How to Smooth a Video to 48fps for Free</h3>
+              <p>Frame interpolation with FFmpeg, step by step — the free workflow that makes AI clips move like real, fluid footage.</p>
+              <span class="go">Read article &rarr;</span>
+            </a>
+            <a class="article-card" href="/youtube-shorts-script-hook-3-seconds/">
+              <span class="article-tag">Scriptwriting</span>
+              <h3>How to Write a YouTube Shorts Script That Hooks in the First 3 Seconds</h3>
+              <p>A hook-first script structure — the opening line, the escalation and the payoff — written before you generate a single clip.</p>
+              <span class="go">Read article &rarr;</span>
+            </a>
+            <a class="article-card tool" href="/adsense-earnings-calculator/">
+              <span class="article-tag">Free tool</span>
+              <h3>AdSense Earnings Calculator</h3>
+              <p>Estimate what your traffic could earn: enter your pageviews and RPM to see daily, monthly and yearly AdSense revenue.</p>
+              <span class="go">Open the calculator &rarr;</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
       <!-- COMPARE -->
       <section class="block" id="compare">
         <div class="wrap">
@@ -1393,6 +1466,7 @@ section.block#worldwide,section.block#prompt-builder,section.block#compare,secti
             <a href="#tools">Tools</a>
             <a href="#prompt-builder">Prompt Builder</a>
             <a href="#tutorials">Tutorials</a>
+            <a href="#articles">Articles</a>
             <a href="#compare">Compare</a>
             <a href="#faq">FAQ</a>
             <a href="#about">About</a>
