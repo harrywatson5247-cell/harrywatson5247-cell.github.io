@@ -46,3 +46,11 @@ footer.site a{color:var(--mut);margin:0 7px}
 .suggest-item:last-child{border-bottom:none}
 .suggest-item span{color:var(--mut);font-size:13px}
 .suggest-item:hover,.suggest-item.active{background:#1d2230}
+.chead{display:flex;gap:12px;align-items:center;margin-bottom:6px}
+.chead h1,.chead h3{margin:0}
+.tlogo{position:relative;width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,var(--purple),var(--blue));display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;overflow:hidden}
+.tletter{font-weight:800;color:#fff;font-size:19px;line-height:1}
+.tlogo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;padding:4px}
+.tlogo.big{width:56px;height:56px;border-radius:14px}
+.tlogo.big .tletter{font-size:26px}
+.sg-logo{width:22px;height:22px;border-radius:6px;object-fit:contain;background:#fff;padding:2px;vertical-align:-6px;margin-right:8px}

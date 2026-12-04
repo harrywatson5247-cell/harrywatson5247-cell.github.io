@@ -15,6 +15,7 @@
 <div class="wrap">
 <h1>Trending AI Radar</h1>
 <p>What is new and freshly checked in the FindAnAI directory. Honest method: this page is ordered by <strong>listing and verification recency from our own verified records</strong> — every card shows its real date and links to its source, the tool's official website. We do not have engagement or search-volume data for these tools, so nothing here is labelled "trending" on data we don't have; as the daily automation verifies new tools and pricing changes, they appear here with their dates.</p>
+<p class="small">This directory is checked daily for newly launched AI tools worldwide, pricing changes and trending categories. Stated plainly: "checked daily" does not mean "listed the same day" — a new tool appears here only after it has been verified against its official website and approved by the site owner, so a short delay is normal.</p>
 <div class="filters">
 <div><label for="fperiod">Period</label><select id="fperiod"><option value="all">All dates</option><option value="today">Today</option><option value="week">This week</option><option value="month">This month</option></select></div>
 <div><label for="fcat">Category</label><select id="fcat"><option value="">All categories</option></select></div>
@@ -26,7 +27,7 @@
 <p class="small">Most recently re-verified listings — pricing and free-plan status re-checked against the official website on the date shown.</p>
 <div class="grid" id="sec-updated"></div>
 <h2>New Free Tools</h2>
-<p class="small">Recently listed tools with a free plan or free tier, as verified on their official sites. Tools whose free plan could not be confirmed are not shown here.</p>
+<p class="small">Recently listed tools with a free plan or free tier, as verified on their official sites. Tools whose free plan could not be confirmed are not shown here. The complete set lives in the <a href="/categories/free-ai-tools/">Free AI Tools collection</a>.</p>
 <div class="grid" id="sec-free"></div>
 <h2>Popular Categories</h2>
 <p class="small">Popular here means the largest verified collections in the directory — counted from the listings themselves, not from traffic data we don't have.</p>
@@ -40,8 +41,9 @@
 var CATN={};(window.FINDANAI_TRENDING?[]:[]);var items=window.FINDANAI_TRENDING.items;
 var catNames={"ai-writing":"AI Writing","ai-image-generation":"AI Image Generation","ai-video-generation":"AI Video Generation","ai-audio":"AI Audio","ai-voice":"AI Voice","ai-coding":"AI Coding","ai-productivity":"AI Productivity","ai-marketing":"AI Marketing","ai-seo":"AI SEO","ai-chatbots":"AI Chatbots","ai-design":"AI Design","ai-education":"AI Education","ai-business":"AI Business","ai-research":"AI Research","ai-automation":"AI Automation","ai-data-analysis":"AI Data Analysis","ai-presentation":"AI Presentation","ai-transcription":"AI Transcription","ai-translation":"AI Translation","ai-social-media":"AI Social Media"};
 function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML}
+function tlogo(t){var img=t.logo?'<img src="'+t.logo+'" alt="" loading="lazy" onerror="this.remove()">':'';return '<span class="tlogo"><span class="tletter">'+esc(t.name.charAt(0))+'</span>'+img+'</span>'}
 function card(t,dateLabel,date){
- return '<div class="card tcard" data-cats="'+t.categories.join(' ')+'" data-date="'+date+'"><h3><a href="/ai-tools/'+t.slug+'/">'+esc(t.name)+'</a></h3><p>'+esc(t.short_description)+'</p><p><span class="badge">'+esc(t.pricing_type)+'</span>'+(t.has_free_plan?' <span class="badge blue">free plan</span>':'')+'</p><p class="small">'+dateLabel+': '+date+' · Source: <a href="'+esc(t.official_url)+'" target="_blank" rel="noopener">official website</a></p><p><a href="/ai-tools/'+t.slug+'/">View details</a></p></div>'}
+ return '<div class="card tcard" data-cats="'+t.categories.join(' ')+'" data-date="'+date+'"><div class="chead">'+tlogo(t)+'<h3><a href="/ai-tools/'+t.slug+'/">'+esc(t.name)+'</a></h3></div><p>'+esc(t.short_description)+'</p><p><span class="badge">'+esc(t.pricing_type)+'</span>'+(t.has_free_plan?' <span class="badge blue">free plan</span>':'')+'</p><p class="small">'+dateLabel+': '+date+' · Source: <a href="'+esc(t.official_url)+'" target="_blank" rel="noopener">official website</a></p><p><a href="/ai-tools/'+t.slug+'/">View details</a></p></div>'}
 function fill(id,list,label,field){
  var el=document.getElementById(id);
  el.innerHTML=list.length?list.map(function(t){return card(t,label,t[field])}).join(''):'<p class="small tempty">Nothing here yet — tools appear in this section as they are verified and listed.</p>'}

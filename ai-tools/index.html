@@ -15,6 +15,7 @@
 <div class="wrap">
 <h1>AI Tools Directory</h1>
 <p>Every tool below was checked against its official website — pricing type, free-plan status and platforms — on 2026-12-03. No ratings, no invented data. Search by name, task or keyword.</p>
+<p>Only want free options? Browse the <a href="/categories/free-ai-tools/">Free AI Tools collection</a> — 34 tools with a verified free plan, gathered from every category.</p>
 <div class="filters">
 <div><label for="q">Search tools</label><input id="q" placeholder="e.g. video, writing, free transcription"></div>
 <div><label for="cat">Category</label><select id="cat"><option value="">All categories</option><option value="ai-writing">AI Writing</option><option value="ai-image-generation">AI Image Generation</option><option value="ai-video-generation">AI Video Generation</option><option value="ai-audio">AI Audio</option><option value="ai-voice">AI Voice</option><option value="ai-coding">AI Coding</option><option value="ai-productivity">AI Productivity</option><option value="ai-marketing">AI Marketing</option><option value="ai-seo">AI SEO</option><option value="ai-chatbots">AI Chatbots</option><option value="ai-design">AI Design</option><option value="ai-education">AI Education</option><option value="ai-business">AI Business</option><option value="ai-research">AI Research</option><option value="ai-automation">AI Automation</option><option value="ai-data-analysis">AI Data Analysis</option><option value="ai-presentation">AI Presentation</option><option value="ai-transcription">AI Transcription</option><option value="ai-translation">AI Translation</option><option value="ai-social-media">AI Social Media</option></select></div>
@@ -32,8 +33,9 @@
 <script>FindanaiSuggest(document.getElementById('q'));</script>
 <script>
 var grid=document.getElementById('grid'),count=document.getElementById('count');
+function tlogo(t){var img=t.logo?'<img src="'+t.logo+'" alt="" loading="lazy" onerror="this.remove()">':'';return '<span class="tlogo"><span class="tletter">'+t.name.charAt(0)+'</span>'+img+'</span>'}
 function card(t){var cats=t.categories.map(c=>{var m=FINDANAI_CATEGORIES.find(x=>x[0]===c);return m?m[1]:c}).join(' · ');
-return '<div class="card"><h3><a href="/ai-tools/'+t.slug+'/">'+t.name+'</a></h3><p>'+t.short_description+'</p><p><span class="badge">'+t.pricing_type+'</span> <span class="badge blue">'+cats+'</span></p><p><a href="/ai-tools/'+t.slug+'/">View details</a> · <a href="'+t.official_url+'" target="_blank" rel="noopener">Visit website</a> <button class="fav" data-fav="'+t.slug+'">☆ Save</button></p></div>'}
+return '<div class="card"><div class="chead">'+tlogo(t)+'<h3><a href="/ai-tools/'+t.slug+'/">'+t.name+'</a></h3></div><p>'+t.short_description+'</p><p><span class="badge">'+t.pricing_type+'</span> <span class="badge blue">'+cats+'</span></p><p><a href="/ai-tools/'+t.slug+'/">View details</a> · <a href="'+t.official_url+'" target="_blank" rel="noopener">Visit website</a> <button class="fav" data-fav="'+t.slug+'">☆ Save</button></p></div>'}
 function render(){var q=document.getElementById('q').value.toLowerCase(),cat=document.getElementById('cat').value,pr=document.getElementById('price').value,sort=document.getElementById('sort').value;
 var list=FINDANAI_TOOLS.filter(t=>(!cat||t.categories.includes(cat))&&(!pr||t.pricing_type===pr||(pr==='free-access'&&t.free_plan&&!/^no free/i.test(t.free_plan)))&&(!q||(t.name+' '+t.short_description+' '+t.categories.join(' ')).toLowerCase().includes(q)));
 if(sort==='az')list.sort((a,b)=>a.name.localeCompare(b.name));if(sort==='za')list.sort((a,b)=>b.name.localeCompare(a.name));

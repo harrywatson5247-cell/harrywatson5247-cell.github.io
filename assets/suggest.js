@@ -13,7 +13,7 @@ window.FindanaiSuggest=function(input){
   function render(list){
     items=list;active=-1;
     if(!list.length){close();return}
-    box.innerHTML=list.map(function(t,i){return '<button type="button" class="suggest-item" role="option" id="sg-'+i+'" data-i="'+i+'"><strong>'+t.name+'</strong> <span>'+t.categories.map(catName).join(' · ')+'</span></button>'}).join('');
+    box.innerHTML=list.map(function(t,i){return '<button type="button" class="suggest-item" role="option" id="sg-'+i+'" data-i="'+i+'">'+(t.logo?'<img class="sg-logo" src="'+t.logo+'" alt="" onerror="this.remove()">':'')+'<strong>'+t.name+'</strong> <span>'+t.categories.map(catName).join(' · ')+'</span></button>'}).join('');
     box.hidden=false;
     box.querySelectorAll('.suggest-item').forEach(function(b){b.addEventListener('mousedown',function(e){e.preventDefault();pick(items[+b.dataset.i])})});
   }
