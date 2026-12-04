@@ -14,13 +14,13 @@
 <nav class="main"><a href="/">Home</a><a href="/ai-tools/">AI Tools</a><a href="/trending/">Trending</a><a href="/category/">Categories</a><a href="/free-ai-tools/">Free AI Tools</a><a href="/compare/">Compare AI</a><a href="/guides/">AI Guides</a><a href="/find-ai-tool/">Find a Tool</a><a href="/submit-a-tool/">Submit a Tool</a><a href="/about/">About</a></nav></header>
 <div class="wrap">
 <style>
-.fai-welcome{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;background:radial-gradient(640px 420px at 18% 12%,rgba(124,58,237,.30),transparent 60%),radial-gradient(560px 380px at 85% 85%,rgba(37,99,235,.28),transparent 60%),#0B1226;color:#fff;text-align:center;padding:20px;overflow:hidden;cursor:pointer}
+.fai-welcome{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;background:radial-gradient(640px 420px at 18% 12%,rgba(124,58,237,.30),transparent 60%),radial-gradient(560px 380px at 85% 85%,rgba(37,99,235,.28),transparent 60%),#0B1226;color:#fff;text-align:center;padding:20px;overflow:hidden;pointer-events:none}
 .fai-welcome.fai-on{display:flex}
 .fai-welcome.fai-out{animation:faiOut .38s ease both}
 @keyframes faiOut{to{opacity:0;transform:translateY(-16px)}}
 .fai-inner{position:relative;max-width:640px;width:100%;animation:faiIn .45s ease both}
 @keyframes faiIn{from{opacity:0}to{opacity:1}}
-.fai-skip{position:absolute;top:14px;right:16px;background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:7px 15px;font-size:.85rem;cursor:pointer;z-index:3;font-family:inherit}
+.fai-skip{position:absolute;top:14px;right:16px;background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:7px 15px;font-size:.85rem;cursor:pointer;z-index:3;font-family:inherit;pointer-events:auto}
 .fai-skip:hover{background:rgba(255,255,255,.20)}
 .fai-spark{position:absolute;border-radius:50%;pointer-events:none;animation:faiTw 2.6s ease-in-out infinite}
 .fai-star{position:absolute;pointer-events:none;line-height:1;animation:faiTw 3s ease-in-out infinite}
@@ -155,7 +155,9 @@ document.getElementById('pb-out').textContent=parts.join(', ')}
 function copyPb(){navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('pb-out').textContent)}
 </script><script>
 // Homepage welcome animation: once per browser session, fully skippable.
-// Decorative only (aria-hidden); Esc, click anywhere, or Skip dismisses it.
+// Decorative only (aria-hidden); Esc or the Skip button dismisses it.
+// The overlay is click-through (pointer-events:none), so page links stay
+// clickable while it plays; only the Skip button accepts pointer events.
 // Visitors with prefers-reduced-motion never see it.
 (function(){
 var el=document.getElementById('faiWelcome');
@@ -176,7 +178,7 @@ function dismiss(){
   setTimeout(remove,400);
 }
 function onKey(e){if(e.key==='Escape'||e.keyCode===27)dismiss()}
-el.addEventListener('click',dismiss);
+el.querySelector('.fai-skip').addEventListener('click',dismiss);
 document.addEventListener('keydown',onKey);
 var chips=el.querySelectorAll('[data-count]');
 var startT=null;
