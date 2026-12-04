@@ -2,20 +2,21 @@
 // Every number is counted from the real site data; null = not available.
 window.ADMIN_DATA = {
   "generated": "2026-12-04",
-  "tools": 46,
+  "tools": 47,
   "categories": 20,
   "pricing": {
     "freemium": 35,
     "paid": 9,
-    "open-source": 2
+    "open-source": 2,
+    "free": 1
   },
-  "tools_last_verified": "2026-12-03",
-  "tools_added": "2026-12-03",
+  "tools_last_verified": "2026-12-04",
+  "tools_added": "2026-12-04",
   "free_utilities": 10,
   "guides": 31,
   "comparisons": 5,
-  "total_pages": 125,
-  "sitemap_urls": 124,
+  "total_pages": 126,
+  "sitemap_urls": 125,
   "adsense_status": "Getting ready \u2014 review requested 29 Nov 2026",
   "publisher_id": "ca-pub-1504044373211571",
   "site_url": "https://harrywatson5247-cell.github.io/",
