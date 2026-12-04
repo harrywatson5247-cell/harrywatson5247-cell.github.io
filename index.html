@@ -77,12 +77,26 @@
 </div>
 </div>
 </div>
+<style>
+.hero{position:relative;overflow:hidden;isolation:isolate}
+.hero-glow{position:absolute;inset:-18%;z-index:0;pointer-events:none;background:radial-gradient(420px 300px at 15% 20%,rgba(124,58,237,.34),transparent 65%),radial-gradient(480px 340px at 85% 82%,rgba(37,99,235,.32),transparent 65%),radial-gradient(300px 220px at 62% 12%,rgba(34,211,238,.13),transparent 65%);animation:heroGlow 18s ease-in-out infinite alternate}
+@keyframes heroGlow{from{transform:translate3d(-2%,-1%,0) scale(1)}to{transform:translate3d(2%,2%,0) scale(1.07)}}
+.hero-net{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.hero-shade{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(11,18,38,.34),rgba(11,18,38,.14) 45%,rgba(11,18,38,.40))}
+.hero-inner{position:relative;z-index:3}
+@media (prefers-reduced-motion: reduce){.hero-glow{animation:none}}
+</style>
 <div class="hero">
+<div class="hero-glow" aria-hidden="true"></div>
+<canvas id="heroNet" class="hero-net" aria-hidden="true"></canvas>
+<div class="hero-shade" aria-hidden="true"></div>
+<div class="hero-inner">
 <h1>Discover the Best AI Tools to Create More and Work Smarter</h1>
 <p>FindAnAI — Find the Right AI Tool for Any Task. Explore verified AI tools for writing, images, videos, productivity, marketing, coding and more. Every listing is checked against the tool's official website; we publish no ratings and invent no prices.</p>
 <form class="searchrow" id="heroSearch"><input id="hq" placeholder="Search 101 verified AI tools..."><button class="btn" type="submit">Search</button></form>
 <p class="small">Popular: <a href="/ai-tools/?q=video">Best AI video generators</a> · <a href="/category/ai-image-generation/">Free AI image generators</a> · <a href="/category/ai-video-generation/">AI tools for YouTube</a> · <a href="/category/ai-productivity/">Free productivity tools</a></p>
 <p><a class="btn" href="/ai-tools/">Explore AI Tools</a> <a class="btn ghost" href="/free-ai-tools/">Explore Free Tools</a></p>
+</div>
 </div>
 <p class="small">Checked daily, worldwide: this directory is re-checked every day for newly launched AI tools around the world, pricing changes and trending categories — the <a href="/trending/">Trending AI Radar</a> shows what changed, with dates and sources.</p>
 <h2>Popular Categories</h2>
@@ -158,6 +172,94 @@ parts.push(document.getElementById('pb-style').value);var l=document.getElementB
 parts.push('natural skin texture, realistic proportions, no text, no watermark');
 document.getElementById('pb-out').textContent=parts.join(', ')}
 function copyPb(){navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('pb-out').textContent)}
+</script><script>
+// FindAnAI hero neural network: glowing nodes + constellation lines on a
+// canvas behind the hero text. Vanilla JS, no libraries. Pauses when the
+// tab is hidden or the hero leaves the viewport; static gradient only
+// for prefers-reduced-motion visitors.
+(function(){
+var hero=document.querySelector('.hero');
+var cv=document.getElementById('heroNet');
+if(!hero||!cv)return;
+if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var ctx=cv.getContext('2d');
+if(!ctx)return;
+var DPR=Math.min(window.devicePixelRatio||1,2);
+var W=0,H=0,nodes=[],raf=0,running=false,visible=true;
+var COLORS=['124,58,237','37,99,235','34,211,238','129,140,248'];
+var LINK=130;
+// Pre-rendered glow sprites (one per colour) keep the frame loop cheap.
+var sprites=COLORS.map(function(c){
+  var s=document.createElement('canvas');s.width=s.height=48;
+  var g=s.getContext('2d');
+  var gr=g.createRadialGradient(24,24,0,24,24,24);
+  gr.addColorStop(0,'rgba('+c+',.55)');gr.addColorStop(.4,'rgba('+c+',.18)');gr.addColorStop(1,'rgba('+c+',0)');
+  g.fillStyle=gr;g.fillRect(0,0,48,48);
+  return s;
+});
+function seed(){
+  var div=W<640?23000:15000;
+  var n=Math.max(22,Math.min(85,Math.round(W*H/div)));
+  nodes=[];
+  for(var i=0;i<n;i++){
+    nodes.push({x:Math.random()*W,y:Math.random()*H,
+      vx:(Math.random()-.5)*.34,vy:(Math.random()-.5)*.34,
+      r:1+Math.random()*1.6,ci:i%COLORS.length,p:Math.random()*6.283});
+  }
+}
+function resize(){
+  var r=hero.getBoundingClientRect();
+  W=r.width;H=r.height;
+  cv.width=Math.max(1,Math.round(W*DPR));
+  cv.height=Math.max(1,Math.round(H*DPR));
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+  seed();
+}
+function frame(){
+  raf=0;
+  if(!running)return;
+  ctx.clearRect(0,0,W,H);
+  var i,j,a,b,dx,dy,d2;
+  for(i=0;i<nodes.length;i++){
+    a=nodes[i];
+    a.x+=a.vx;a.y+=a.vy;a.p+=.012;
+    if(a.x<-24)a.x=W+24;else if(a.x>W+24)a.x=-24;
+    if(a.y<-24)a.y=H+24;else if(a.y>H+24)a.y=-24;
+  }
+  ctx.lineWidth=1;
+  for(i=0;i<nodes.length;i++){
+    a=nodes[i];
+    for(j=i+1;j<nodes.length;j++){
+      b=nodes[j];dx=a.x-b.x;dy=a.y-b.y;d2=dx*dx+dy*dy;
+      if(d2<LINK*LINK){
+        ctx.strokeStyle='rgba(99,102,241,'+((1-Math.sqrt(d2)/LINK)*.32).toFixed(3)+')';
+        ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
+      }
+    }
+  }
+  for(i=0;i<nodes.length;i++){
+    a=nodes[i];
+    var tw=.72+.28*Math.sin(a.p);
+    var gs=a.r*11;
+    ctx.globalAlpha=tw;
+    ctx.drawImage(sprites[a.ci],a.x-gs/2,a.y-gs/2,gs,gs);
+    ctx.globalAlpha=1;
+    ctx.fillStyle='rgba(228,233,255,'+(.92*tw).toFixed(3)+')';
+    ctx.beginPath();ctx.arc(a.x,a.y,a.r,0,6.2832);ctx.fill();
+  }
+  raf=requestAnimationFrame(frame);
+}
+function start(){if(!running){running=true;if(!raf)raf=requestAnimationFrame(frame)}}
+function stop(){running=false;if(raf){cancelAnimationFrame(raf);raf=0}}
+function sync(){if(visible&&!document.hidden)start();else stop()}
+document.addEventListener('visibilitychange',sync);
+if('IntersectionObserver' in window){
+  new IntersectionObserver(function(es){visible=es[0].isIntersecting;sync()}).observe(hero);
+}
+var rt=0;
+window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){resize();sync()},160)});
+resize();sync();
+})();
 </script><script>
 // Homepage welcome animation: once per browser session, fully skippable.
 // Decorative only (aria-hidden); Esc or the Skip button dismisses it.
