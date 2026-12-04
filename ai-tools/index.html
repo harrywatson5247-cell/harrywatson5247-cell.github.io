@@ -23,6 +23,7 @@
 <div><label for="sort">Sort</label><select id="sort"><option value="featured">Editorially featured</option><option value="new">Newest</option><option value="az">Alphabetical A–Z</option><option value="za">Alphabetical Z–A</option></select></div>
 </div>
 <p id="count" style="font-weight:700"></p>
+<p id="taskHint" class="small"></p>
 <div class="grid" id="grid"></div>
 <p class="small">Know a tool we should check? <a href="/submit-a-tool/">Submit a tool</a> — every suggestion is verified the same way.</p>
 </div>
@@ -37,11 +38,14 @@ function tlogo(t){var img=t.logo?'<img src="'+t.logo+'" alt="" loading="lazy" on
 function card(t){var cats=t.categories.map(c=>{var m=FINDANAI_CATEGORIES.find(x=>x[0]===c);return m?m[1]:c}).join(' · ');
 return '<div class="card"><div class="chead">'+tlogo(t)+'<h3><a href="/ai-tools/'+t.slug+'/">'+t.name+'</a></h3></div><p>'+t.short_description+'</p><p><span class="badge">'+t.pricing_type+'</span> <span class="badge blue">'+cats+'</span></p><p><a href="/ai-tools/'+t.slug+'/">View details</a> · <a href="'+t.official_url+'" target="_blank" rel="noopener">Visit website</a> <button class="fav" data-fav="'+t.slug+'">☆ Save</button></p></div>'}
 function render(){var q=document.getElementById('q').value.toLowerCase(),cat=document.getElementById('cat').value,pr=document.getElementById('price').value,sort=document.getElementById('sort').value;
-var list=FINDANAI_TOOLS.filter(t=>(!cat||t.categories.includes(cat))&&(!pr||t.pricing_type===pr||(pr==='free-access'&&t.free_plan&&!/^no free/i.test(t.free_plan)))&&(!q||(t.name+' '+t.short_description+' '+t.categories.join(' ')).toLowerCase().includes(q)));
+var list=FINDANAI_TOOLS.filter(t=>(!cat||t.categories.includes(cat))&&(!pr||t.pricing_type===pr||(pr==='free-access'&&t.free_plan&&!/^no free/i.test(t.free_plan)))&&(!q||(t.name+' '+t.short_description+' '+t.categories.join(' ')+' '+(t.keywords||[]).join(' ')).toLowerCase().includes(q)));
 if(sort==='az')list.sort((a,b)=>a.name.localeCompare(b.name));if(sort==='za')list.sort((a,b)=>b.name.localeCompare(a.name));
 if(sort==='new')list.sort((a,b)=>b.added_date.localeCompare(a.added_date));
 if(sort==='featured')list.sort((a,b)=>(b.featured-a.featured)||a.name.localeCompare(b.name));
 count.textContent=list.length+' tool'+(list.length===1?'':'s')+' found';
+var hint=document.getElementById('taskHint');
+var tk=q?(window.FINDANAI_TASKS||[]).find(function(k){var hay=(k.title+' '+k.keywords.join(' ')).toLowerCase();return hay.includes(q)||k.keywords.some(function(w){return w.length>3&&q.includes(w)})}):null;
+hint.innerHTML=tk?('Doing a specific job? See the task guide: <a href="/tasks/'+tk.slug+'/">'+tk.title+'</a> — the verified tools for that job, with pricing and free plans.'):'';
 grid.innerHTML=list.length?list.map(card).join(''):'<p>No tools match that search. Try a broader word, clear the filters, or browse the <a href="/category/">categories</a> — or describe your job in the <a href="/find-ai-tool/">task finder</a>.</p>';bindFavs()}
 ['q','cat','price','sort'].forEach(id=>{document.getElementById(id).addEventListener('input',render);document.getElementById(id).addEventListener('change',render)});
 var pre=new URLSearchParams(location.search).get('q');if(pre){document.getElementById('q').value=pre}
