@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Hashtag Generator for Shorts, Reels & TikTok | FindAnAI</title>
+<meta name="description" content="Generate a focused hashtag set for YouTube Shorts, Instagram Reels or TikTok from your topic. Free, instant, runs in your browser.">
+<link rel="canonical" href="https://harrywatson5247-cell.github.io/free-ai-tools/hashtag-generator/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FindAnAI">
+<meta property="og:title" content="Free Hashtag Generator for Shorts, Reels & TikTok | FindAnAI">
+<meta property="og:description" content="Generate a focused hashtag set for YouTube Shorts, Instagram Reels or TikTok from your topic. Free, instant, runs in your browser.">
+<meta property="og:url" content="https://harrywatson5247-cell.github.io/free-ai-tools/hashtag-generator/">
+<link rel="stylesheet" href="/assets/hub.css">
+<meta name="google-adsense-account" content="ca-pub-1504044373211571">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1504044373211571" crossorigin="anonymous"></script>
+
+</head>
+<body>
+<header class="site"><a class="brand" href="/"><img src="/logo.svg" alt="FindAnAI logo">Find<span>An</span>AI</a>
+<nav class="main"><a href="/">Home</a><a href="/ai-tools/">AI Tools</a><a href="/category/">Categories</a><a href="/free-ai-tools/">Free AI Tools</a><a href="/compare/">Compare AI</a><a href="/guides/">AI Guides</a><a href="/find-ai-tool/">Find a Tool</a><a href="/submit-a-tool/">Submit a Tool</a><a href="/#about">About</a></nav></header>
+<div class="wrap">
+<div class="crumbs"><a href="/">Home</a> › <a href="/free-ai-tools/">Free AI Tools</a> › Hashtag Generator</div>
+<h1>Hashtag Generator</h1>
+<p>Build a clean hashtag set for YouTube Shorts, Instagram Reels or TikTok from your topic — a mix of broad, niche and specific tags.</p>
+<p class="small">This tool runs entirely in your browser — nothing you type is sent to a server. It uses smart templates, not an AI API, and it is completely free.</p>
+<label for="topic">Topic</label><input id="topic" placeholder="ai video">
+<label for="plat">Platform</label><select id="plat"><option value="3">YouTube Shorts (3 recommended)</option><option value="8">Instagram Reels (5–10 works well)</option><option value="5">TikTok (3–5 recommended)</option></select>
+<p><button class="btn" onclick="gen()">Generate hashtags</button></p>
+<h2>Result</h2>
+<div class="out" id="out">Your result will appear here.</div>
+<p><button class="btn" onclick="copyOut()">Copy result</button> <button class="btn ghost" onclick="resetTool()">Reset</button></p>
+<h2>How to use it</h2>
+<ol><li>Type your topic in plain words.</li><li>Pick the platform — each has a different sensible hashtag count.</li><li>Copy the set and keep only the tags that honestly match your post.</li></ol>
+<h2>Example</h2>
+<p>Topic <em>ai video</em> for Shorts gives: #aivideo #aitools #youtubeshorts — broad, niche and platform tags in one set.</p>
+<h2>FAQ</h2>
+<h3>How many hashtags should I use?</h3><p>YouTube recommends 3–5 and ignores more than 15 in a title/description. Instagram allows up to 30 but a focused 5–10 is typical. TikTok works well with 3–5 specific tags.</p>
+<h3>Do hashtags guarantee views?</h3><p>No. Hashtags help platforms categorise content; the video itself — hook, retention, topic — decides performance.</p>
+<h3>Can I reuse the same set on every post?</h3><p>Vary them per post so each set describes that specific video. Identical blocks on every upload look spammy.</p>
+</div>
+<footer class="site"><p>FindAnAI — Find the Right AI Tool for Any Task.</p>
+<p><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms/">Terms of Service</a><a href="/disclaimer/">Disclaimer</a><a href="/editorial-policy/">Editorial Policy</a><a href="/cookie-policy/">Cookie Policy</a><a href="/submit-a-tool/">Submit a Tool</a></p>
+<p>© 2026 FindAnAI. Tool information is checked against official sources; always confirm pricing on the tool's own website.</p></footer>
+<script>
+function gen(){var t=document.getElementById('topic').value.trim().toLowerCase();if(!t){document.getElementById('out').textContent='Enter a topic first.';return}
+var n=parseInt(document.getElementById('plat').value);
+var one=t.replace(/[^a-z0-9 ]/g,'').trim(),sq=one.replace(/\s+/g,'');
+var pool=['#'+sq,'#'+sq+'tips','#'+sq+'tutorial','#ai','#aitools','#aivideo','#tech','#creator','#shorts','#youtubeshorts','#reels','#viral','#howto','#learnontiktok','#techtok','#contentcreator'];
+var seen=new Set(),out=[];for(var x of pool){if(!seen.has(x)){seen.add(x);out.push(x)}if(out.length>=n)break}
+document.getElementById('out').textContent=out.join(' ')}
+</script><script>
+function copyOut(){var t=document.getElementById('out').innerText;navigator.clipboard&&navigator.clipboard.writeText(t);var b=event.target;b.textContent='Copied!';setTimeout(()=>b.textContent='Copy result',1500)}
+function resetTool(){document.querySelectorAll('input,textarea,select').forEach(e=>{if(e.type!=='button')e.value=''});document.getElementById('out').textContent='Your result will appear here.'}
+</script>
+</body>
+</html>

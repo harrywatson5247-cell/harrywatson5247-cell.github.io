@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin Dashboard — FindAnAI</title>
+<meta name="description" content="FindAnAI owner status dashboard: real site counts, data freshness, daily automation status and review queue.">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/assets/hub.css">
+<style>
+.dash{display:flex;min-height:100vh}
+.side{width:248px;flex:0 0 248px;background:var(--navy);border-right:1px solid var(--line);padding:20px 14px;position:sticky;top:0;height:100vh;overflow:auto}
+.side .brand{color:#fff;text-decoration:none;font-weight:800;font-size:19px;display:flex;gap:9px;align-items:center;padding:2px 8px 16px}
+.side .brand img{width:30px;height:30px}
+.side .brand span{background:linear-gradient(90deg,var(--purple),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+.side nav a{display:block;color:var(--ink);text-decoration:none;font-size:14.5px;padding:9px 12px;border-radius:10px;margin:2px 0}
+.side nav a:hover{background:#171a21}
+.side nav a.active{background:linear-gradient(90deg,var(--purple),var(--blue));color:#fff;font-weight:700}
+.side .note{font-size:12px;color:var(--mut);line-height:1.55;padding:14px 8px 0;border-top:1px solid var(--line);margin-top:16px}
+.main{flex:1;min-width:0;padding:26px 28px 60px;max-width:1180px}
+.topbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:6px}
+.topbar h1{margin:0;font-size:27px}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:20px;border:1px solid var(--purple);color:#c4b5fd}
+.pill.ok{border-color:#2f9e6e;color:#7bd8ae}
+.honest{background:#171a21;border:1px solid var(--purple);border-radius:14px;padding:14px 18px;margin:16px 0 22px;font-size:14.5px;color:#d5d9e2}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:14px;margin:14px 0 6px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.stat .k{font-size:13px;color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.stat .v{font-size:32px;font-weight:800;color:#fff;line-height:1.2;margin:2px 0}
+.stat .s{font-size:13px;color:var(--mut)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:16px 0}
+.panel h2{margin:0 0 8px;font-size:19px}
+.panel table{margin:8px 0}
+.kv{display:grid;grid-template-columns:210px 1fr;gap:4px 14px;font-size:15px}
+.kv dt{color:var(--mut);font-weight:700}.kv dd{margin:0;color:#d5d9e2}
+.empty{color:var(--mut);font-size:15px}
+@media(max-width:820px){.dash{flex-direction:column}.side{width:100%;flex:none;height:auto;position:static}.kv{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="dash">
+  <aside class="side">
+    <a class="brand" href="/"><img src="/logo.svg" alt="FindAnAI logo">Find<span>AnAI</span></a>
+    <nav>
+      <a href="/admin/" class="active">Dashboard</a>
+      <a href="/ai-tools/">AI Tools</a>
+      <a href="/category/">Categories</a>
+      <a href="/free-ai-tools/">Free Tools</a>
+      <a href="/compare/">Comparisons</a>
+      <a href="/guides/">Guides</a>
+      <a href="#review-queue">Review Queue</a>
+      <a href="#automation">Automation</a>
+      <a href="#settings">Settings</a>
+    </nav>
+    <p class="note">Owner status dashboard. It contains no sensitive data and is not
+    linked from the public site. This static website has no real login system —
+    publishing approvals happen with the site owner in chat.</p>
+  </aside>
+  <main class="main" id="dashboard">
+    <div class="topbar"><h1>Admin Dashboard</h1><span class="pill">Status only — no controls</span></div>
+    <p class="tagline">FindAnAI — Find the Right AI Tool for Any Task · Data generated 2026-12-04 by build_admin.py</p>
+
+    <div class="honest"><strong>Please note:</strong> this is a status dashboard, not a control
+    panel. It shows real counts taken from the site's own data files — no invented traffic,
+    earnings or review numbers. Anything not yet measured is shown as “—”. There is no
+    password gate because a client-side password on a static site would be fake security;
+    instead this page carries no sensitive data, is excluded from search engines
+    (noindex) and is not in the sitemap. Publishing approvals always happen with the
+    site owner in chat — nothing on this site auto-publishes.</div>
+
+    <div class="stats">
+      <div class="stat"><div class="k">AI Tools Listed</div><div class="v">46</div><div class="s">35 freemium · 2 open-source · 9 paid</div></div>
+      <div class="stat"><div class="k">Categories</div><div class="v">20</div><div class="s">Each with its own page</div></div>
+      <div class="stat"><div class="k">Free Utilities</div><div class="v">10</div><div class="s">Working tools, no sign-up</div></div>
+      <div class="stat"><div class="k">Total Pages</div><div class="v">124</div><div class="s">123 in sitemap — this admin page is noindex and excluded</div></div>
+      <div class="stat"><div class="k">Guides &amp; Articles</div><div class="v">31</div><div class="s">Published under /guides/</div></div>
+      <div class="stat"><div class="k">Comparisons</div><div class="v">5</div><div class="s">Researched tool-vs-tool pages</div></div>
+      <div class="stat"><div class="k">Traffic</div><div class="v">—</div><div class="s">Not yet available</div></div>
+      <div class="stat"><div class="k">AdSense Earnings</div><div class="v">—</div><div class="s">Not yet available</div></div>
+    </div>
+
+    <section class="panel">
+      <h2>Site Status</h2>
+      <dl class="kv">
+        <dt>Website</dt><dd><a href="https://harrywatson5247-cell.github.io/">https://harrywatson5247-cell.github.io/</a></dd>
+        <dt>Repository</dt><dd>harrywatson5247-cell/harrywatson5247-cell.github.io (GitHub Pages)</dd>
+        <dt>AdSense</dt><dd>Getting ready — review requested 29 Nov 2026</dd>
+        <dt>Publisher ID</dt><dd>ca-pub-1504044373211571 (public — printed in ads.txt)</dd>
+        <dt>ads.txt</dt><dd>Live and unchanged</dd>
+        <dt>Sitemap</dt><dd>123 URLs — admin page excluded on purpose</dd>
+        <dt>Deployment</dt><dd>FindAnAI build is ready locally — GitHub push pending the GitHub App permission fix</dd>
+      </dl>
+    </section>
+
+    <section class="panel">
+      <h2>Data Freshness</h2>
+      <dl class="kv">
+        <dt>Tools last verified</dt><dd>2026-12-03 (all 46 tools, against official websites)</dd>
+        <dt>Tools added</dt><dd>2026-12-03</dd>
+        <dt>Dashboard generated</dt><dd>2026-12-04 — regenerated by the daily automation</dd>
+      </dl>
+    </section>
+
+    <section class="panel" id="review-queue">
+      <h2>Review Queue</h2>
+      <p class="empty">No drafts waiting. The daily automation has not produced a draft yet — its drafts will appear here after the first run, and nothing is published without the owner's approval.</p>
+    </section>
+
+    <section class="panel" id="automation">
+      <h2>Daily Automation</h2>
+      <p class="small">Runs every day and reports to the site owner for approval. Drafts are
+      stored in the automation workspace (automation/drafts/); approved changes are the
+      only ones ever published.</p>
+      <table><tr><th>Task</th><th>Schedule</th><th>Status</th></tr><tr><td>Discover new AI tools</td><td>Daily</td><td><span class="pill ok">Active — runs daily, reports for approval</span></td></tr><tr><td>Re-check pricing of existing AI tools</td><td>Daily</td><td><span class="pill ok">Active — runs daily, reports for approval</span></td></tr><tr><td>Monitor new AI product launches</td><td>Daily</td><td><span class="pill ok">Active — runs daily, reports for approval</span></td></tr><tr><td>Collect AI industry news</td><td>Daily</td><td><span class="pill ok">Active — runs daily, reports for approval</span></td></tr><tr><td>Identify trending search topics</td><td>Daily</td><td><span class="pill ok">Active — runs daily, reports for approval</span></td></tr><tr><td>Flag outdated articles</td><td>Daily</td><td><span class="pill ok">Active — runs daily, reports for approval</span></td></tr><tr><td>Identify missing information</td><td>Daily</td><td><span class="pill ok">Active — runs daily, reports for approval</span></td></tr><tr><td>Generate article / listing drafts</td><td>Daily</td><td><span class="pill ok">Active — runs daily, reports for approval</span></td></tr><tr><td>Weekly SEO report</td><td>Weekly — Mondays</td><td><span class="pill ok">Active — from Search Console checks (manual/browser, real data only)</span></td></tr><tr><td>Publish approved changes</td><td>On approval</td><td><span class="pill ok">Manual — owner approval in chat, never automatic</span></td></tr></table>
+    </section>
+
+    <section class="panel" id="settings">
+      <h2>Settings</h2>
+      <dl class="kv">
+        <dt>Brand</dt><dd>FindAnAI — “Find the Right AI Tool for Any Task.”</dd>
+        <dt>Palette</dt><dd>Dark navy #0B1226 · purple #7C3AED · electric blue #2563EB</dd>
+        <dt>Hosting</dt><dd>GitHub Pages (static) — no server, no database, no user accounts in Phase 1</dd>
+        <dt>This page</dt><dd>noindex, nofollow · not in sitemap · not linked from public pages</dd>
+        <dt>Real admin login</dt><dd>Planned for Phase 2 (Next.js + database), after AdSense approval and steady traffic</dd>
+      </dl>
+    </section>
+  </main>
+</div>
+<script src="/admin/admin-data.js"></script>
+</body>
+</html>

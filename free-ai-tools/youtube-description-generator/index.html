@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free YouTube Description Generator | FindAnAI</title>
+<meta name="description" content="Generate a ready-to-paste YouTube video description with hook, summary, chapters placeholder, links and hashtags. Free, runs in your browser.">
+<link rel="canonical" href="https://harrywatson5247-cell.github.io/free-ai-tools/youtube-description-generator/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FindAnAI">
+<meta property="og:title" content="Free YouTube Description Generator | FindAnAI">
+<meta property="og:description" content="Generate a ready-to-paste YouTube video description with hook, summary, chapters placeholder, links and hashtags. Free, runs in your browser.">
+<meta property="og:url" content="https://harrywatson5247-cell.github.io/free-ai-tools/youtube-description-generator/">
+<link rel="stylesheet" href="/assets/hub.css">
+<meta name="google-adsense-account" content="ca-pub-1504044373211571">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1504044373211571" crossorigin="anonymous"></script>
+
+</head>
+<body>
+<header class="site"><a class="brand" href="/"><img src="/logo.svg" alt="FindAnAI logo">Find<span>An</span>AI</a>
+<nav class="main"><a href="/">Home</a><a href="/ai-tools/">AI Tools</a><a href="/category/">Categories</a><a href="/free-ai-tools/">Free AI Tools</a><a href="/compare/">Compare AI</a><a href="/guides/">AI Guides</a><a href="/find-ai-tool/">Find a Tool</a><a href="/submit-a-tool/">Submit a Tool</a><a href="/#about">About</a></nav></header>
+<div class="wrap">
+<div class="crumbs"><a href="/">Home</a> › <a href="/free-ai-tools/">Free AI Tools</a> › YouTube Description Generator</div>
+<h1>YouTube Description Generator</h1>
+<p>Generate a clean, ready-to-paste YouTube video description with a hook line, summary, timestamps placeholder, links section and hashtags — built from your video's details.</p>
+<p class="small">This tool runs entirely in your browser — nothing you type is sent to a server. It uses smart templates, not an AI API, and it is completely free.</p>
+<label for="t">Video title</label><input id="t" placeholder="I Tried 5 AI Video Generators — Honest Results">
+<label for="hook">Hook line (the benefit in one sentence)</label><input id="hook" placeholder="Which free AI video generator actually looks real? I tested all five.">
+<label for="about">What happens in the video?</label><textarea id="about" placeholder="I generate the same prompt in each tool, compare faces, motion and watermarks, then share my workflow..."></textarea>
+<label for="links">Your links (one per line, e.g. Subscribe link, Instagram)</label><textarea id="links" style="min-height:70px" placeholder="Subscribe: https://youtube.com/@yourchannel"></textarea>
+<label for="tags">3 hashtags (without #)</label><input id="tags" placeholder="aivideo, youtubeshorts, aitools">
+<p><button class="btn" onclick="gen()">Generate description</button></p>
+<h2>Result</h2>
+<div class="out" id="out">Your result will appear here.</div>
+<p><button class="btn" onclick="copyOut()">Copy result</button> <button class="btn ghost" onclick="resetTool()">Reset</button></p>
+<h2>How to use it</h2>
+<ol><li>Paste your final video title exactly as it will appear on YouTube.</li><li>Write one honest hook line — the result or question the video answers.</li><li>Summarise the video in 2–4 sentences, then add your real links.</li><li>Click Generate, copy the result, and add real timestamps after uploading (YouTube needs the actual times).</li></ol>
+<h2>Example</h2>
+<p>Title: <em>How to Make a YouTube Short Without Showing Your Face</em> produces a description with the hook first, a short summary, a chapters placeholder, a links block and three hashtags at the end.</p>
+<h2>FAQ</h2>
+<h3>Does this tool use AI?</h3><p>No. It assembles your own words into a proven description structure using templates, in your browser. You stay in control of every claim in the description.</p>
+<h3>How many hashtags should a description have?</h3><p>YouTube ignores hashtags beyond the first 15 and most creators use 3. This generator adds the 3 you provide at the end of the description.</p>
+<h3>Should I add timestamps?</h3><p>Yes — chapters improve watch experience. Add them after upload using the real times from your video; the generator leaves a clearly marked placeholder.</p>
+</div>
+<footer class="site"><p>FindAnAI — Find the Right AI Tool for Any Task.</p>
+<p><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms/">Terms of Service</a><a href="/disclaimer/">Disclaimer</a><a href="/editorial-policy/">Editorial Policy</a><a href="/cookie-policy/">Cookie Policy</a><a href="/submit-a-tool/">Submit a Tool</a></p>
+<p>© 2026 FindAnAI. Tool information is checked against official sources; always confirm pricing on the tool's own website.</p></footer>
+<script>
+function gen(){var t=v('t'),h=v('hook'),a=v('about'),l=v('links'),tg=v('tags');
+var tags=tg.split(',').map(x=>'#'+x.trim().replace(/^#/,'').replace(/\s+/g,'')).filter(x=>x.length>1).slice(0,3).join(' ');
+var out=t+'\n\n'+h+'\n\n'+a+'\n\n⏱️ CHAPTERS\n00:00 Intro\n(Add your real timestamps here after uploading)\n\n🔗 LINKS\n'+(l||'(add your links)')+'\n\n'+tags;
+document.getElementById('out').textContent=out}
+function v(id){return document.getElementById(id).value.trim()}
+</script><script>
+function copyOut(){var t=document.getElementById('out').innerText;navigator.clipboard&&navigator.clipboard.writeText(t);var b=event.target;b.textContent='Copied!';setTimeout(()=>b.textContent='Copy result',1500)}
+function resetTool(){document.querySelectorAll('input,textarea,select').forEach(e=>{if(e.type!=='button')e.value=''});document.getElementById('out').textContent='Your result will appear here.'}
+</script>
+</body>
+</html>

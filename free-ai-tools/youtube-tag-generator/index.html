@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free YouTube Tag Generator | FindAnAI</title>
+<meta name="description" content="Generate relevant YouTube tags from your video topic — exact phrases, variations and question tags within the 500-character limit. Free tool.">
+<link rel="canonical" href="https://harrywatson5247-cell.github.io/free-ai-tools/youtube-tag-generator/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FindAnAI">
+<meta property="og:title" content="Free YouTube Tag Generator | FindAnAI">
+<meta property="og:description" content="Generate relevant YouTube tags from your video topic — exact phrases, variations and question tags within the 500-character limit. Free tool.">
+<meta property="og:url" content="https://harrywatson5247-cell.github.io/free-ai-tools/youtube-tag-generator/">
+<link rel="stylesheet" href="/assets/hub.css">
+<meta name="google-adsense-account" content="ca-pub-1504044373211571">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1504044373211571" crossorigin="anonymous"></script>
+
+</head>
+<body>
+<header class="site"><a class="brand" href="/"><img src="/logo.svg" alt="FindAnAI logo">Find<span>An</span>AI</a>
+<nav class="main"><a href="/">Home</a><a href="/ai-tools/">AI Tools</a><a href="/category/">Categories</a><a href="/free-ai-tools/">Free AI Tools</a><a href="/compare/">Compare AI</a><a href="/guides/">AI Guides</a><a href="/find-ai-tool/">Find a Tool</a><a href="/submit-a-tool/">Submit a Tool</a><a href="/#about">About</a></nav></header>
+<div class="wrap">
+<div class="crumbs"><a href="/">Home</a> › <a href="/free-ai-tools/">Free AI Tools</a> › YouTube Tag Generator</div>
+<h1>YouTube Tag Generator</h1>
+<p>Turn your video topic into a set of relevant YouTube tags — exact phrases, variations and question-style tags — within YouTube's 500-character tag limit.</p>
+<p class="small">This tool runs entirely in your browser — nothing you type is sent to a server. It uses smart templates, not an AI API, and it is completely free.</p>
+<label for="topic">Main topic / keyword</label><input id="topic" placeholder="ai video generator">
+<label for="title2">Video title (optional, improves suggestions)</label><input id="title2" placeholder="Best Free AI Video Generator for Shorts">
+<label for="niche">Channel niche (optional)</label><input id="niche" placeholder="ai tools for creators">
+<p><button class="btn" onclick="gen()">Generate tags</button></p>
+<h2>Result</h2>
+<div class="out" id="out">Your result will appear here.</div>
+<p><button class="btn" onclick="copyOut()">Copy result</button> <button class="btn ghost" onclick="resetTool()">Reset</button></p>
+<h2>How to use it</h2>
+<ol><li>Enter the single main topic your video is about — be specific ('ai video generator', not 'video').</li><li>Add your title and niche for closer variations.</li><li>Click Generate, review the list, delete anything that does not honestly describe your video, then copy.</li></ol>
+<h2>Example</h2>
+<p>Topic <em>ai video generator</em> produces: ai video generator, best ai video generator, free ai video generator, ai video generator tutorial, how to use ai video generator, ai video maker, text to video ai, and more.</p>
+<h2>FAQ</h2>
+<h3>Do tags still matter on YouTube?</h3><p>Tags play a small role in discovery — mainly for misspellings and closely related phrasing. Titles, thumbnails and retention matter far more; tags are a finishing touch, not a growth strategy.</p>
+<h3>What is the tag limit?</h3><p>YouTube allows up to 500 characters across all tags. This generator keeps the combined set under that limit.</p>
+<h3>Should I use tags that don't match my video?</h3><p>No. Misleading tags violate YouTube policy and hurt trust. Only keep tags that honestly describe the video.</p>
+</div>
+<footer class="site"><p>FindAnAI — Find the Right AI Tool for Any Task.</p>
+<p><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms/">Terms of Service</a><a href="/disclaimer/">Disclaimer</a><a href="/editorial-policy/">Editorial Policy</a><a href="/cookie-policy/">Cookie Policy</a><a href="/submit-a-tool/">Submit a Tool</a></p>
+<p>© 2026 FindAnAI. Tool information is checked against official sources; always confirm pricing on the tool's own website.</p></footer>
+<script>
+function gen(){var t=document.getElementById('topic').value.trim().toLowerCase();if(!t){document.getElementById('out').textContent='Enter a topic first.';return}
+var n=document.getElementById('niche').value.trim().toLowerCase();
+var base=[t,'best '+t,'free '+t,t+' tutorial','how to use '+t,'how to '+t.replace(/^ai /,'use ai '),t+' 2026',t+' for beginners',t+' tips',t+' review'];
+if(n)base.push(n,t+' for '+n);
+var tags=[],len=0;for(var x of base){if(len+x.length+2<=500){tags.push(x);len+=x.length+2}}
+document.getElementById('out').textContent=tags.join(', ')+'\n\n('+tags.length+' tags, '+len+' of 500 characters)'}
+</script><script>
+function copyOut(){var t=document.getElementById('out').innerText;navigator.clipboard&&navigator.clipboard.writeText(t);var b=event.target;b.textContent='Copied!';setTimeout(()=>b.textContent='Copy result',1500)}
+function resetTool(){document.querySelectorAll('input,textarea,select').forEach(e=>{if(e.type!=='button')e.value=''});document.getElementById('out').textContent='Your result will appear here.'}
+</script>
+</body>
+</html>

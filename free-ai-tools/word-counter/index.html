@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Word Counter & Case Converter | FindAnAI</title>
+<meta name="description" content="Count words, characters, sentences and reading time, and convert text case instantly. Free, private, runs in your browser.">
+<link rel="canonical" href="https://harrywatson5247-cell.github.io/free-ai-tools/word-counter/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FindAnAI">
+<meta property="og:title" content="Free Word Counter & Case Converter | FindAnAI">
+<meta property="og:description" content="Count words, characters, sentences and reading time, and convert text case instantly. Free, private, runs in your browser.">
+<meta property="og:url" content="https://harrywatson5247-cell.github.io/free-ai-tools/word-counter/">
+<link rel="stylesheet" href="/assets/hub.css">
+<meta name="google-adsense-account" content="ca-pub-1504044373211571">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1504044373211571" crossorigin="anonymous"></script>
+
+</head>
+<body>
+<header class="site"><a class="brand" href="/"><img src="/logo.svg" alt="FindAnAI logo">Find<span>An</span>AI</a>
+<nav class="main"><a href="/">Home</a><a href="/ai-tools/">AI Tools</a><a href="/category/">Categories</a><a href="/free-ai-tools/">Free AI Tools</a><a href="/compare/">Compare AI</a><a href="/guides/">AI Guides</a><a href="/find-ai-tool/">Find a Tool</a><a href="/submit-a-tool/">Submit a Tool</a><a href="/#about">About</a></nav></header>
+<div class="wrap">
+<div class="crumbs"><a href="/">Home</a> › <a href="/free-ai-tools/">Free AI Tools</a> › Word Counter &amp; Case Converter</div>
+<h1>Word Counter &amp; Case Converter</h1>
+<p>Count words, characters, sentences and reading time — and convert text between UPPERCASE, lowercase, Title Case, Sentence case and aLtErNaTiNg case. Everything happens in your browser.</p>
+<label for="txt">Your text</label><textarea id="txt" style="min-height:160px" placeholder="Paste or type your text here..." oninput="count()"></textarea>
+<p id="stats" style="font-weight:700">0 words · 0 characters · 0 sentences · 0 min read</p>
+<p>
+<button class="btn" onclick="conv('upper')">UPPERCASE</button>
+<button class="btn" onclick="conv('lower')">lowercase</button>
+<button class="btn" onclick="conv('title')">Title Case</button>
+<button class="btn" onclick="conv('sentence')">Sentence case</button>
+<button class="btn ghost" onclick="copyTxt()">Copy text</button>
+<button class="btn ghost" onclick="resetTool()">Reset</button>
+</p>
+<h2>How to use it</h2>
+<ol><li>Paste your text — the counts update as you type.</li><li>Click a case button to convert the whole text instantly.</li><li>Copy the result into your document, title or script.</li></ol>
+<h2>Example</h2>
+<p>Paste a 150-word script intro and the tool reports roughly a 1-minute read at average speaking pace — handy for planning Shorts and voiceovers.</p>
+<h2>FAQ</h2>
+<h3>How is reading time calculated?</h3><p>At roughly 150 words per minute for spoken delivery (average narration pace) — an estimate, not a guarantee.</p>
+<h3>Is my text uploaded anywhere?</h3><p>No. Counting and conversion run in JavaScript in your own browser; nothing leaves your device.</p>
+<h3>What is Title Case?</h3><p>The first letter of each word is capitalised — the standard style for headlines and video titles.</p>
+</div>
+<footer class="site"><p>FindAnAI — Find the Right AI Tool for Any Task.</p>
+<p><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms/">Terms of Service</a><a href="/disclaimer/">Disclaimer</a><a href="/editorial-policy/">Editorial Policy</a><a href="/cookie-policy/">Cookie Policy</a><a href="/submit-a-tool/">Submit a Tool</a></p>
+<p>© 2026 FindAnAI. Tool information is checked against official sources; always confirm pricing on the tool's own website.</p></footer>
+<script>
+function count(){var t=document.getElementById('txt').value;var w=(t.trim().match(/\S+/g)||[]).length;var s=(t.match(/[.!?]+(\s|$)/g)||[]).length;
+document.getElementById('stats').textContent=w+' words · '+t.length+' characters · '+s+' sentences · '+(w?Math.max(1,Math.round(w/150)):0)+' min read'}
+function conv(m){var e=document.getElementById('txt'),t=e.value;
+if(m==='upper')t=t.toUpperCase();if(m==='lower')t=t.toLowerCase();
+if(m==='title')t=t.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());
+if(m==='sentence')t=t.toLowerCase().replace(/(^\s*\w|[.!?]\s*\w)/g,c=>c.toUpperCase());
+e.value=t;count()}
+function copyTxt(){navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('txt').value)}
+function resetTool(){document.getElementById('txt').value='';count()}
+</script>
+</body>
+</html>

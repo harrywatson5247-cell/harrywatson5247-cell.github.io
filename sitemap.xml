@@ -1,8 +1,56 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://harrywatson5247-cell.github.io/</loc><priority>1.0</priority></url>
+  <url><loc>https://harrywatson5247-cell.github.io/about/</loc><priority>0.8</priority></url>
   <url><loc>https://harrywatson5247-cell.github.io/adsense-earnings-calculator/</loc><priority>0.8</priority></url>
   <url><loc>https://harrywatson5247-cell.github.io/ai-thumbnail-maker-vs-manual-design/</loc><priority>0.8</priority></url>
+  <url><loc>https://harrywatson5247-cell.github.io/ai-tools/</loc><priority>0.8</priority></url>
+  <url><loc>https://harrywatson5247-cell.github.io/ai-tools/adobe-firefly/</loc><priority>0.8</priority></url>
+  <url><loc>https://harrywatson5247-cell.github.io/ai-tools/canva-ai/</loc><priority>0.8</priority></url>
+  <url><loc>https://harrywatson5247-cell.github.io/ai-tools/capcut/</loc><priority>0.8</priority></url>
+  <url><loc>https://harrywatson5247-cell.github.io/ai-tools/chatgpt-images/</loc><priority>0.8</priority></url>
+  <url><loc>https://harrywatson5247-cell.github.io/ai-tools/chatgpt/</loc><priority>0.8</priority></url>
+  <url><loc>https://harrywatson5247-cell.github.io/ai-tools/claude/</loc><priority>0.8</priority></url>
+  <url><loc>https://harrywatson5247-cell.github.io/ai-tools/copy-ai/</loc><priority>0.8</priority></url>
+  <url><loc>https://harrywatson5247-cell.github.io/ai-tools/cursor/</loc><priority>0.8</priority></url>
+  <url><loc>https://harrywatson5247-cell.github.io/ai-tools/deepl/</loc><priority>0.8</priority></url>
+  <url><loc>https://harrywatson5247-cell.github.io/ai-tools/descript/</loc><priority>0.8</priority></url>
+  <url><loc>https://harrywatson5247-cell.github.io/ai-tools/elevenlabs/</loc><priority>0.8</priority></url>
+  <url><loc>https://harrywatson5247-cell.github.io/ai-tools/flux/</loc><priority>0.8</priority></url>
+  <url><loc>https://harrywatson5247-cell.github.io/ai-tools/framer-ai/</loc><priority>0.8</priority></url>
+  <url><loc>https://harrywatson5247-cell.github.io/ai-tools/gamma/</loc><priority>0.8</priority></url>
+  <url><loc>https://harrywatson5247-cell.github.io/ai-tools/gemini/</loc><priority>0.8</priority></url>
+  <url><loc>https://harrywatson5247-cell.github.io/ai-tools/github-copilot/</loc><priority>0.8</priority></url>
+  <url><loc>https://harrywatson5247-cell.github.io/ai-tools/google-veo/</loc><priority>0.8</priority></url>
+  <url><loc>https://harrywatson5247-cell.github.io/ai-tools/grammarly/</loc><priority>0.8</priority></url>
+  <url><loc>https://harrywatson5247-cell.github.io/ai-tools/heygen/</loc><priority>0.8</priority></url>
+  <url><loc>https://harrywatson5247-cell.github.io/ai-tools/ideogram/</loc><priority>0.8</priority></url>
+  <url><loc>https://harrywatson5247-cell.github.io/ai-tools/jasper/</loc><priority>0.8</priority></url>
+  <url><loc>https://harrywatson5247-cell.github.io/ai-tools/kling-ai/</loc><priority>0.8</priority></url>
+  <url><loc>https://harrywatson5247-cell.github.io/ai-tools/leonardo-ai/</loc><priority>0.8</priority></url>
+  <url><loc>https://harrywatson5247-cell.github.io/ai-tools/luma-dream-machine/</loc><priority>0.8</priority></url>
+  <url><loc>https://harrywatson5247-cell.github.io/ai-tools/microsoft-copilot/</loc><priority>0.8</priority></url>
+  <url><loc>https://harrywatson5247-cell.github.io/ai-tools/midjourney/</loc><priority>0.8</priority></url>
+  <url><loc>https://harrywatson5247-cell.github.io/ai-tools/murf/</loc><priority>0.8</priority></url>
+  <url><loc>https://harrywatson5247-cell.github.io/ai-tools/notion-ai/</loc><priority>0.8</priority></url>
+  <url><loc>https://harrywatson5247-cell.github.io/ai-tools/opus-clip/</loc><priority>0.8</priority></url>
+  <url><loc>https://harrywatson5247-cell.github.io/ai-tools/otter-ai/</loc><priority>0.8</priority></url>
+  <url><loc>https://harrywatson5247-cell.github.io/ai-tools/perplexity/</loc><priority>0.8</priority></url>
+  <url><loc>https://harrywatson5247-cell.github.io/ai-tools/pictory/</loc><priority>0.8</priority></url>
+  <url><loc>https://harrywatson5247-cell.github.io/ai-tools/pika/</loc><priority>0.8</priority></url>
+  <url><loc>https://harrywatson5247-cell.github.io/ai-tools/poe/</loc><priority>0.8</priority></url>
+  <url><loc>https://harrywatson5247-cell.github.io/ai-tools/quillbot/</loc><priority>0.8</priority></url>
+  <url><loc>https://harrywatson5247-cell.github.io/ai-tools/replit/</loc><priority>0.8</priority></url>
+  <url><loc>https://harrywatson5247-cell.github.io/ai-tools/runway/</loc><priority>0.8</priority></url>
+  <url><loc>https://harrywatson5247-cell.github.io/ai-tools/stable-diffusion/</loc><priority>0.8</priority></url>
+  <url><loc>https://harrywatson5247-cell.github.io/ai-tools/suno/</loc><priority>0.8</priority></url>
+  <url><loc>https://harrywatson5247-cell.github.io/ai-tools/surfer-seo/</loc><priority>0.8</priority></url>
+  <url><loc>https://harrywatson5247-cell.github.io/ai-tools/synthesia/</loc><priority>0.8</priority></url>
+  <url><loc>https://harrywatson5247-cell.github.io/ai-tools/tabnine/</loc><priority>0.8</priority></url>
+  <url><loc>https://harrywatson5247-cell.github.io/ai-tools/udio/</loc><priority>0.8</priority></url>
+  <url><loc>https://harrywatson5247-cell.github.io/ai-tools/windsurf/</loc><priority>0.8</priority></url>
+  <url><loc>https://harrywatson5247-cell.github.io/ai-tools/writesonic/</loc><priority>0.8</priority></url>
+  <url><loc>https://harrywatson5247-cell.github.io/ai-tools/zapier-ai/</loc><priority>0.8</priority></url>
   <url><loc>https://harrywatson5247-cell.github.io/ai-ugc-ads-make-and-sell/</loc><priority>0.8</priority></url>
   <url><loc>https://harrywatson5247-cell.github.io/ai-video-character-face-changing-fix/</loc><priority>0.8</priority></url>
   <url><loc>https://harrywatson5247-cell.github.io/ai-video-generator-for-instagram-reels/</loc><priority>0.8</priority></url>
@@ -14,10 +62,46 @@
   <url><loc>https://harrywatson5247-cell.github.io/best-free-ai-video-generator-youtube-shorts/</loc><priority>0.8</priority></url>
   <url><loc>https://harrywatson5247-cell.github.io/best-free-video-editing-software/</loc><priority>0.8</priority></url>
   <url><loc>https://harrywatson5247-cell.github.io/capcut-ai-vs-dedicated-ai-generators-shorts/</loc><priority>0.8</priority></url>
+  <url><loc>https://harrywatson5247-cell.github.io/category/</loc><priority>0.8</priority></url>
+  <url><loc>https://harrywatson5247-cell.github.io/category/ai-audio/</loc><priority>0.8</priority></url>
+  <url><loc>https://harrywatson5247-cell.github.io/category/ai-automation/</loc><priority>0.8</priority></url>
+  <url><loc>https://harrywatson5247-cell.github.io/category/ai-business/</loc><priority>0.8</priority></url>
+  <url><loc>https://harrywatson5247-cell.github.io/category/ai-chatbots/</loc><priority>0.8</priority></url>
+  <url><loc>https://harrywatson5247-cell.github.io/category/ai-coding/</loc><priority>0.8</priority></url>
+  <url><loc>https://harrywatson5247-cell.github.io/category/ai-data-analysis/</loc><priority>0.8</priority></url>
+  <url><loc>https://harrywatson5247-cell.github.io/category/ai-design/</loc><priority>0.8</priority></url>
+  <url><loc>https://harrywatson5247-cell.github.io/category/ai-education/</loc><priority>0.8</priority></url>
+  <url><loc>https://harrywatson5247-cell.github.io/category/ai-image-generation/</loc><priority>0.8</priority></url>
+  <url><loc>https://harrywatson5247-cell.github.io/category/ai-marketing/</loc><priority>0.8</priority></url>
+  <url><loc>https://harrywatson5247-cell.github.io/category/ai-presentation/</loc><priority>0.8</priority></url>
+  <url><loc>https://harrywatson5247-cell.github.io/category/ai-productivity/</loc><priority>0.8</priority></url>
+  <url><loc>https://harrywatson5247-cell.github.io/category/ai-research/</loc><priority>0.8</priority></url>
+  <url><loc>https://harrywatson5247-cell.github.io/category/ai-seo/</loc><priority>0.8</priority></url>
+  <url><loc>https://harrywatson5247-cell.github.io/category/ai-social-media/</loc><priority>0.8</priority></url>
+  <url><loc>https://harrywatson5247-cell.github.io/category/ai-transcription/</loc><priority>0.8</priority></url>
+  <url><loc>https://harrywatson5247-cell.github.io/category/ai-translation/</loc><priority>0.8</priority></url>
+  <url><loc>https://harrywatson5247-cell.github.io/category/ai-video-generation/</loc><priority>0.8</priority></url>
+  <url><loc>https://harrywatson5247-cell.github.io/category/ai-voice/</loc><priority>0.8</priority></url>
+  <url><loc>https://harrywatson5247-cell.github.io/category/ai-writing/</loc><priority>0.8</priority></url>
   <url><loc>https://harrywatson5247-cell.github.io/chatgpt-vs-gemini/</loc><priority>0.8</priority></url>
+  <url><loc>https://harrywatson5247-cell.github.io/compare/</loc><priority>0.8</priority></url>
+  <url><loc>https://harrywatson5247-cell.github.io/compare/chatgpt-vs-claude/</loc><priority>0.8</priority></url>
+  <url><loc>https://harrywatson5247-cell.github.io/contact/</loc><priority>0.8</priority></url>
+  <url><loc>https://harrywatson5247-cell.github.io/cookie-policy/</loc><priority>0.8</priority></url>
+  <url><loc>https://harrywatson5247-cell.github.io/disclaimer/</loc><priority>0.8</priority></url>
+  <url><loc>https://harrywatson5247-cell.github.io/editorial-policy/</loc><priority>0.8</priority></url>
   <url><loc>https://harrywatson5247-cell.github.io/faceless-youtube-channel-niches-ranked-rpm/</loc><priority>0.8</priority></url>
+  <url><loc>https://harrywatson5247-cell.github.io/find-ai-tool/</loc><priority>0.8</priority></url>
   <url><loc>https://harrywatson5247-cell.github.io/free-ai-tools-for-video-creators/</loc><priority>0.8</priority></url>
+  <url><loc>https://harrywatson5247-cell.github.io/free-ai-tools/</loc><priority>0.8</priority></url>
+  <url><loc>https://harrywatson5247-cell.github.io/free-ai-tools/ai-image-prompt-generator/</loc><priority>0.8</priority></url>
+  <url><loc>https://harrywatson5247-cell.github.io/free-ai-tools/blog-title-generator/</loc><priority>0.8</priority></url>
+  <url><loc>https://harrywatson5247-cell.github.io/free-ai-tools/hashtag-generator/</loc><priority>0.8</priority></url>
+  <url><loc>https://harrywatson5247-cell.github.io/free-ai-tools/word-counter/</loc><priority>0.8</priority></url>
+  <url><loc>https://harrywatson5247-cell.github.io/free-ai-tools/youtube-description-generator/</loc><priority>0.8</priority></url>
+  <url><loc>https://harrywatson5247-cell.github.io/free-ai-tools/youtube-tag-generator/</loc><priority>0.8</priority></url>
   <url><loc>https://harrywatson5247-cell.github.io/gta-6-clipping-guide/</loc><priority>0.8</priority></url>
+  <url><loc>https://harrywatson5247-cell.github.io/guides/</loc><priority>0.8</priority></url>
   <url><loc>https://harrywatson5247-cell.github.io/how-much-ai-video-costs-per-minute/</loc><priority>0.8</priority></url>
   <url><loc>https://harrywatson5247-cell.github.io/how-to-add-captions-shorts-match-voice/</loc><priority>0.8</priority></url>
   <url><loc>https://harrywatson5247-cell.github.io/how-to-make-ai-videos-free-google-flow/</loc><priority>0.8</priority></url>
@@ -26,13 +110,17 @@
   <url><loc>https://harrywatson5247-cell.github.io/how-to-make-youtube-short-without-showing-face/</loc><priority>0.8</priority></url>
   <url><loc>https://harrywatson5247-cell.github.io/how-to-start-faceless-youtube-channel-2026/</loc><priority>0.8</priority></url>
   <url><loc>https://harrywatson5247-cell.github.io/kling-vs-veo-vs-seedance/</loc><priority>0.8</priority></url>
+  <url><loc>https://harrywatson5247-cell.github.io/privacy-policy/</loc><priority>0.8</priority></url>
   <url><loc>https://harrywatson5247-cell.github.io/runway-vs-kling-vs-pika-shorts/</loc><priority>0.8</priority></url>
   <url><loc>https://harrywatson5247-cell.github.io/shorts-hook-generator/</loc><priority>0.8</priority></url>
   <url><loc>https://harrywatson5247-cell.github.io/smooth-video-to-48fps-ffmpeg/</loc><priority>0.8</priority></url>
+  <url><loc>https://harrywatson5247-cell.github.io/submit-a-tool/</loc><priority>0.8</priority></url>
+  <url><loc>https://harrywatson5247-cell.github.io/terms/</loc><priority>0.8</priority></url>
   <url><loc>https://harrywatson5247-cell.github.io/turn-long-video-into-shorts/</loc><priority>0.8</priority></url>
   <url><loc>https://harrywatson5247-cell.github.io/why-ai-video-looks-fake/</loc><priority>0.8</priority></url>
   <url><loc>https://harrywatson5247-cell.github.io/youtube-rpm-calculator-guide/</loc><priority>0.8</priority></url>
   <url><loc>https://harrywatson5247-cell.github.io/youtube-shorts-script-hook-3-seconds/</loc><priority>0.8</priority></url>
   <url><loc>https://harrywatson5247-cell.github.io/youtube-shorts-stuck-low-views-wrong-file/</loc><priority>0.8</priority></url>
   <url><loc>https://harrywatson5247-cell.github.io/youtube-title-generator/</loc><priority>0.8</priority></url>
+  <url><loc>https://harrywatson5247-cell.github.io/trending/</loc><priority>0.8</priority></url>
 </urlset>

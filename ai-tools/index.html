@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Tools Directory — Search &amp; Compare AI Tools | FindAnAI</title><meta name="description" content="Search the FindAnAI directory of verified AI tools. Filter by category and pricing, check free plans, and visit official websites.">
+<link rel="canonical" href="https://harrywatson5247-cell.github.io/ai-tools/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website"><meta property="og:site_name" content="FindAnAI">
+<meta property="og:title" content="AI Tools Directory — Search &amp; Compare AI Tools | FindAnAI"><meta property="og:description" content="Search the FindAnAI directory of verified AI tools. Filter by category and pricing, check free plans, and visit official websites."><meta property="og:url" content="https://harrywatson5247-cell.github.io/ai-tools/">
+<link rel="stylesheet" href="/assets/hub.css">
+<meta name="google-adsense-account" content="ca-pub-1504044373211571">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1504044373211571" crossorigin="anonymous"></script>
+</head><body>
+<header class="site"><a class="brand" href="/"><img src="/logo.svg" alt="FindAnAI logo">Find<span>An</span>AI</a>
+<nav class="main"><a href="/">Home</a><a href="/ai-tools/">AI Tools</a><a href="/trending/">Trending</a><a href="/category/">Categories</a><a href="/free-ai-tools/">Free AI Tools</a><a href="/compare/">Compare AI</a><a href="/guides/">AI Guides</a><a href="/find-ai-tool/">Find a Tool</a><a href="/submit-a-tool/">Submit a Tool</a><a href="/about/">About</a></nav></header>
+<div class="wrap">
+<h1>AI Tools Directory</h1>
+<p>Every tool below was checked against its official website — pricing type, free-plan status and platforms — on 2026-12-03. No ratings, no invented data. Search by name, task or keyword.</p>
+<div class="filters">
+<div><label for="q">Search tools</label><input id="q" placeholder="e.g. video, writing, free transcription"></div>
+<div><label for="cat">Category</label><select id="cat"><option value="">All categories</option><option value="ai-writing">AI Writing</option><option value="ai-image-generation">AI Image Generation</option><option value="ai-video-generation">AI Video Generation</option><option value="ai-audio">AI Audio</option><option value="ai-voice">AI Voice</option><option value="ai-coding">AI Coding</option><option value="ai-productivity">AI Productivity</option><option value="ai-marketing">AI Marketing</option><option value="ai-seo">AI SEO</option><option value="ai-chatbots">AI Chatbots</option><option value="ai-design">AI Design</option><option value="ai-education">AI Education</option><option value="ai-business">AI Business</option><option value="ai-research">AI Research</option><option value="ai-automation">AI Automation</option><option value="ai-data-analysis">AI Data Analysis</option><option value="ai-presentation">AI Presentation</option><option value="ai-transcription">AI Transcription</option><option value="ai-translation">AI Translation</option><option value="ai-social-media">AI Social Media</option></select></div>
+<div><label for="price">Pricing</label><select id="price"><option value="">Any pricing</option><option value="free">Free</option><option value="freemium">Freemium</option><option value="paid">Paid</option><option value="open-source">Open source</option><option value="free-access">Has a free plan/tier</option></select></div>
+<div><label for="sort">Sort</label><select id="sort"><option value="featured">Editorially featured</option><option value="new">Newest</option><option value="az">Alphabetical A–Z</option><option value="za">Alphabetical Z–A</option></select></div>
+</div>
+<p id="count" style="font-weight:700"></p>
+<div class="grid" id="grid"></div>
+<p class="small">Know a tool we should check? <a href="/submit-a-tool/">Submit a tool</a> — every suggestion is verified the same way.</p>
+</div>
+<footer class="site"><p>FindAnAI — Find the Right AI Tool for Any Task.</p>
+<p><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms/">Terms of Service</a><a href="/disclaimer/">Disclaimer</a><a href="/editorial-policy/">Editorial Policy</a><a href="/cookie-policy/">Cookie Policy</a><a href="/submit-a-tool/">Submit a Tool</a></p>
+<p>&copy; 2026 FindAnAI. Tool information is checked against official sources; always confirm pricing on the tool's own website.</p></footer>
+<script src="/tools-data.js"></script><script src="/assets/fav.js"></script><script src="/assets/suggest.js"></script>
+<script>FindanaiSuggest(document.getElementById('q'));</script>
+<script>
+var grid=document.getElementById('grid'),count=document.getElementById('count');
+function card(t){var cats=t.categories.map(c=>{var m=FINDANAI_CATEGORIES.find(x=>x[0]===c);return m?m[1]:c}).join(' · ');
+return '<div class="card"><h3><a href="/ai-tools/'+t.slug+'/">'+t.name+'</a></h3><p>'+t.short_description+'</p><p><span class="badge">'+t.pricing_type+'</span> <span class="badge blue">'+cats+'</span></p><p><a href="/ai-tools/'+t.slug+'/">View details</a> · <a href="'+t.official_url+'" target="_blank" rel="noopener">Visit website</a> <button class="fav" data-fav="'+t.slug+'">☆ Save</button></p></div>'}
+function render(){var q=document.getElementById('q').value.toLowerCase(),cat=document.getElementById('cat').value,pr=document.getElementById('price').value,sort=document.getElementById('sort').value;
+var list=FINDANAI_TOOLS.filter(t=>(!cat||t.categories.includes(cat))&&(!pr||t.pricing_type===pr||(pr==='free-access'&&t.free_plan&&!/^no free/i.test(t.free_plan)))&&(!q||(t.name+' '+t.short_description+' '+t.categories.join(' ')).toLowerCase().includes(q)));
+if(sort==='az')list.sort((a,b)=>a.name.localeCompare(b.name));if(sort==='za')list.sort((a,b)=>b.name.localeCompare(a.name));
+if(sort==='new')list.sort((a,b)=>b.added_date.localeCompare(a.added_date));
+if(sort==='featured')list.sort((a,b)=>(b.featured-a.featured)||a.name.localeCompare(b.name));
+count.textContent=list.length+' tool'+(list.length===1?'':'s')+' found';
+grid.innerHTML=list.length?list.map(card).join(''):'<p>No tools match that search. Try a broader word, clear the filters, or browse the <a href="/category/">categories</a> — or describe your job in the <a href="/find-ai-tool/">task finder</a>.</p>';bindFavs()}
+['q','cat','price','sort'].forEach(id=>{document.getElementById(id).addEventListener('input',render);document.getElementById(id).addEventListener('change',render)});
+var pre=new URLSearchParams(location.search).get('q');if(pre){document.getElementById('q').value=pre}
+render();
+</script>
+</body></html>
