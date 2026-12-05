@@ -33,6 +33,7 @@
   <url><loc>https://harrywatson5247-cell.github.io/ai-tools/midjourney/</loc><priority>0.8</priority></url>
   <url><loc>https://harrywatson5247-cell.github.io/ai-tools/murf/</loc><priority>0.8</priority></url>
   <url><loc>https://harrywatson5247-cell.github.io/ai-tools/notion-ai/</loc><priority>0.8</priority></url>
+  <url><loc>https://harrywatson5247-cell.github.io/ai-tools/openworker/</loc><priority>0.8</priority></url>
   <url><loc>https://harrywatson5247-cell.github.io/ai-tools/opus-clip/</loc><priority>0.8</priority></url>
   <url><loc>https://harrywatson5247-cell.github.io/ai-tools/otter-ai/</loc><priority>0.8</priority></url>
   <url><loc>https://harrywatson5247-cell.github.io/ai-tools/perplexity/</loc><priority>0.8</priority></url>
@@ -155,6 +156,7 @@
   <url><loc>https://harrywatson5247-cell.github.io/ai-tools/duolingo/</loc><priority>0.8</priority></url>
   <url><loc>https://harrywatson5247-cell.github.io/ai-tools/wolframalpha/</loc><priority>0.8</priority></url>
   <url><loc>https://harrywatson5247-cell.github.io/ai-tools/chatpdf/</loc><priority>0.8</priority></url>
+  <url><loc>https://harrywatson5247-cell.github.io/ai-tools/higgsfield/</loc><priority>0.8</priority></url>
   <url><loc>https://harrywatson5247-cell.github.io/ai-tools/humata/</loc><priority>0.8</priority></url>
   <url><loc>https://harrywatson5247-cell.github.io/ai-tools/photoroom/</loc><priority>0.8</priority></url>
   <url><loc>https://harrywatson5247-cell.github.io/ai-tools/topaz-gigapixel/</loc><priority>0.8</priority></url>
@@ -227,4 +229,5 @@
   <url><loc>https://harrywatson5247-cell.github.io/earn-with-ai/local-business-services/</loc><priority>0.7</priority></url>
   <url><loc>https://harrywatson5247-cell.github.io/earn-with-ai/print-on-demand/</loc><priority>0.7</priority></url>
   <url><loc>https://harrywatson5247-cell.github.io/earn-with-ai/ai-writing-services/</loc><priority>0.7</priority></url>
+  <url><loc>https://harrywatson5247-cell.github.io/tasks/turn-photos-into-videos/</loc><priority>0.8</priority></url>
 </urlset>
