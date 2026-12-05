@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart AI Clipper — Find Every Viral Moment &amp; Auto-Caption It | FindAnAI</title>
+<meta name="description" content="Free in-browser AI clip finder: upload a long video, automatically detect every viral-worthy moment, add word-by-word captions, smart-reframe to vertical and export polished Shorts. Your video never leaves your device.">
+<link rel="canonical" href="https://harrywatson5247-cell.github.io/free-ai-tools/ai-video-clipper/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FindAnAI">
+<meta property="og:title" content="Smart AI Clipper — Find Every Viral Moment &amp; Auto-Caption It | FindAnAI">
+<meta property="og:description" content="Detect every strong moment in a long video, auto-caption it and export vertical Shorts — 100% in your browser, nothing uploaded.">
+<meta property="og:url" content="https://harrywatson5247-cell.github.io/free-ai-tools/ai-video-clipper/">
+<meta name="google-adsense-account" content="ca-pub-1504044373211571">
+<style>
+:root{--navy:#0B1226;--purple:#7C3AED;--blue:#2563EB;--ink:#e8eaf0;--mut:#9aa3b2;--line:#262b36;--card:#171a21;--bg:#0f1115}
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:var(--bg);color:var(--ink);line-height:1.7}
+a{color:#6ea8fe}
+header.site{border-bottom:1px solid var(--line);padding:14px 20px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;background:var(--navy)}
+header.site .brand{color:#fff;text-decoration:none;font-weight:800;font-size:19px;display:flex;gap:9px;align-items:center}
+header.site .brand img{width:30px;height:30px}
+header.site .brand span{background:linear-gradient(90deg,var(--purple),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+nav.main{display:flex;flex-wrap:wrap;gap:14px;margin-left:auto}
+nav.main a{color:var(--ink);text-decoration:none;font-size:14.5px}
+nav.main a:hover{color:#6ea8fe}
+.wrap{max-width:980px;margin:0 auto;padding:28px 20px 64px}
+h1{font-size:31px;line-height:1.25;margin:6px 0 18px}
+h2{font-size:22px;margin:32px 0 10px}
+h3{font-size:17px;margin:22px 0 6px}
+p,li{font-size:16.5px;color:#d5d9e2}
+.btn{display:inline-block;background:linear-gradient(90deg,var(--purple),var(--blue));color:#fff;text-decoration:none;padding:11px 20px;border-radius:10px;font-weight:700;border:none;cursor:pointer;font-size:15.5px}
+.btn.ghost{background:transparent;border:1.5px solid var(--purple);color:var(--ink)}
+.btn.small-btn{padding:7px 14px;font-size:14px}
+.btn:disabled{opacity:.55;cursor:wait}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:20px;border:1px solid var(--purple);color:#c4b5fd;margin:2px 4px 2px 0}
+.badge.blue{border-color:var(--blue);color:#93c5fd}
+input,select,textarea{padding:11px 13px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:15.5px;margin:4px 0 12px}
+input[type=number]{width:110px}
+input[type=range]{width:100%;padding:0}
+label{font-weight:700;font-size:.93rem}
+.crumbs{font-size:13.5px;color:var(--mut);margin-bottom:8px}
+footer.site{border-top:1px solid var(--line);padding:26px 20px;text-align:center;color:var(--mut);font-size:14px;background:var(--navy)}
+footer.site a{color:var(--mut);margin:0 7px}
+.small{font-size:13.5px;color:var(--mut)}
+.drop{border:2px dashed var(--purple);border-radius:16px;padding:34px 20px;text-align:center;cursor:pointer;background:rgba(124,58,237,.06)}
+.drop.over{background:rgba(124,58,237,.18)}
+.drop strong{font-size:19px}
+video.player{width:100%;max-height:480px;background:#000;border-radius:12px;margin-top:14px}
+.status{font-weight:700;margin:12px 0;min-height:1.5em}
+.status.err{color:#fda4af}
+#log{font-size:13.5px;color:var(--mut);display:flex;flex-direction:column;gap:2px;margin:8px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:720px){.grid2{grid-template-columns:1fr}}
+.cand-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.cand-check{font-size:16px}
+.hook{font-size:18px;font-weight:700;color:#fff;margin:10px 0 4px}
+.hook.dim{color:var(--mut);font-weight:400;font-size:15px}
+.reasons{font-size:14px;color:var(--mut);margin:4px 0}
+.chip{font-size:12.5px;color:#93c5fd;border:1px solid var(--blue);border-radius:20px;padding:2px 10px}
+.prog{height:10px;background:#0b0e14;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:8px 0}
+.prog .bar{height:100%;width:0;background:linear-gradient(90deg,var(--purple),var(--blue));transition:width .3s}
+.opts{display:flex;flex-wrap:wrap;gap:18px;align-items:center}
+.opts label{font-weight:400}
+.notice{border:1px solid var(--purple);border-radius:12px;padding:14px 16px;background:rgba(124,58,237,.07)}
+.result video{margin-top:8px}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is my video uploaded to a server?", "acceptedAnswer": {"@type": "Answer", "text": "No. The file never leaves your device — analysis and rendering happen in your browser using WebAssembly. Close the tab and everything is gone."}}, {"@type": "Question", "name": "Why does Auto mode ask to download a model?", "acceptedAnswer": {"@type": "Answer", "text": "Speech recognition needs the Whisper AI model. It downloads once (~42–80 MB depending on the model you pick), is cached by your browser, and then works offline. We show the size before anything downloads."}}, {"@type": "Question", "name": "How many Shorts will it find?", "acceptedAnswer": {"@type": "Answer", "text": "As many as genuinely qualify — up to 10 per video. A focused 10-minute podcast might yield 4–6; a quiet lecture might yield 1–2. We would rather show two strong clips than ten weak ones."}}, {"@type": "Question", "name": "Can I adjust a suggested moment?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — preview it, and if the boundaries feel off, cut the same section in Manual mode with exact start/end times. A trimmed boundary editor for candidates is on the roadmap."}}, {"@type": "Question", "name": "Which formats can I export?", "acceptedAnswer": {"@type": "Answer", "text": "Candidate Shorts export as vertical 1080×1920 MP4 (H.264 + AAC) — ready for YouTube Shorts, Reels and TikTok. Manual mode also offers square 1080×1080 and original-shape trims."}}]}</script>
+</head>
+<body>
+<header class="site"><a class="brand" href="/"><img src="/logo.svg" alt="FindAnAI logo">Find<span>An</span>AI</a>
+<nav class="main"><a href="/">Home</a><a href="/ai-tools/">AI Tools</a><a href="/category/">Categories</a><a href="/free-ai-tools/">Free AI Tools</a><a href="/compare/">Compare AI</a><a href="/guides/">AI Guides</a><a href="/find-ai-tool/">Find a Tool</a><a href="/submit-a-tool/">Submit a Tool</a><a href="/about/">About</a></nav></header>
+<div class="wrap">
+<div class="crumbs"><a href="/">Home</a> › <a href="/free-ai-tools/">Free AI Tools</a> › Smart AI Clipper</div>
+<h1>Smart AI Clipper — Find Every Viral Moment in Your Video</h1>
+<p>Upload a long video — a podcast, stream, webinar or vlog. This tool scans it on your own device, finds <strong>every</strong> moment strong enough to stand alone as a Short (not just the single best one), explains why each was picked, then turns any of them into a polished vertical Short with burned-in word-by-word captions, speaker-follow reframing, trimmed dead air and normalised loudness.</p>
+<p class="notice"><strong>Private by design:</strong> your video is never uploaded anywhere. Analysis and rendering run 100% in your browser, on your device. The only downloads are the tools themselves (the video engine, and — only if you choose Auto mode — a speech AI model, cached by your browser for next time).</p>
+
+<div class="drop" id="drop">
+  <strong>Drop your video here, or click to choose a file</strong>
+  <p class="small">MP4, WebM or MOV · Works best with files under ~200&nbsp;MB and videos under ~30 minutes (your device does all the work, so longer files take longer).</p>
+  <input type="file" id="fileInput" accept="video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov" style="display:none">
+</div>
+<p id="fileMeta" class="small"></p>
+<video id="preview" class="player" controls playsinline style="display:none"></video>
+<p id="status" class="status"></p>
+<div id="log"></div>
+
+<div id="step2" style="display:none">
+  <h2>Step 2 — Find the moments</h2>
+  <div class="grid2">
+    <div class="card">
+      <h3>⚡ Quick scan (no download)</h3>
+      <p>Ranks moments by audio energy (excitement, laughter, applause) and scene changes. Fast, but no hook lines and no captions.</p>
+      <button class="btn ghost" id="quickBtn">Run quick scan</button>
+    </div>
+    <div class="card">
+      <h3>🤖 Auto mode (AI transcription)</h3>
+      <p>Downloads a Whisper speech model <strong>once</strong>, then transcribes the video to find real hooks, rank moments by what is actually said, and generate captions.</p>
+      <label for="modelSel">Speech model</label>
+      <select id="modelSel">
+        <option value="tiny">Whisper Tiny — ~42 MB download, fastest</option>
+        <option value="base">Whisper Base — ~80 MB download, more accurate</option>
+      </select>
+      <button class="btn" id="autoBtn">Download model &amp; analyse</button>
+      <p class="small">Transcription runs on your device. On a typical laptop, a 10-minute video takes a few minutes; phones are slower.</p>
+    </div>
+  </div>
+
+  <div id="candSection" style="display:none">
+    <h2>Step 3 — Your candidate Shorts (<span id="candCount">0</span>)</h2>
+    <p>Every moment below cleared the quality bar — we never pad the list with weak segments, so a video with only two strong moments shows two. Export one, tick several, or export them all; batch exports render one by one and each gets its own download button.</p>
+    <div class="card opts">
+      <label><input type="checkbox" id="optCaptions" checked> Burn in captions (needs Auto mode transcript)</label>
+      <label>Caption style
+        <select id="presetSel"></select>
+      </label>
+      <label><input type="checkbox" id="optReframe" checked> Smart reframe (follow the speaker's face)</label>
+      <label><input type="checkbox" id="optSilence" checked> Trim dead air over ~1.2s</label>
+    </div>
+    <p>
+      <button class="btn" id="exportSelBtn">Export ticked Shorts</button>
+      <button class="btn ghost" id="exportAllBtn">Export all</button>
+    </p>
+    <div id="candList"></div>
+  </div>
+</div>
+
+<div id="manualPanel" style="display:none">
+  <h2>Manual mode — cut any part yourself</h2>
+  <div class="card">
+    <div class="opts">
+      <span><label for="mStart">Start (s)</label><br><input type="number" id="mStart" min="0" step="0.1" value="0"></span>
+      <span><label for="mEnd">End (s)</label><br><input type="number" id="mEnd" min="0" step="0.1" value="30"></span>
+      <span><button class="btn ghost small-btn" id="setStartBtn">Set start to playhead</button>
+      <button class="btn ghost small-btn" id="setEndBtn">Set end to playhead</button></span>
+    </div>
+    <label>Start <input type="range" id="mStartR" min="0" step="0.1" value="0"></label>
+    <label>End <input type="range" id="mEndR" min="0" step="0.1" value="30"></label>
+    <p id="mLen" class="small">Clip length: 30.0s</p>
+    <p>
+      <label><input type="radio" name="mfmt" value="vertical" checked> Vertical 9:16 (1080×1920)</label>
+      <label><input type="radio" name="mfmt" value="square"> Square 1:1 (1080×1080)</label>
+      <label><input type="radio" name="mfmt" value="original"> Original shape (trim only)</label>
+    </p>
+    <div id="posRow">
+      <label for="mPos">Crop position (left ↔ right) — slide toward the speaker</label>
+      <input type="range" id="mPos" min="0" max="1" step="0.01" value="0.5">
+    </div>
+    <label for="mTitle">Title text burned onto the clip (optional)</label>
+    <input type="text" id="mTitle" maxlength="60" placeholder="e.g. He said WHAT?!">
+    <p><button class="btn" id="manualBtn">Create clip</button></p>
+  </div>
+</div>
+
+<div id="resultsSection" style="display:none">
+  <h2>Results</h2>
+  <div id="results"></div>
+</div>
+
+<h2>How it works</h2>
+<ol>
+  <li><strong>Energy scan</strong> — loudness peaks across the whole video flag excitement, laughter and emphasis.</li>
+  <li><strong>Speech analysis (Auto mode)</strong> — Whisper transcribes every word with timestamps; dense, fast speech and strong opening lines (questions, numbers, curiosity hooks) score highest.</li>
+  <li><strong>Scene changes</strong> — visually busy sections get a small boost.</li>
+  <li><strong>Every qualifying moment is listed</strong> — ranked, with its hook line and the reasons it was picked. Nothing is padded: weak segments are left out.</li>
+  <li><strong>Polished export</strong> — face-follow vertical crop, word-by-word highlighted captions, dead air over ~1.2s trimmed, loudness normalised to −14 LUFS, gentle fades, 1080×1920 MP4.</li>
+</ol>
+
+<h2>Honest limits</h2>
+<ul>
+  <li>Everything runs on <strong>your</strong> device: a fast laptop renders a 60-second Short in roughly 1–4 minutes; a phone can take much longer. Keep the tab open while rendering.</li>
+  <li>Best with files under ~200 MB and videos under ~30 minutes. Very long or 4K files may run out of browser memory.</li>
+  <li>Auto mode downloads a speech model once (~42 MB Tiny / ~80 MB Base). Captions are only as accurate as the model and your audio — clear speech in English works best; heavy accents, music over speech and noisy rooms reduce accuracy.</li>
+  <li>"Viral-worthy" is a prediction from energy, speech and hook signals — no tool can guarantee views. The final call is always yours: preview before you export.</li>
+  <li>If no face is visible, the crop stays centred (each result tells you which method was used).</li>
+</ul>
+
+<h2>FAQ</h2>
+<h3>Is my video uploaded to a server?</h3><p>No. The file never leaves your device — analysis and rendering happen in your browser using WebAssembly. Close the tab and everything is gone.</p>
+<h3>Why does Auto mode ask to download a model?</h3><p>Speech recognition needs the Whisper AI model. It downloads once (~42–80 MB depending on the model you pick), is cached by your browser, and then works offline. We show the size before anything downloads.</p>
+<h3>How many Shorts will it find?</h3><p>As many as genuinely qualify — up to 10 per video. A focused 10-minute podcast might yield 4–6; a quiet lecture might yield 1–2. We would rather show two strong clips than ten weak ones.</p>
+<h3>Can I adjust a suggested moment?</h3><p>Yes — preview it, and if the boundaries feel off, cut the same section in Manual mode with exact start/end times. A trimmed boundary editor for candidates is on the roadmap.</p>
+<h3>Which formats can I export?</h3><p>Candidate Shorts export as vertical 1080×1920 MP4 (H.264 + AAC) — ready for YouTube Shorts, Reels and TikTok. Manual mode also offers square 1080×1080 and original-shape trims.</p>
+</div>
+<footer class="site"><p>FindAnAI — Find the Right AI Tool for Any Task.</p>
+<p><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms/">Terms of Service</a><a href="/disclaimer/">Disclaimer</a><a href="/editorial-policy/">Editorial Policy</a><a href="/cookie-policy/">Cookie Policy</a><a href="/submit-a-tool/">Submit a Tool</a><a href="/earn-with-ai/">Earn with AI</a></p>
+<p>© 2026 FindAnAI. Tool information is checked against official sources; always confirm pricing on the tool's own website.</p></footer>
+<script>
+  // The preview player stays hidden until a file is chosen.
+  document.getElementById('fileInput').addEventListener('change', function () {
+    if (this.files.length) document.getElementById('preview').style.display = 'block';
+  });
+  document.getElementById('drop').addEventListener('drop', function () {
+    document.getElementById('preview').style.display = 'block';
+  });
+</script>
+<script src="js/config.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
