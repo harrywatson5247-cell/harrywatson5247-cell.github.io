@@ -2,41 +2,28 @@
 // Every number is counted from the real site data; null = not available.
 window.ADMIN_DATA = {
   "generated": "2026-12-05",
-  "tools": 105,
-  "categories": 20,
+  "tools": 106,
+  "categories": 21,
   "pricing": {
     "freemium": 76,
     "paid": 23,
     "open-source": 5,
-    "free": 1
+    "free": 2
   },
   "tools_last_verified": "2026-12-05",
   "tools_added": "2026-12-05",
   "free_utilities": 11,
-  "guides": 38,
+  "guides": 39,
   "comparisons": 10,
-  "total_pages": 231,
-  "sitemap_urls": 230,
+  "total_pages": 234,
+  "sitemap_urls": 233,
   "adsense_status": "Getting ready \u2014 review requested 29 Nov 2026",
   "publisher_id": "ca-pub-1504044373211571",
   "site_url": "https://harrywatson5247-cell.github.io/",
   "repo": "harrywatson5247-cell/harrywatson5247-cell.github.io",
   "traffic": null,
   "earnings": null,
-  "review_queue": [
-    {
-      "file": "2026-12-05-december-ai-launch-wave.md",
-      "modified": "2026-12-05"
-    },
-    {
-      "file": "2026-12-05-proposed-flux-3-1-update.md",
-      "modified": "2026-12-05"
-    },
-    {
-      "file": "2026-12-05-proposed-pillowfort.md",
-      "modified": "2026-12-05"
-    }
-  ],
+  "review_queue": [],
   "automation": [
     {
       "task": "Discover new AI tools",
