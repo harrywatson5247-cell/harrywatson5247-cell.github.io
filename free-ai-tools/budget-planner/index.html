@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Monthly Budget Planner — Private, In Your Browser | FindAnAI</title>
+<meta name="description" content="Plan your monthly budget free: set your income, plan each category, track what you actually spent and see what is left. 100% private — your data stays in your browser.">
+<link rel="canonical" href="https://harrywatson5247-cell.github.io/free-ai-tools/budget-planner/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FindAnAI">
+<meta property="og:title" content="Free Monthly Budget Planner — Private, In Your Browser | FindAnAI">
+<meta property="og:description" content="Plan your monthly budget free: set your income, plan each category, track what you actually spent and see what is left. 100% private — your data stays in your browser.">
+<meta property="og:url" content="https://harrywatson5247-cell.github.io/free-ai-tools/budget-planner/">
+<link rel="stylesheet" href="/assets/hub.css">
+<meta name="google-adsense-account" content="ca-pub-1504044373211571">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1504044373211571" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is my budget data private?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Your income and budget numbers are stored only in your own browser's local storage, on this device. Nothing is uploaded, there is no account and no server copy — FindAnAI cannot see your figures. If you clear your browser data, the budget is cleared with it."}}, {"@type": "Question", "name": "How does the planner work out what I have left?", "acceptedAnswer": {"@type": "Answer", "text": "It subtracts your total actual spending (the 'spent' column) from your monthly income: that is the 'left' figure in the summary. Each category also shows its own remaining amount — planned minus spent — and its bar turns red when spending passes the plan for that category."}}, {"@type": "Question", "name": "Can I add my own budget categories?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The planner starts with rent, food, transport, bills, shopping and other, and you can add custom categories (for example childcare, subscriptions or savings) with the add-category box, and delete any row you do not need."}}, {"@type": "Question", "name": "Should my planned amounts add up to my income?", "acceptedAnswer": {"@type": "Answer", "text": "Ideally, yes — that is the zero-based idea: every unit of income gets a job, including savings. The planner shows your planned total next to your income so you can see if you have planned more than you earn, or left money unassigned."}}]}</script>
+<style>
+.bp-big{background:linear-gradient(135deg,rgba(124,58,237,.25),rgba(37,99,235,.22)),var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:14px 0}
+.bp-big .amt{font-size:1.6rem;font-weight:800;line-height:1.25}
+.bp-bar{height:10px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:6px}
+.bp-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#7C3AED,#2563EB)}
+.bp-bar i.over{background:#F87171}
+.bp-row{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0;background:var(--card)}
+.bp-row-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.bp-row-head strong{font-size:1.02rem}
+.bp-fields{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end;margin-top:6px}
+.bp-fields label{margin:0}
+.bp-del{background:none;border:1px solid var(--line);color:inherit;border-radius:8px;padding:9px 12px;cursor:pointer}
+.bp-rem{font-size:.9rem;margin-top:6px}
+.bp-over{color:#F87171;font-weight:700}
+.bp-add{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end;max-width:520px}
+.bp-top{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;align-items:end}
+@media (max-width:560px){.bp-fields{grid-template-columns:1fr 1fr}.bp-del{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<header class="site"><a class="brand" href="/"><img src="/logo.svg" alt="FindAnAI logo">Find<span>An</span>AI</a>
+<nav class="main"><a href="/">Home</a><a href="/ai-tools/">AI Tools</a><a href="/category/">Categories</a><a href="/free-ai-tools/">Free AI Tools</a><a href="/compare/">Compare AI</a><a href="/guides/">AI Guides</a><a href="/find-ai-tool/">Find a Tool</a><a href="/submit-a-tool/">Submit a Tool</a><a href="/about/">About</a></nav></header>
+<div class="wrap">
+<div class="crumbs"><a href="/">Home</a> › <a href="/free-ai-tools/">Free AI Tools</a> › Monthly Budget Planner</div>
+<h1>Monthly Budget Planner</h1>
+<p>Give every month a plan before it starts: set your income, decide what each category may spend, then enter what you actually spent and watch what is left. Pair it with our <a href="/free-ai-tools/expense-tracker/">Personal Expense Tracker</a> for the day-to-day logging, and see the verified budgeting apps in our <a href="/tasks/plan-a-monthly-budget/">monthly budget guide</a>.</p>
+<p><strong>Private by design:</strong> your income and budget numbers are stored only in this browser's local storage, on this device. Nothing is uploaded, there is no account and no server copy — your data never leaves your device.</p>
+
+<div class="bp-top">
+<div><label for="curSel">Currency (display only)</label>
+<select id="curSel">
+<option value="USD">USD — US Dollar ($)</option>
+<option value="PKR">PKR — Pakistani Rupee (Rs)</option>
+<option value="EUR">EUR — Euro (€)</option>
+<option value="GBP">GBP — British Pound (£)</option>
+<option value="INR">INR — Indian Rupee (₹)</option>
+</select></div>
+<div><label for="income">Monthly income (after tax)</label><input id="income" type="number" min="0" step="0.01" inputmode="decimal" placeholder="e.g. 2500"></div>
+</div>
+
+<div class="bp-big">
+<div class="amt" id="summaryLine">You have $0.00 left of $0.00</div>
+<div class="small" id="summarySub">Planned: $0.00 · Spent so far: $0.00</div>
+<div class="bp-bar"><i id="overallBar" style="width:0%"></i></div>
+<div class="small">The bar shows how much of your income is already spent. It turns red when spending passes your income.</div>
+</div>
+
+<h2>Your budget rows</h2>
+<div id="rows"></div>
+
+<h2>Add a custom category</h2>
+<div class="bp-add">
+<div><label for="newCat">Category name</label><input id="newCat" type="text" maxlength="40" placeholder="e.g. Subscriptions"></div>
+<div><button class="btn" id="addCatBtn" type="button">Add category</button></div>
+</div>
+<p class="small" id="formMsg"></p>
+
+<p><button class="btn ghost" id="resetBtn" type="button">Reset the whole planner</button></p>
+
+<h2>How to use it</h2>
+<ol>
+<li>Enter your monthly after-tax income — everything else is measured against it.</li>
+<li>Set a planned amount for each category. Aim for the plans to add up to roughly your income, savings included as its own row if you like.</li>
+<li>During the month, update the spent column (our Expense Tracker can supply the real numbers). A bar turning red means that category is over plan — move money from another row, consciously, instead of drifting.</li>
+</ol>
+<h2>Honest limits</h2>
+<p>This planner does not connect to your bank, import transactions or remind you — it is a private, manual plan that lives in one browser on one device. Apps that automate all of that exist and several are free to start; our <a href="/tasks/plan-a-monthly-budget/">monthly budget guide</a> compares the verified options, from YNAB's zero-based method to PocketGuard's safe-to-spend number.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>Is my budget data private?</h3>
+<p>Yes. Your income and budget numbers are stored only in your own browser's local storage, on this device. Nothing is uploaded, there is no account and no server copy — FindAnAI cannot see your figures. If you clear your browser data, the budget is cleared with it.</p>
+<h3>How does the planner work out what I have left?</h3>
+<p>It subtracts your total actual spending (the 'spent' column) from your monthly income: that is the 'left' figure in the summary. Each category also shows its own remaining amount — planned minus spent — and its bar turns red when spending passes the plan for that category.</p>
+<h3>Can I add my own budget categories?</h3>
+<p>Yes. The planner starts with rent, food, transport, bills, shopping and other, and you can add custom categories (for example childcare, subscriptions or savings) with the add-category box, and delete any row you do not need.</p>
+<h3>Should my planned amounts add up to my income?</h3>
+<p>Ideally, yes — that is the zero-based idea: every unit of income gets a job, including savings. The planner shows your planned total next to your income so you can see if you have planned more than you earn, or left money unassigned.</p>
+</div>
+<footer class="site"><p>FindAnAI — Find the Right AI Tool for Any Task.</p>
+<p><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms/">Terms of Service</a><a href="/disclaimer/">Disclaimer</a><a href="/editorial-policy/">Editorial Policy</a><a href="/cookie-policy/">Cookie Policy</a><a href="/submit-a-tool/">Submit a Tool</a><a href="/earn-with-ai/">Earn with AI</a></p>
+<p>&copy; 2026 FindAnAI. Tool information is checked against official sources; always confirm pricing on the tool's own website.</p></footer>
+<script>
+(function(){
+var KEY='findanai_budget_planner_v1';
+var SYM={USD:'$',PKR:'Rs ',EUR:'\u20AC',GBP:'\u00A3',INR:'\u20B9'};
+var DEFAULTS=['Rent','Food','Transport','Bills','Shopping','Other'];
+var state={currency:'USD',income:0,rows:[]};
+function defaults(){return DEFAULTS.map(function(n,i){return{id:i+1,name:n,planned:0,spent:0}})}
+try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(p&&Array.isArray(p.rows))state=p;}}catch(e){}
+if(!state.rows.length)state.rows=defaults();
+var $=function(id){return document.getElementById(id)};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+function sym(){return SYM[state.currency]||'$'}
+function fmt(n){return sym()+Number(n||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function esc(s){var d=document.createElement('div');d.textContent=String(s==null?'':s);return d.innerHTML}
+function renderRows(){
+  $('rows').innerHTML=state.rows.map(function(r){
+    return '<div class="bp-row" data-row="'+r.id+'">'
+    +'<div class="bp-row-head"><strong>'+esc(r.name)+'</strong><span class="bp-rem" data-rem></span></div>'
+    +'<div class="bp-fields">'
+    +'<div><label>Planned</label><input type="number" min="0" step="0.01" inputmode="decimal" data-planned value="'+(r.planned||'')+'" placeholder="0"></div>'
+    +'<div><label>Spent</label><input type="number" min="0" step="0.01" inputmode="decimal" data-spent value="'+(r.spent||'')+'" placeholder="0"></div>'
+    +'<div><button type="button" class="bp-del" data-del="'+r.id+'">Delete row</button></div>'
+    +'</div>'
+    +'<div class="bp-bar"><i data-bar style="width:0%"></i></div>'
+    +'</div>';}).join('');
+  $('rows').querySelectorAll('.bp-row').forEach(function(el){
+    var id=+el.getAttribute('data-row');
+    var row=state.rows.filter(function(x){return x.id===id})[0];
+    el.querySelector('[data-planned]').addEventListener('input',function(e){row.planned=parseFloat(e.target.value)||0;save();update();});
+    el.querySelector('[data-spent]').addEventListener('input',function(e){row.spent=parseFloat(e.target.value)||0;save();update();});
+    el.querySelector('[data-del]').addEventListener('click',function(){
+      state.rows=state.rows.filter(function(x){return x.id!==id});save();renderRows();update();});
+  });
+}
+function update(){
+  $('curSel').value=state.currency;
+  if(document.activeElement!==$('income'))$('income').value=state.income||'';
+  var inc=Number(state.income)||0,planned=0,spent=0;
+  state.rows.forEach(function(r){planned+=Number(r.planned)||0;spent+=Number(r.spent)||0;});
+  var left=inc-spent;
+  $('summaryLine').textContent='You have '+fmt(left)+' left of '+fmt(inc);
+  $('summarySub').textContent='Planned: '+fmt(planned)+' \u00B7 Spent so far: '+fmt(spent)+(planned>inc?' \u00B7 Warning: your plan is bigger than your income.':'');
+  var ob=$('overallBar');
+  var pct=inc>0?Math.min(100,spent/inc*100):(spent>0?100:0);
+  ob.style.width=pct+'%';ob.className=spent>inc?'over':'';
+  $('rows').querySelectorAll('.bp-row').forEach(function(el){
+    var id=+el.getAttribute('data-row');
+    var row=state.rows.filter(function(x){return x.id===id})[0];if(!row)return;
+    var p=Number(row.planned)||0,s=Number(row.spent)||0;
+    var bar=el.querySelector('[data-bar]');
+    var pct2=p>0?Math.min(100,s/p*100):(s>0?100:0);
+    bar.style.width=pct2+'%';bar.className=s>p&&p>=0&&s>0?'over':'';
+    var rem=el.querySelector('[data-rem]');
+    var d=p-s;
+    rem.innerHTML=d<0?'<span class="bp-over">Over by '+fmt(-d)+'</span>':fmt(d)+' left of plan';
+  });
+}
+$('income').addEventListener('input',function(e){state.income=parseFloat(e.target.value)||0;save();update();});
+$('curSel').addEventListener('change',function(){state.currency=$('curSel').value;save();update();});
+$('addCatBtn').addEventListener('click',function(){
+  var name=$('newCat').value.trim();
+  if(!name){$('formMsg').textContent='Type a category name first.';return;}
+  var maxId=state.rows.reduce(function(m,r){return Math.max(m,r.id)},0);
+  state.rows.push({id:maxId+1,name:name,planned:0,spent:0});
+  $('newCat').value='';save();renderRows();update();$('formMsg').textContent='Category added.';
+});
+$('resetBtn').addEventListener('click',function(){
+  if(window.confirm('Reset the whole planner? Income, plans and spending figures stored in this browser will be deleted.')){
+    state={currency:state.currency,income:0,rows:defaults()};save();renderRows();update();$('formMsg').textContent='Planner reset.';}
+});
+renderRows();update();
+})();
+</script>
+</body>
+</html>

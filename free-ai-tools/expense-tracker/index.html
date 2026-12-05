@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Personal Expense Tracker — Private, In Your Browser | FindAnAI</title>
+<meta name="description" content="Track your daily expenses free: add expenses, see today, week and month totals, a per-category breakdown and export CSV. 100% private — your data stays in your browser.">
+<link rel="canonical" href="https://harrywatson5247-cell.github.io/free-ai-tools/expense-tracker/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FindAnAI">
+<meta property="og:title" content="Free Personal Expense Tracker — Private, In Your Browser | FindAnAI">
+<meta property="og:description" content="Track your daily expenses free: add expenses, see today, week and month totals, a per-category breakdown and export CSV. 100% private — your data stays in your browser.">
+<meta property="og:url" content="https://harrywatson5247-cell.github.io/free-ai-tools/expense-tracker/">
+<link rel="stylesheet" href="/assets/hub.css">
+<meta name="google-adsense-account" content="ca-pub-1504044373211571">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1504044373211571" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is my expense data private?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Your expenses are stored only in your own browser's local storage, on this device. Nothing is uploaded, there is no account and no server copy — FindAnAI cannot see your data. The trade-off: if you clear your browser data or switch devices, the records are gone, so export a CSV when you want a backup."}}, {"@type": "Question", "name": "Does this tracker connect to my bank account?", "acceptedAnswer": {"@type": "Answer", "text": "No — and that is deliberate. You type each expense in yourself, which keeps the tool completely private and free. If you want automatic tracking that syncs your accounts, see our guide to the best apps to track expenses, which lists verified apps like Rocket Money and PocketGuard."}}, {"@type": "Question", "name": "How do the today, week and month totals work?", "acceptedAnswer": {"@type": "Answer", "text": "Every expense has a date. The totals add up the expenses dated today, the expenses dated in the current week (Monday to Sunday), and the expenses dated in the current calendar month. The per-category breakdown bars also use the current month, so you can see where this month's money went."}}, {"@type": "Question", "name": "Can I change the currency?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — choose USD, PKR, EUR, GBP or INR at the top. The selector only changes how amounts are displayed; it does not convert between currencies, so enter all your expenses in one currency for the totals to make sense."}}]}</script>
+<style>
+.et-big{background:linear-gradient(135deg,rgba(124,58,237,.25),rgba(37,99,235,.22)),var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:14px 0}
+.et-big .amt{font-size:2rem;font-weight:800;line-height:1.1}
+.et-totals{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.et-totals .card{margin:0}
+.et-totals .v{font-size:1.35rem;font-weight:800}
+.et-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:end}
+.et-form label{margin:0}
+.et-row{display:flex;gap:10px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin:7px 0;background:var(--card)}
+.et-row .meta{min-width:0}
+.et-row .note{color:var(--muted,#9aa);font-size:.88rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.et-row .sum{font-weight:700;white-space:nowrap}
+.et-del{background:none;border:1px solid var(--line);color:inherit;border-radius:8px;padding:5px 10px;cursor:pointer;font-size:.85rem}
+.et-bar-row{margin:9px 0}
+.et-bar-head{display:flex;justify-content:space-between;font-size:.92rem;margin-bottom:4px}
+.et-bar{height:10px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+.et-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#7C3AED,#2563EB)}
+.et-actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.et-currency{max-width:230px}
+</style>
+</head>
+<body>
+<header class="site"><a class="brand" href="/"><img src="/logo.svg" alt="FindAnAI logo">Find<span>An</span>AI</a>
+<nav class="main"><a href="/">Home</a><a href="/ai-tools/">AI Tools</a><a href="/category/">Categories</a><a href="/free-ai-tools/">Free AI Tools</a><a href="/compare/">Compare AI</a><a href="/guides/">AI Guides</a><a href="/find-ai-tool/">Find a Tool</a><a href="/submit-a-tool/">Submit a Tool</a><a href="/about/">About</a></nav></header>
+<div class="wrap">
+<div class="crumbs"><a href="/">Home</a> › <a href="/free-ai-tools/">Free AI Tools</a> › Personal Expense Tracker</div>
+<h1>Personal Expense Tracker</h1>
+<p>See where your money actually goes. Add each expense as you spend, and this tracker totals up today, this week and this month, breaks the month down by category, and exports a CSV whenever you want one. Pair it with our <a href="/free-ai-tools/budget-planner/">Monthly Budget Planner</a> and the verified apps in our <a href="/tasks/track-expenses/">expense tracking guide</a>.</p>
+<p><strong>Private by design:</strong> your expenses are stored only in this browser's local storage, on this device. Nothing is uploaded, there is no account and no server copy — your data never leaves your device.</p>
+
+<label for="curSel">Currency (display only)</label>
+<select id="curSel" class="et-currency">
+<option value="USD">USD — US Dollar ($)</option>
+<option value="PKR">PKR — Pakistani Rupee (Rs)</option>
+<option value="EUR">EUR — Euro (€)</option>
+<option value="GBP">GBP — British Pound (£)</option>
+<option value="INR">INR — Indian Rupee (₹)</option>
+</select>
+
+<div class="et-big">
+<div class="small">Spent this month</div>
+<div class="amt" id="monthTotal">$0.00</div>
+<div class="small">Your running total for the current calendar month — the number that matters most.</div>
+</div>
+
+<div class="et-totals">
+<div class="card"><div class="small">Today</div><div class="v" id="tToday">$0.00</div></div>
+<div class="card"><div class="small">This week (Mon–Sun)</div><div class="v" id="tWeek">$0.00</div></div>
+<div class="card"><div class="small">This month</div><div class="v" id="tMonth">$0.00</div></div>
+</div>
+
+<h2>Add an expense</h2>
+<div class="et-form">
+<div><label for="amt">Amount</label><input id="amt" type="number" min="0" step="0.01" inputmode="decimal" placeholder="e.g. 12.50"></div>
+<div><label for="cat">Category</label><select id="cat"></select></div>
+<div><label for="note">Note (optional)</label><input id="note" type="text" maxlength="80" placeholder="e.g. Groceries at the market"></div>
+<div><label for="date">Date</label><input id="date" type="date"></div>
+<div><button class="btn" id="addBtn" type="button">Add expense</button></div>
+</div>
+<p class="small" id="formMsg"></p>
+
+<h2>Where this month went</h2>
+<div id="bars"><p class="small">No expenses recorded for this month yet — add your first one above.</p></div>
+
+<h2>Your expenses</h2>
+<div id="list"></div>
+<p class="small" id="emptyMsg">Nothing here yet. Your added expenses will appear in this list, newest first, and stay saved in this browser.</p>
+
+<div class="et-actions">
+<button class="btn ghost" id="exportBtn" type="button">Export CSV</button>
+<button class="btn ghost" id="clearBtn" type="button">Clear all data</button>
+</div>
+
+<h2>How to use it</h2>
+<ol>
+<li>Add each expense the day you make it — amount, category, a short note, and the date (today is pre-filled).</li>
+<li>Glance at the month total and the category bars once a week; the biggest bar is your biggest lever.</li>
+<li>Export a CSV at month end if you want a backup or a spreadsheet copy — remember, the live data exists only in this browser.</li>
+</ol>
+<h2>Honest limits</h2>
+<p>This is a manual tracker, not a bank-connected app: it cannot import statements or categorise automatically, and it lives in one browser on one device. That is the price of total privacy and zero cost. If you want automatic syncing instead, our <a href="/tasks/track-expenses/">expense tracking guide</a> lists the verified apps that do it, free plans included.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>Is my expense data private?</h3>
+<p>Yes. Your expenses are stored only in your own browser's local storage, on this device. Nothing is uploaded, there is no account and no server copy — FindAnAI cannot see your data. The trade-off: if you clear your browser data or switch devices, the records are gone, so export a CSV when you want a backup.</p>
+<h3>Does this tracker connect to my bank account?</h3>
+<p>No — and that is deliberate. You type each expense in yourself, which keeps the tool completely private and free. If you want automatic tracking that syncs your accounts, see our guide to the <a href="/tasks/track-expenses/">best apps to track expenses</a>, which lists verified apps like Rocket Money and PocketGuard.</p>
+<h3>How do the today, week and month totals work?</h3>
+<p>Every expense has a date. The totals add up the expenses dated today, the expenses dated in the current week (Monday to Sunday), and the expenses dated in the current calendar month. The per-category breakdown bars also use the current month, so you can see where this month's money went.</p>
+<h3>Can I change the currency?</h3>
+<p>Yes — choose USD, PKR, EUR, GBP or INR at the top. The selector only changes how amounts are displayed; it does not convert between currencies, so enter all your expenses in one currency for the totals to make sense.</p>
+</div>
+<footer class="site"><p>FindAnAI — Find the Right AI Tool for Any Task.</p>
+<p><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms/">Terms of Service</a><a href="/disclaimer/">Disclaimer</a><a href="/editorial-policy/">Editorial Policy</a><a href="/cookie-policy/">Cookie Policy</a><a href="/submit-a-tool/">Submit a Tool</a><a href="/earn-with-ai/">Earn with AI</a></p>
+<p>&copy; 2026 FindAnAI. Tool information is checked against official sources; always confirm pricing on the tool's own website.</p></footer>
+<script>
+(function(){
+var KEY='findanai_expense_tracker_v1';
+var SYM={USD:'$',PKR:'Rs ',EUR:'\u20AC',GBP:'\u00A3',INR:'\u20B9'};
+var CATS=['Food','Transport','Rent','Bills','Shopping','Health','Entertainment','Education','Other'];
+var state={currency:'USD',expenses:[]};
+try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(p&&Array.isArray(p.expenses))state=p;}}catch(e){}
+var $=function(id){return document.getElementById(id)};
+var curSel=$('curSel'),amtEl=$('amt'),catEl=$('cat'),noteEl=$('note'),dateEl=$('date');
+CATS.forEach(function(c){var o=document.createElement('option');o.value=c;o.textContent=c;catEl.appendChild(o);});
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+function sym(){return SYM[state.currency]||'$'}
+function fmt(n){return sym()+Number(n||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function esc(s){var d=document.createElement('div');d.textContent=String(s==null?'':s);return d.innerHTML}
+function todayStr(d){d=d||new Date();var m=String(d.getMonth()+1).padStart(2,'0'),dd=String(d.getDate()).padStart(2,'0');return d.getFullYear()+'-'+m+'-'+dd}
+function weekRange(){var now=new Date();var dow=(now.getDay()+6)%7;var start=new Date(now.getFullYear(),now.getMonth(),now.getDate()-dow);var end=new Date(start.getFullYear(),start.getMonth(),start.getDate()+7);return[start,end]}
+function render(){
+  curSel.value=state.currency;
+  var now=new Date(),tStr=todayStr(now),mPrefix=tStr.slice(0,7),wr=weekRange();
+  var tT=0,tW=0,tM=0,byCat={};
+  state.expenses.forEach(function(x){
+    var a=Number(x.amount)||0;
+    if(x.date===tStr)tT+=a;
+    if(x.date&&x.date.slice(0,7)===mPrefix){tM+=a;byCat[x.category]=(byCat[x.category]||0)+a;}
+    if(x.date){var parts=x.date.split('-');var dt=new Date(+parts[0],+parts[1]-1,+parts[2]);if(dt>=wr[0]&&dt<wr[1])tW+=a;}
+  });
+  $('tToday').textContent=fmt(tT);
+  $('tWeek').textContent=fmt(tW);
+  $('tMonth').textContent=fmt(tM);
+  $('monthTotal').textContent=fmt(tM);
+  var cats=Object.keys(byCat).sort(function(a,b){return byCat[b]-byCat[a]});
+  if(!cats.length){$('bars').innerHTML='<p class="small">No expenses recorded for this month yet \u2014 add your first one above.</p>';}
+  else{$('bars').innerHTML=cats.map(function(c){var v=byCat[c];var pct=tM>0?Math.round(v/tM*100):0;
+    return '<div class="et-bar-row"><div class="et-bar-head"><span>'+esc(c)+'</span><span>'+fmt(v)+' \u00B7 '+pct+'%</span></div><div class="et-bar"><i style="width:'+pct+'%"></i></div></div>';}).join('');}
+  var sorted=state.expenses.slice().sort(function(a,b){return (b.date||'').localeCompare(a.date||'')|| (b.id-a.id)});
+  $('emptyMsg').style.display=sorted.length?'none':'';
+  $('list').innerHTML=sorted.map(function(x){
+    return '<div class="et-row"><div class="meta"><strong>'+esc(x.category)+'</strong> <span class="note">'+esc(x.date||'')+(x.note?' \u00B7 '+esc(x.note):'')+'</span></div><span class="sum">'+fmt(x.amount)+'</span><button type="button" class="et-del" data-del="'+x.id+'">Delete</button></div>';}).join('');
+  $('list').querySelectorAll('[data-del]').forEach(function(b){b.addEventListener('click',function(){
+    var id=+b.getAttribute('data-del');state.expenses=state.expenses.filter(function(x){return x.id!==id});save();render();});});
+}
+function addExpense(){
+  var a=parseFloat(amtEl.value);
+  if(!a||a<=0){$('formMsg').textContent='Enter an amount greater than zero first.';return;}
+  var d=dateEl.value||todayStr();
+  state.expenses.push({id:Date.now(),amount:Math.round(a*100)/100,category:catEl.value,note:noteEl.value.trim(),date:d});
+  save();amtEl.value='';noteEl.value='';dateEl.value=todayStr();$('formMsg').textContent='Added. It is saved in this browser only.';render();
+}
+$('addBtn').addEventListener('click',addExpense);
+amtEl.addEventListener('keydown',function(e){if(e.key==='Enter')addExpense();});
+curSel.addEventListener('change',function(){state.currency=curSel.value;save();render();});
+$('exportBtn').addEventListener('click',function(){
+  var rows=[['Date','Category','Note','Amount','Currency']];
+  state.expenses.slice().sort(function(a,b){return (a.date||'').localeCompare(b.date||'')}).forEach(function(x){
+    rows.push([x.date||'',x.category||'',(x.note||'').replace(/"/g,'""'),Number(x.amount||0).toFixed(2),state.currency]);});
+  var csv=rows.map(function(r){return r.map(function(c){return '"'+String(c)+'"'}).join(',')}).join('\n');
+  var blob=new Blob([csv],{type:'text/csv'});var url=URL.createObjectURL(blob);
+  var a=document.createElement('a');a.href=url;a.download='findanai-expenses.csv';document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(url)},2000);
+});
+$('clearBtn').addEventListener('click',function(){
+  if(!state.expenses.length){$('formMsg').textContent='There is nothing to clear yet.';return;}
+  if(window.confirm('Delete ALL saved expenses from this browser? This cannot be undone.')){
+    state.expenses=[];save();render();$('formMsg').textContent='All expense data cleared from this browser.';}
+});
+dateEl.value=todayStr();
+render();
+})();
+</script>
+</body>
+</html>
