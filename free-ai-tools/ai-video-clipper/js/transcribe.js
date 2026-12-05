@@ -19,17 +19,21 @@ export async function loadTranscriber(modelKey, onProgress) {
       env.backends.onnx.wasm.wasmPaths = ASSETS.transformersWasmDir;
       env.backends.onnx.wasm.numThreads = Math.min(4, navigator.hardwareConcurrency || 2);
     }
-    const asr = await pipeline('automatic-speech-recognition', model.id, {
-      dtype: 'q8',
-      device: 'wasm',
-      progress_callback: p => {
-        if (!onProgress) return;
-        if (p.status === 'progress' && p.file) {
-          onProgress({ file: p.file, pct: Math.round(p.progress || 0), loaded: p.loaded, total: p.total });
-        } else if (p.status === 'ready') onProgress({ file: '', pct: 100 });
-      },
+    const progress_callback = p => {
+      if (!onProgress) return;
+      if (p.status === 'progress' && p.file) {
+        onProgress({ file: p.file, pct: Math.round(p.progress || 0), loaded: p.loaded, total: p.total });
+      } else if (p.status === 'ready') onProgress({ file: '', pct: 100 });
+    };
+    const make = device => pipeline('automatic-speech-recognition', model.id, {
+      dtype: 'q8', device, progress_callback,
     });
-    return asr;
+    // WebGPU is several times faster where the browser offers it; if the
+    // GPU path fails for any reason, fall back to WASM automatically.
+    if (typeof navigator !== 'undefined' && navigator.gpu) {
+      try { return await make('webgpu'); } catch { /* fall through to WASM */ }
+    }
+    return make('wasm');
   })();
   return asrPromise;
 }

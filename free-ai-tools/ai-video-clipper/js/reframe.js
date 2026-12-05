@@ -25,7 +25,7 @@ export async function loadFaceDetector() {
 export async function sampleFaceTrack(video, start, end, onProgress) {
   const detector = await loadFaceDetector();
   const canvas = document.createElement('canvas');
-  canvas.width = 320; canvas.height = 180;
+  canvas.width = 256; canvas.height = 144;
   const cx2d = canvas.getContext('2d', { willReadFrequently: true });
   const seekTo = t => new Promise((res, rej) => {
     const to = setTimeout(() => rej(new Error('seek timeout')), 4000);
@@ -34,7 +34,9 @@ export async function sampleFaceTrack(video, start, end, onProgress) {
   });
   const centres = [];
   const dur = end - start;
-  const n = Math.min(24, Math.max(6, Math.floor(dur / 2)));
+  // Sparse sampling — about 1 frame per second (capped at 45) is plenty for
+  // a stable median crop window, and keeps the seeks cheap.
+  const n = Math.min(45, Math.max(6, Math.round(dur)));
   const wasPaused = video.paused;
   video.pause();
   for (let i = 0; i < n; i++) {

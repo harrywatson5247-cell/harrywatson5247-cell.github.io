@@ -171,7 +171,12 @@ export async function exportClip(opts) {
     try {
       const sil = await detectSilences(opts.inputName, opts.start, segDur, 1.2);
       const res = keepRangesFromSilences(segDur, sil, 1.2, 0.3);
-      if (res.removed >= 0.8 && res.ranges.length > 1) { keepRanges = res.ranges; removed = res.removed; }
+      // Skip dead-air removal when the silence found is negligible (under
+      // ~1s and under 5% of the segment): one straight encode is faster
+      // and avoids pointless cuts. The main encode is a single
+      // filter-graph pass either way — there is no second encode.
+      const negligible = res.removed < Math.max(1.0, segDur * 0.05);
+      if (!negligible && res.ranges.length > 1) { keepRanges = res.ranges; removed = res.removed; }
     } catch { /* silence trim is best-effort */ }
   }
   const totalDur = keepRanges ? keepRanges.reduce((a, [s, e]) => a + (e - s), 0) : segDur;

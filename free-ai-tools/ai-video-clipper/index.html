@@ -66,8 +66,17 @@ video.player{width:100%;max-height:480px;background:#000;border-radius:12px;marg
 .opts label{font-weight:400}
 .notice{border:1px solid var(--purple);border-radius:12px;padding:14px 16px;background:rgba(124,58,237,.07)}
 .result video{margin-top:8px}
+.breakdown{margin:10px 0 4px;display:grid;gap:5px}
+.sb-row{display:grid;grid-template-columns:110px 1fr 92px;gap:10px;align-items:center;font-size:13px;color:var(--mut)}
+.sb-track{height:8px;background:#0b0e14;border:1px solid var(--line);border-radius:6px;overflow:hidden;display:block}
+.sb-fill{display:block;height:100%;background:linear-gradient(90deg,var(--purple),var(--blue))}
+.sb-val{font-weight:700;color:var(--ink)}
+.chiprow{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}
+.tag{font-size:12px;font-weight:700;padding:2px 9px;border-radius:20px;background:rgba(37,99,235,.16);border:1px solid var(--blue);color:#93c5fd}
+.fld{display:block;font-weight:700;font-size:.9rem;margin:10px 0 2px}
+.fld input{width:100%;font-weight:400}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is my video uploaded to a server?", "acceptedAnswer": {"@type": "Answer", "text": "No. The file never leaves your device — analysis and rendering happen in your browser using WebAssembly. Close the tab and everything is gone."}}, {"@type": "Question", "name": "Why does Auto mode ask to download a model?", "acceptedAnswer": {"@type": "Answer", "text": "Speech recognition needs the Whisper AI model. It downloads once (~42–80 MB depending on the model you pick), is cached by your browser, and then works offline. We show the size before anything downloads."}}, {"@type": "Question", "name": "How many Shorts will it find?", "acceptedAnswer": {"@type": "Answer", "text": "As many as genuinely qualify — up to 10 per video. A focused 10-minute podcast might yield 4–6; a quiet lecture might yield 1–2. We would rather show two strong clips than ten weak ones."}}, {"@type": "Question", "name": "Can I adjust a suggested moment?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — preview it, and if the boundaries feel off, cut the same section in Manual mode with exact start/end times. A trimmed boundary editor for candidates is on the roadmap."}}, {"@type": "Question", "name": "Which formats can I export?", "acceptedAnswer": {"@type": "Answer", "text": "Candidate Shorts export as vertical 1080×1920 MP4 (H.264 + AAC) — ready for YouTube Shorts, Reels and TikTok. Manual mode also offers square 1080×1080 and original-shape trims."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is my video uploaded to a server?", "acceptedAnswer": {"@type": "Answer", "text": "No. The file never leaves your device — analysis and rendering happen in your browser using WebAssembly. Close the tab and everything is gone."}}, {"@type": "Question", "name": "Why does Auto mode ask to download a model?", "acceptedAnswer": {"@type": "Answer", "text": "Speech recognition needs the Whisper AI model. It downloads once (~42–80 MB depending on the model you pick), is cached by your browser, and then works offline. We show the size before anything downloads."}}, {"@type": "Question", "name": "How many Shorts will it find?", "acceptedAnswer": {"@type": "Answer", "text": "As many as genuinely qualify — up to 10 per video. A focused 10-minute podcast might yield 4–6; a quiet lecture might yield 1–2. We would rather show two strong clips than ten weak ones."}}, {"@type": "Question", "name": "Can I adjust a suggested moment?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — preview it, and if the boundaries feel off, cut the same section in Manual mode with exact start/end times. A trimmed boundary editor for candidates is on the roadmap."}}, {"@type": "Question", "name": "Which formats can I export?", "acceptedAnswer": {"@type": "Answer", "text": "Candidate Shorts export as vertical 1080×1920 MP4 (H.264 + AAC) — ready for YouTube Shorts, Reels and TikTok. Manual mode also offers square 1080×1080 and original-shape trims."}}, {"@type": "Question", "name": "How is the viral score worked out?", "acceptedAnswer": {"@type": "Answer", "text": "Each candidate gets a 0–100 total with a visible breakdown. Hook strength scores the opening line — questions, numbers, curiosity words such as secret or never, emotional words and a loud opening burst all raise it. Energy compares how loud and lively the clip's audio is with the rest of the video. Speech density measures how much talking the clip holds. Pacing combines the scene-change rate with how little dead air there is. These are transparent on-device heuristics — the breakdown is shown so you can judge for yourself, and no score can guarantee views."}}, {"@type": "Question", "name": "Where do the suggested titles and hashtags come from?", "acceptedAnswer": {"@type": "Answer", "text": "The title is the strongest line actually spoken in the clip, cleaned up and shortened to fit. The hashtags are the most repeated meaningful words in that clip's transcript. Both are suggestions: edit them on the card before exporting. The title is burned onto the video (untick the option if you don't want it); the hashtags appear with your finished clip, ready to paste into your post."}}]}</script>
 </head>
 <body>
 <header class="site"><a class="brand" href="/"><img src="/logo.svg" alt="FindAnAI logo">Find<span>An</span>AI</a>
@@ -75,7 +84,7 @@ video.player{width:100%;max-height:480px;background:#000;border-radius:12px;marg
 <div class="wrap">
 <div class="crumbs"><a href="/">Home</a> › <a href="/free-ai-tools/">Free AI Tools</a> › Smart AI Clipper</div>
 <h1>Smart AI Clipper — Find Every Viral Moment in Your Video</h1>
-<p>Upload a long video — a podcast, stream, webinar or vlog. This tool scans it on your own device, finds <strong>every</strong> moment strong enough to stand alone as a Short (not just the single best one), explains why each was picked, then turns any of them into a polished vertical Short with burned-in word-by-word captions, speaker-follow reframing, trimmed dead air and normalised loudness.</p>
+<p>Upload a long video — a podcast, stream, webinar or vlog. This tool scans it on your own device, finds <strong>every</strong> moment strong enough to stand alone as a Short (not just the single best one), scores each one with a visible <strong>viral score breakdown</strong> — hook strength, energy, speech density and pacing — suggests a title and hashtags from what is actually said, then turns any of them into a polished vertical Short with burned-in word-by-word captions, speaker-follow reframing, trimmed dead air and normalised loudness.</p>
 <p class="notice"><strong>Private by design:</strong> your video is never uploaded anywhere. Analysis and rendering run 100% in your browser, on your device. The only downloads are the tools themselves (the video engine, and — only if you choose Auto mode — a speech AI model, cached by your browser for next time).</p>
 
 <div class="drop" id="drop">
@@ -98,7 +107,7 @@ video.player{width:100%;max-height:480px;background:#000;border-radius:12px;marg
     </div>
     <div class="card">
       <h3>🤖 Auto mode (AI transcription)</h3>
-      <p>Downloads a Whisper speech model <strong>once</strong>, then transcribes the video to find real hooks, rank moments by what is actually said, and generate captions.</p>
+      <p>First a fast energy + scene scan finds the strong moments (seconds, no download). Then a Whisper speech model — downloaded <strong>once</strong> — transcribes <strong>only those moments</strong>, not the whole video, to analyse each opening line (questions, numbers, curiosity and emotional words), score every moment, suggest a title and hashtags, and generate captions. That is why it stays fast.</p>
       <label for="modelSel">Speech model</label>
       <select id="modelSel">
         <option value="tiny">Whisper Tiny — ~42 MB download, fastest</option>
@@ -111,7 +120,7 @@ video.player{width:100%;max-height:480px;background:#000;border-radius:12px;marg
 
   <div id="candSection" style="display:none">
     <h2>Step 3 — Your candidate Shorts (<span id="candCount">0</span>)</h2>
-    <p>Every moment below cleared the quality bar — we never pad the list with weak segments, so a video with only two strong moments shows two. Export one, tick several, or export them all; batch exports render one by one and each gets its own download button.</p>
+    <p>Every moment below cleared the quality bar — we never pad the list with weak segments, so a video with only two strong moments shows two. Each card shows its viral score breakdown and the signals behind it, plus an editable title and hashtag suggestions taken from the clip's own words. Export one, tick several, or export them all; batch exports render one by one and each gets its own download button.</p>
     <div class="card opts">
       <label><input type="checkbox" id="optCaptions" checked> Burn in captions (needs Auto mode transcript)</label>
       <label>Caption style
@@ -119,6 +128,7 @@ video.player{width:100%;max-height:480px;background:#000;border-radius:12px;marg
       </label>
       <label><input type="checkbox" id="optReframe" checked> Smart reframe (follow the speaker's face)</label>
       <label><input type="checkbox" id="optSilence" checked> Trim dead air over ~1.2s</label>
+      <label><input type="checkbox" id="optTitle" checked> Burn each clip's title onto the video</label>
     </div>
     <p>
       <button class="btn" id="exportSelBtn">Export ticked Shorts</button>
@@ -163,9 +173,10 @@ video.player{width:100%;max-height:480px;background:#000;border-radius:12px;marg
 <h2>How it works</h2>
 <ol>
   <li><strong>Energy scan</strong> — loudness peaks across the whole video flag excitement, laughter and emphasis.</li>
-  <li><strong>Speech analysis (Auto mode)</strong> — Whisper transcribes every word with timestamps; dense, fast speech and strong opening lines (questions, numbers, curiosity hooks) score highest.</li>
+  <li><strong>Speech analysis (Auto mode)</strong> — Whisper transcribes only the candidate moments (never the whole video unless no moment qualifies), with word timestamps; dense, fast speech and strong opening lines (questions, numbers, curiosity hooks) score highest. WebGPU is used automatically when your browser offers it, with a WASM fallback.</li>
   <li><strong>Scene changes</strong> — visually busy sections get a small boost.</li>
-  <li><strong>Every qualifying moment is listed</strong> — ranked, with its hook line and the reasons it was picked. Nothing is padded: weak segments are left out.</li>
+  <li><strong>Every qualifying moment is listed</strong> — ranked, with its hook line, the reasons it was picked, and a <strong>viral score breakdown</strong>: hook strength (opening-line analysis plus loud opening bursts), energy, speech density and pacing. Nothing is padded: weak segments are left out.</li>
+  <li><strong>Auto title &amp; hashtags</strong> — the strongest spoken line becomes a suggested title (burned onto the video if you leave the option on), and the most repeated meaningful words in the clip become hashtag suggestions. Edit either on the card before exporting.</li>
   <li><strong>Polished export</strong> — face-follow vertical crop, word-by-word highlighted captions, dead air over ~1.2s trimmed, loudness normalised to −14 LUFS, gentle fades, 1080×1920 MP4.</li>
 </ol>
 
@@ -184,6 +195,8 @@ video.player{width:100%;max-height:480px;background:#000;border-radius:12px;marg
 <h3>How many Shorts will it find?</h3><p>As many as genuinely qualify — up to 10 per video. A focused 10-minute podcast might yield 4–6; a quiet lecture might yield 1–2. We would rather show two strong clips than ten weak ones.</p>
 <h3>Can I adjust a suggested moment?</h3><p>Yes — preview it, and if the boundaries feel off, cut the same section in Manual mode with exact start/end times. A trimmed boundary editor for candidates is on the roadmap.</p>
 <h3>Which formats can I export?</h3><p>Candidate Shorts export as vertical 1080×1920 MP4 (H.264 + AAC) — ready for YouTube Shorts, Reels and TikTok. Manual mode also offers square 1080×1080 and original-shape trims.</p>
+<h3>How is the viral score worked out?</h3><p>Each candidate gets a 0–100 total with a visible breakdown. Hook strength scores the opening line — questions, numbers, curiosity words such as secret or never, emotional words and a loud opening burst all raise it. Energy compares how loud and lively the clip's audio is with the rest of the video. Speech density measures how much talking the clip holds. Pacing combines the scene-change rate with how little dead air there is. These are transparent on-device heuristics — the breakdown is shown so you can judge for yourself, and no score can guarantee views.</p>
+<h3>Where do the suggested titles and hashtags come from?</h3><p>The title is the strongest line actually spoken in the clip, cleaned up and shortened to fit. The hashtags are the most repeated meaningful words in that clip's transcript. Both are suggestions: edit them on the card before exporting. The title is burned onto the video (untick the option if you don't want it); the hashtags appear with your finished clip, ready to paste into your post.</p>
 </div>
 <footer class="site"><p>FindAnAI — Find the Right AI Tool for Any Task.</p>
 <p><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms/">Terms of Service</a><a href="/disclaimer/">Disclaimer</a><a href="/editorial-policy/">Editorial Policy</a><a href="/cookie-policy/">Cookie Policy</a><a href="/submit-a-tool/">Submit a Tool</a><a href="/earn-with-ai/">Earn with AI</a></p>

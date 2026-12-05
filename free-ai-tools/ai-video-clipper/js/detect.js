@@ -34,34 +34,39 @@ export async function toWhisperAudio(audioBuffer) {
   return rendered.getChannelData(0);
 }
 
-// RMS energy per bucket (default 0.25s). Returns Float32Array of dB-ish values
-// normalised later; here raw RMS.
-export function energyCurve(audioBuffer, bucketSec = 0.25) {
-  const sr = audioBuffer.sampleRate;
-  const ch0 = audioBuffer.getChannelData(0);
-  const ch1 = audioBuffer.numberOfChannels > 1 ? audioBuffer.getChannelData(1) : null;
-  const bucket = Math.floor(sr * bucketSec);
-  const n = Math.ceil(ch0.length / bucket);
+// RMS energy per bucket (default 0.25s) from raw mono samples. Working on
+// the 16 kHz mono downsample (the same samples Whisper consumes) is ~6x
+// less data than native-rate stereo — this is the fast path.
+export function energyFromSamples(samples, sampleRate, bucketSec = 0.25) {
+  const bucket = Math.floor(sampleRate * bucketSec);
+  const n = Math.ceil(samples.length / bucket);
   const out = new Float32Array(n);
   for (let i = 0; i < n; i++) {
-    let sum = 0; const start = i * bucket, end = Math.min(ch0.length, start + bucket);
-    for (let j = start; j < end; j++) {
-      const v = ch1 ? (ch0[j] + ch1[j]) / 2 : ch0[j];
-      sum += v * v;
-    }
+    let sum = 0; const start = i * bucket, end = Math.min(samples.length, start + bucket);
+    for (let j = start; j < end; j++) sum += samples[j] * samples[j];
     out[i] = Math.sqrt(sum / Math.max(1, end - start));
   }
   return out;
 }
 
+// RMS energy per bucket (default 0.25s). Returns Float32Array of raw RMS.
+export function energyCurve(audioBuffer, bucketSec = 0.25) {
+  const ch0 = audioBuffer.getChannelData(0);
+  const ch1 = audioBuffer.numberOfChannels > 1 ? audioBuffer.getChannelData(1) : null;
+  if (!ch1) return energyFromSamples(ch0, audioBuffer.sampleRate, bucketSec);
+  const mono = new Float32Array(ch0.length);
+  for (let i = 0; i < ch0.length; i++) mono[i] = (ch0[i] + ch1[i]) / 2;
+  return energyFromSamples(mono, audioBuffer.sampleRate, bucketSec);
+}
+
 // ---------- scene changes ----------
-// Sample frames at `stepSec` intervals onto a 64x36 canvas and count strong
-// frame-to-frame changes per second. Uses the page's <video> element.
+// Sparse sampling: one frame every ~2s onto a small 160x90 canvas, counting
+// strong frame-to-frame changes per second. Uses the page's <video> element.
 export async function sceneCurve(video, url, duration, onProgress) {
   const canvas = document.createElement('canvas');
-  canvas.width = 64; canvas.height = 36;
+  canvas.width = 160; canvas.height = 90;
   const cx = canvas.getContext('2d', { willReadFrequently: true });
-  const step = Math.max(1, Math.floor(duration / 300)); // at most ~300 samples
+  const step = Math.max(2, Math.floor(duration / 300)); // ~2s steps, at most ~300 samples
   const perSec = new Float32Array(Math.ceil(duration));
   let prev = null;
   const seekTo = t => new Promise((res, rej) => {
@@ -90,6 +95,67 @@ export async function sceneCurve(video, url, duration, onProgress) {
 
 // ---------- scoring ----------
 const HOOK_WORDS = ['how', 'why', 'what', 'secret', 'never', 'stop', 'watch', 'nobody', 'everybody', 'mistake', 'truth', 'free', 'money', 'hack', 'trick', 'first', 'last', 'best', 'worst', 'always', 'imagine', 'listen', 'look'];
+
+// ---------- hook analysis (v2) ----------
+// Transparent text signals on a spoken line. Nothing here is a black box:
+// every point maps to a chip the UI can show the user.
+const CURIOSITY_WORDS = ['secret', 'never', 'stop', 'mistake', 'nobody', 'everybody', 'truth', 'shocking', 'surprising', 'actually', 'finally', 'warning', 'dangerous', 'banned', 'free', 'proven', 'guaranteed', 'biggest', 'worst', 'best', 'first', 'last', 'only', 'real', 'fake', 'hidden', 'reason', 'happens', 'changed', 'everything', 'nothing', 'always', 'exactly', 'suddenly', 'watch', 'listen', 'look', 'imagine'];
+const EMOTION_WORDS = ['love', 'hate', 'amazing', 'incredible', 'crazy', 'insane', 'scared', 'afraid', 'angry', 'happy', 'sad', 'funny', 'hilarious', 'unbelievable', 'beautiful', 'terrible', 'horrible', 'painful', 'embarrassing', 'proud', 'shocked'];
+const QUESTION_START = /^(what|why|how|when|where|who|which|did|do|does|can|could|is|are|was|were|have|has|would|should)\b/i;
+
+export function analyseHookLine(text) {
+  const t = (text || '').trim();
+  const lower = ' ' + t.toLowerCase().replace(/[^a-z0-9' ]/g, ' ') + ' ';
+  const has = w => lower.includes(' ' + w + ' ') || lower.includes(' ' + w + "'s ");
+  const chips = [];
+  let score = 0;
+  if (/\?\s*$/.test(t) || QUESTION_START.test(t)) { score += 0.30; chips.push('Question hook'); }
+  if (/\d/.test(t)) { score += 0.22; chips.push('Number or statistic'); }
+  const foundCur = CURIOSITY_WORDS.filter(has);
+  if (foundCur.length) {
+    score += Math.min(0.30, 0.16 + 0.07 * (foundCur.length - 1));
+    chips.push('Curiosity words: ' + foundCur.slice(0, 2).map(w => '"' + w + '"').join(', '));
+  }
+  const foundEmo = EMOTION_WORDS.filter(has);
+  if (foundEmo.length) {
+    score += Math.min(0.18, 0.10 + 0.04 * (foundEmo.length - 1));
+    chips.push('Emotional wording');
+  }
+  if (/\b(you|your|you're)\b/i.test(t)) { score += 0.08; chips.push('Speaks directly to the viewer'); }
+  const wc = t.split(/\s+/).filter(Boolean).length;
+  if (wc > 0 && wc <= 9) { score += 0.07; chips.push('Short, punchy opening'); }
+  return { score: Math.min(1, score), chips };
+}
+
+// Clean a spoken line into a usable clip title.
+export function makeTitle(sentenceText) {
+  let t = (sentenceText || '').replace(/\s+/g, ' ').trim();
+  if (!t) return '';
+  t = t.charAt(0).toUpperCase() + t.slice(1);
+  if (t.length > 62) {
+    const cut = t.slice(0, 62);
+    const sp = cut.lastIndexOf(' ');
+    t = (sp > 30 ? cut.slice(0, sp) : cut).replace(/[\s,;:]+$/, '') + '…';
+  }
+  return t;
+}
+
+const STOPWORDS = new Set(('the a an and or but if then else of at by for with about into over after before to from in on is are was were be been being have has had do does did will would can could should may might must shall this that these those i you he she it we they them his her its our their my your me him us as so than too very just not no yes im ive dont cant wont youre lets get got one two go going like really know think thing things way ways make made take see look want need say said says tell told much many also back even still gonna wanna yeah okay right well now').split(' '));
+
+// Hashtag suggestions: most-repeated meaningful words in the segment.
+export function extractHashtags(words, start, end, max = 5) {
+  const freq = new Map();
+  for (const w of words) {
+    if (w.start < start || w.start >= end) continue;
+    const clean = w.text.toLowerCase().replace(/[^a-z0-9]/g, '');
+    if (clean.length < 4 || STOPWORDS.has(clean) || /^\d+$/.test(clean)) continue;
+    freq.set(clean, (freq.get(clean) || 0) + 1);
+  }
+  return [...freq.entries()]
+    .sort((a, b) => b[1] - a[1] || b[0].length - a[0].length)
+    .slice(0, max)
+    .map(([w]) => '#' + w.charAt(0).toUpperCase() + w.slice(1));
+}
 
 export function sentencesFromWords(words) {
   const sents = [];
@@ -201,22 +267,40 @@ export function buildCandidates(opts) {
   }
   final.sort((a, b) => a.start - b.start);
 
+  const clamp01 = v => Math.max(0, Math.min(1, v));
+  const silenceThresh = Math.max(0.012, e50 * 0.4);
+
   return final.map((c, idx) => {
     const dur = c.end - c.start;
     const reasons = [];
+    const chips = [];
     // energy share
     let eSum = 0, n = 0;
     for (let t = c.start; t < c.end; t += 1) { eSum += eSec[Math.min(secs - 1, Math.floor(t))]; n++; }
     const eMean = n ? eSum / n : 0;
     if (eMean > e50 * 1.6) reasons.push('High-energy audio — excitement, emphasis or laughter');
     else if (eMean > e50 * 1.25) reasons.push('Above-average audio energy');
-    let hook = null, wpm = 0;
+    // emphasis spikes + silence share inside the window
+    let spikes = 0, silentSecs = 0;
+    for (let t = Math.floor(c.start); t < Math.min(secs, c.end); t++) {
+      if (eSec[t] >= e95) spikes++;
+      if (eSec[t] < silenceThresh) silentSecs++;
+    }
+    const silenceRatio = n ? silentSecs / n : 0;
+    if (spikes >= 3) chips.push(`Speaker emphasis — ${spikes} volume spikes`);
+    let cuts = 0;
+    for (let t = Math.floor(c.start); t < Math.min(secs, c.end); t++) cuts += scenes[t] || 0;
+    if (cuts >= 8) reasons.push(`Visually busy — about ${cuts} scene changes`);
+
+    let hook = null, wpm = 0, title = '', hashtags = [];
+    let hookScore = null, speechScore = null;
     if (words) {
       const inWin = words.filter(w => w.start >= c.start && w.start < c.end);
       wpm = Math.round(inWin.length / (dur / 60));
       if (wpm >= 150) reasons.push(`Fast, dense speech (${wpm} words/min)`);
       else if (wpm >= 105) reasons.push(`Steady speech (${wpm} words/min)`);
       else if (inWin.length) reasons.push(`Clear speech (${wpm} words/min)`);
+      speechScore = Math.round(100 * clamp01(wpm / 170));
       const first = sentences.find(s => s.start >= c.start - 0.01 && s.start < c.start + 6) ||
                     sentences.find(s => s.end > c.start && s.start < c.end);
       if (first) {
@@ -225,16 +309,46 @@ export function buildCandidates(opts) {
         else if (/\d/.test(first.text)) reasons.push('Opens with a specific number or fact');
         else if (HOOK_WORDS.some(h => first.text.toLowerCase().includes(h))) reasons.push('Opens with a high-curiosity line');
         else reasons.push('Strong opening line');
+        // Hook score: opening-line text signals + a loud opening burst
+        // (laughter / applause / emphasis in the first seconds).
+        const ha = analyseHookLine(first.text);
+        hookScore = ha.score;
+        chips.push(...ha.chips);
+        let openMax = 0;
+        for (let t = Math.floor(c.start); t < Math.min(secs, c.start + 6); t++) openMax = Math.max(openMax, eSec[t]);
+        if (openMax >= e95 * 0.92) {
+          hookScore = Math.min(1, hookScore + 0.15);
+          chips.push('Loud opening burst — laughter, applause or emphasis');
+        }
+        hookScore = Math.round(100 * hookScore);
       }
+      // Auto title: the strongest spoken line in the segment.
+      const inSents = sentences.filter(s => s.end > c.start && s.start < c.end);
+      let bestSent = first, bestHs = -1;
+      for (const s of inSents) {
+        const hs = analyseHookLine(s.text).score;
+        if (hs > bestHs) { bestHs = hs; bestSent = s; }
+      }
+      if (bestSent) title = makeTitle(bestSent.text);
+      hashtags = extractHashtags(words, c.start, c.end);
     }
-    let cuts = 0;
-    for (let t = Math.floor(c.start); t < Math.min(secs, c.end); t++) cuts += scenes[t] || 0;
-    if (cuts >= 8) reasons.push(`Visually busy — about ${cuts} scene changes`);
     if (!reasons.length) reasons.push('Balanced energy and pacing');
+    // Pacing: scene-change rate + how little dead air the window holds.
+    const cutsPerMin = cuts / Math.max(1, dur / 60);
+    const pacing = Math.round(100 * (0.5 * clamp01(cutsPerMin / 10) + 0.5 * (1 - silenceRatio)));
+    const breakdown = {
+      total: Math.round(c.score * 100),
+      hook: hookScore,
+      energy: Math.round(100 * clamp01(eMean / e95)),
+      speech: speechScore,
+      pacing,
+    };
     return {
       id: idx + 1, start: +c.start.toFixed(2), end: +c.end.toFixed(2),
       duration: +dur.toFixed(1), score: +c.score.toFixed(2),
-      hook, reasons, wpm,
+      hook, reasons, wpm, breakdown,
+      chips: [...new Set(chips)].slice(0, 4),
+      title, hashtags,
     };
   });
 }
