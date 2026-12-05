@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Photo to Video Studio — Free Slideshow Video Maker, No Watermark | FindAnAI</title>
+<meta name="description" content="Turn your own photos and short clips into a finished video — captions, gentle zoom, fades and music. 100% free, no watermark, no sign-up, and your files never leave your device.">
+<link rel="canonical" href="https://harrywatson5247-cell.github.io/free-ai-tools/video-studio/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FindAnAI">
+<meta property="og:title" content="Photo to Video Studio — Free Slideshow Video Maker, No Watermark | FindAnAI">
+<meta property="og:description" content="Turn your own photos and short clips into a finished video — captions, gentle zoom, fades and music. 100% free, no watermark, no sign-up, and your files never leave your device.">
+<meta property="og:url" content="https://harrywatson5247-cell.github.io/free-ai-tools/video-studio/">
+<link rel="stylesheet" href="/assets/hub.css">
+<meta name="google-adsense-account" content="ca-pub-1504044373211571">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1504044373211571" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this an AI video generator like Google Flow?", "acceptedAnswer": {"@type": "Answer", "text": "No — and we say that plainly. Google Flow generates brand-new video from text prompts using Google's AI models. This studio does something different: it takes photos and clips you already have and assembles them into a polished finished video — captions, gentle zoom, fades and music — entirely in your browser. If you want true text-to-video AI, our guide to turning photos into videos lists the verified AI tools that do it."}}, {"@type": "Question", "name": "Is the Photo to Video Studio really free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It is completely free, with no watermark, no sign-up and no per-video credits. It runs on your own device, so there is no server bill for us to pass on to you. The only download is the video engine itself (about 32 MB, once — your browser caches it afterwards)."}}, {"@type": "Question", "name": "Are my photos and clips uploaded anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. Your files are processed entirely in your browser and never leave your device — there is no upload and no server copy. Close the tab and everything is gone."}}, {"@type": "Question", "name": "How long can my video be, and why does export take a while?", "acceptedAnswer": {"@type": "Answer", "text": "You can add up to 12 items: each photo shows for 2–5 seconds and each clip contributes up to its first 10 seconds, so the longest possible video is about two and a half minutes. Rendering happens on your device, so speed depends on its power — a 30-second video typically takes under a minute on a laptop and longer on a phone. Keep the tab open while it works."}}]}</script>
+<style>
+.st-drop{border:2px dashed rgba(124,58,237,.65);border-radius:14px;padding:26px 18px;text-align:center;cursor:pointer;background:rgba(124,58,237,.07);margin:14px 0}
+.st-drop.over{background:rgba(124,58,237,.18)}
+.st-drop strong{font-size:1.05rem}
+.st-slide{display:flex;gap:12px;border:1px solid var(--line);border-radius:12px;padding:10px;margin:9px 0;background:var(--card)}
+.st-thumb{position:relative;flex:0 0 84px;width:84px;height:84px;border-radius:9px;overflow:hidden;background:#000}
+.st-thumb img,.st-thumb video{width:100%;height:100%;object-fit:cover;display:block}
+.st-num{position:absolute;top:4px;left:4px;background:rgba(0,0,0,.65);color:#fff;border-radius:99px;font-size:.75rem;font-weight:700;padding:1px 8px}
+.st-main{flex:1;min-width:0}
+.st-name{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:6px}
+.st-main input[type=text]{width:100%;box-sizing:border-box;margin-bottom:7px}
+.st-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.st-btns button{background:none;border:1px solid var(--line);color:inherit;border-radius:8px;padding:4px 10px;cursor:pointer;font-size:.85rem}
+.st-btns button:disabled{opacity:.35;cursor:default}
+.st-settings{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:12px 0}
+.st-settings .card{margin:0}
+.st-settings label{display:block;margin:0}
+.st-check{display:flex;gap:9px;align-items:flex-start;cursor:pointer}
+.st-check input{margin-top:4px}
+.st-stagebox{margin:10px auto;max-width:100%}
+#stage{position:relative;background:#000;border-radius:14px;overflow:hidden;margin:0 auto;box-shadow:0 12px 40px rgba(0,0,0,.45)}
+.st-layer{position:absolute;inset:0;opacity:0}
+.st-layer img,.st-layer video{width:100%;height:100%;object-fit:cover;display:block}
+#capOverlay{position:absolute;left:50%;transform:translateX(-50%);bottom:6.5%;max-width:88%;background:rgba(0,0,0,.45);color:#fff;font-weight:700;text-align:center;padding:.35em .7em;border-radius:.4em;line-height:1.3;z-index:30;display:none}
+.st-pvctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.st-track{flex:1;min-width:140px;height:9px;border-radius:99px;background:rgba(255,255,255,.10);overflow:hidden}
+#pvBar{height:100%;width:0;background:linear-gradient(90deg,#7C3AED,#2563EB)}
+.st-expbar{height:12px;border-radius:99px;background:rgba(255,255,255,.10);overflow:hidden;margin:10px 0}
+#expBar{height:100%;width:0;background:linear-gradient(90deg,#7C3AED,#2563EB);transition:width .25s}
+#resultVideo{width:100%;max-height:62vh;background:#000;border-radius:14px}
+.st-vol{display:flex;gap:9px;align-items:center}
+.st-vol input{flex:1}
+input[type=text],input[type=file],select,textarea{background:var(--card);color:inherit;border:1px solid var(--line);border-radius:9px;padding:8px 10px;font:inherit}
+</style>
+</head>
+<body>
+<header class="site"><a class="brand" href="/"><img src="/logo.svg" alt="FindAnAI logo">Find<span>An</span>AI</a>
+<nav class="main"><a href="/">Home</a><a href="/ai-tools/">AI Tools</a><a href="/category/">Categories</a><a href="/free-ai-tools/">Free AI Tools</a><a href="/compare/">Compare AI</a><a href="/guides/">AI Guides</a><a href="/find-ai-tool/">Find a Tool</a><a href="/submit-a-tool/">Submit a Tool</a><a href="/about/">About</a></nav></header>
+<div class="wrap">
+<div class="crumbs"><a href="/">Home</a> › <a href="/free-ai-tools/">Free AI Tools</a> › Photo to Video Studio</div>
+<h1>Photo to Video Studio</h1>
+<p>Turn your own photos and short clips into a finished video: arrange up to 12 items, add a caption to each one, pick a gentle zoom and fades, drop in background music, preview the result, then export a polished MP4 — vertical for Shorts, Reels and TikTok, square, or widescreen. It is free, with no watermark and no sign-up.</p>
+<p><strong>Honest about what this is:</strong> this is <em>not</em> AI video generation. It does not invent new footage from a text prompt the way Google Flow does — it makes a polished video from <strong>your</strong> photos and clips, free, on your device. Your files are never uploaded anywhere; everything runs in your browser. Want real text-to-video AI instead? See the verified tools in our <a href="/tasks/turn-photos-into-videos/">guide to turning photos into videos</a>. Already have a long video? Our <a href="/free-ai-tools/ai-video-clipper/">Smart AI Clipper</a> cuts it into Shorts.</p>
+
+<h2>1 — Add your photos &amp; clips</h2>
+<div class="st-drop" id="drop">
+<strong>Drop photos or clips here, or click to choose files</strong>
+<p class="small">JPG, PNG or WebP images · MP4 or MOV clips (each clip contributes up to its first 10 seconds) · up to 12 items · works best with under ~200 MB in total, because your device does all the work.</p>
+<input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp,video/mp4,video/quicktime,.jpg,.jpeg,.png,.webp,.mp4,.mov" multiple style="display:none">
+</div>
+<p class="small" id="addMsg"></p>
+<p class="small" id="sizeWarn"></p>
+
+<h2>2 — Arrange your slides</h2>
+<p class="small" id="emptyMsg">Nothing here yet — your photos and clips will appear in order, ready to caption and rearrange.</p>
+<div id="slidesWrap"></div>
+<p id="totalLine"></p>
+
+<h2>3 — Settings</h2>
+<div class="st-settings">
+<div class="card">
+<label for="aspectSel"><strong>Video shape</strong></label>
+<select id="aspectSel">
+<option value="9:16" selected>Vertical 9:16 — Shorts / Reels / TikTok (1080×1920)</option>
+<option value="1:1">Square 1:1 (1080×1080)</option>
+<option value="16:9">Widescreen 16:9 (1920×1080)</option>
+</select>
+<p class="small">Photos and clips are centre-cropped to fill the frame, never stretched.</p>
+</div>
+<div class="card">
+<label class="st-check"><input type="checkbox" id="kbToggle" checked><span><strong>Ken Burns effect</strong><br><span class="small">A slow, gentle zoom in or out on each photo, alternating — makes stills feel alive.</span></span></label>
+</div>
+<div class="card">
+<label class="st-check"><input type="checkbox" id="transToggle" checked><span><strong>Fade transitions</strong><br><span class="small">Half-second cross-fades between slides (and the sound) instead of hard cuts.</span></span></label>
+</div>
+<div class="card">
+<strong>Background music (optional)</strong>
+<p class="small" id="bgmName">No music added — the video keeps the clips’ own sound.</p>
+<div class="st-row">
+<button class="btn ghost" id="bgmPick" type="button">Choose an audio file</button>
+<button class="btn ghost" id="bgmRemove" type="button" style="display:none">Remove</button>
+</div>
+<input type="file" id="bgmInput" accept="audio/*,.mp3,.m4a,.wav" style="display:none">
+<label class="st-vol" for="bgmVol"><span>Music volume</span><input type="range" id="bgmVol" min="0" max="100" value="40"><span id="bgmVolVal">40%</span></label>
+<p class="small">Your music loops or trims to the video’s length and fades out at the end, mixed under any clip sound. Use music you own or have the rights to use.</p>
+</div>
+</div>
+
+<h2>4 — Preview</h2>
+<div class="st-stagebox">
+<div id="stage">
+<div id="layers"></div>
+<div id="capOverlay"></div>
+</div>
+</div>
+<div class="st-pvctl">
+<button class="btn" id="playBtn" type="button">▶ Play preview</button>
+<button class="btn ghost" id="restartBtn" type="button">↺ Restart</button>
+<div class="st-track"><div id="pvBar"></div></div>
+<span class="small" id="pvLabel">Add photos or clips to preview your video.</span>
+</div>
+<p class="small">The preview plays your sequence in the browser with the same captions, zoom and fades the export will use. Small timing differences from the rendered file are normal.</p>
+
+<h2>5 — Export your video</h2>
+<button class="btn" id="exportBtn" type="button">Export MP4 — free, no watermark</button>
+<div id="expWrap" style="display:none">
+<div class="st-expbar"><div id="expBar"></div></div>
+<p class="small" id="expStatus"></p>
+</div>
+<div id="resultWrap" style="display:none">
+<h3>Your video</h3>
+<video id="resultVideo" controls playsinline></video>
+<p><a class="btn" id="downloadBtn" href="#" download="findanai-studio-video.mp4">Download MP4</a></p>
+</div>
+
+<h2>How to use it</h2>
+<ol>
+<li>Add up to 12 photos and short clips — holiday photos, product shots, a birthday, before-and-after pictures, anything that is yours.</li>
+<li>Use the ◀ ▶ buttons to order them, type a caption on any slide, and set how long each photo stays on screen (2–5 seconds).</li>
+<li>Choose the shape (vertical for Shorts and Reels), keep the gentle zoom and fades on, and add music if you have a track you may use.</li>
+<li>Play the preview to check the flow, then export. The finished MP4 appears on this page with a download button.</li>
+</ol>
+<h2>Honest limits</h2>
+<p>This studio assembles <strong>your</strong> media — it is not an AI generator and cannot create footage from a text prompt. Clips are used from the start and capped at 10 seconds each (trim your clip before adding it if you need a later moment). Everything renders on your device: the video engine downloads once (about 32 MB) and is cached afterwards, and export speed depends on your device — a 30-second video typically takes under a minute on a laptop and longer on a phone. Keep the tab open while it works, and use smaller files if your device struggles.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>Is this an AI video generator like Google Flow?</h3>
+<p>No — and we say that plainly. Google Flow generates brand-new video from text prompts using Google's AI models. This studio does something different: it takes photos and clips you already have and assembles them into a polished finished video — captions, gentle zoom, fades and music — entirely in your browser. If you want true text-to-video AI, our <a href="/tasks/turn-photos-into-videos/">guide to turning photos into videos</a> lists the verified AI tools that do it.</p>
+<h3>Is the Photo to Video Studio really free?</h3>
+<p>Yes. It is completely free, with no watermark, no sign-up and no per-video credits. It runs on your own device, so there is no server bill for us to pass on to you. The only download is the video engine itself (about 32 MB, once — your browser caches it afterwards).</p>
+<h3>Are my photos and clips uploaded anywhere?</h3>
+<p>No. Your files are processed entirely in your browser and never leave your device — there is no upload and no server copy. Close the tab and everything is gone.</p>
+<h3>How long can my video be, and why does export take a while?</h3>
+<p>You can add up to 12 items: each photo shows for 2–5 seconds and each clip contributes up to its first 10 seconds, so the longest possible video is about two and a half minutes. Rendering happens on your device, so speed depends on its power — a 30-second video typically takes under a minute on a laptop and longer on a phone. Keep the tab open while it works.</p>
+</div>
+<footer class="site"><p>FindAnAI — Find the Right AI Tool for Any Task.</p>
+<p><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms/">Terms of Service</a><a href="/disclaimer/">Disclaimer</a><a href="/editorial-policy/">Editorial Policy</a><a href="/cookie-policy/">Cookie Policy</a><a href="/submit-a-tool/">Submit a Tool</a><a href="/earn-with-ai/">Earn with AI</a></p>
+<p>&copy; 2026 FindAnAI. Tool information is checked against official sources; always confirm pricing on the tool's own website.</p></footer>
+<script src="js/config.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
