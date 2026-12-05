@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YouTube Monetization Risk Checker — Reused Content Guide | FindAnAI</title>
+<meta name="description" content="Paste your YouTube video links and get a plain-language risk guide: which videos show common reused-content or copyright patterns (full movies, lyrics videos, compilations, other channels' uploads) that can block monetization. Free, in your browser — a guide, not YouTube's verdict.">
+<link rel="canonical" href="https://harrywatson5247-cell.github.io/free-ai-tools/monetization-risk-checker/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FindAnAI">
+<meta property="og:title" content="YouTube Monetization Risk Checker — Reused Content Guide | FindAnAI">
+<meta property="og:description" content="Paste your YouTube video links and see which ones show common reused-content or copyright patterns that can block monetization. Free heuristic guide — not YouTube's official verdict.">
+<meta property="og:url" content="https://harrywatson5247-cell.github.io/free-ai-tools/monetization-risk-checker/">
+<link rel="stylesheet" href="/assets/hub.css">
+<meta name="google-adsense-account" content="ca-pub-1504044373211571">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1504044373211571" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What counts as 'reused content' on YouTube?", "acceptedAnswer": {"@type": "Answer", "text": "Reused content is material you did not create yourself — other people's videos, TV shows and episodes, movies, sports broadcasts, songs — re-uploaded without adding significant original commentary or value of your own. YouTube's Partner Programme policy is about whether the video is fundamentally yours; posting someone else's work does not become monetisable just because you uploaded it, and in some cases even having the owner's permission is not enough if the video adds nothing original."}}, {"@type": "Question", "name": "Can a filter, mirror flip, pitch change or speed change make a copied video safe?", "acceptedAnswer": {"@type": "Answer", "text": "No. Small technical changes do not change who owns the content or make it original, and disguised copies are exactly what the reused-content policy targets. YouTube's review looks at the substance of the video — there is no effect, setting or trick that turns someone else's video into your own work."}}, {"@type": "Question", "name": "Is this checker YouTube's official verdict?", "acceptedAnswer": {"@type": "Answer", "text": "No. This is FindAnAI's heuristic guide: it reads public signals — your video titles and channel names, fetched from YouTube's public oEmbed data — and matches them against common reused-content patterns. YouTube's reviewers and systems look at the actual video, your channel's history and more that no outside tool can see. Treat a low-risk result as 'no common patterns found in the title', never as approval or a guarantee."}}, {"@type": "Question", "name": "What actually makes a video monetisable?", "acceptedAnswer": {"@type": "Answer", "text": "Footage you shot or created yourself; your own voice, face and commentary over material you are allowed to use; properly licensed stock footage or music (keep the licence proof somewhere safe); and editing that adds real new meaning — reviews, criticism, tutorials and reactions with substantial original input follow this pattern. The safest test: for every element in the video, you can say how it is yours or how it is licensed."}}]}</script>
+<style>
+.rc-note{border:1px solid rgba(251,191,36,.55);background:rgba(251,191,36,.08);border-radius:12px;padding:13px 16px;margin:14px 0}
+.rc-form label{display:block;margin:12px 0 5px}
+.rc-form textarea{width:100%;box-sizing:border-box;min-height:118px}
+.rc-form input[type=text]{width:100%;box-sizing:border-box}
+.rc-actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.rc-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px 0}
+.rc-summary .card{margin:0;text-align:center}
+.rc-summary .v{font-size:1.6rem;font-weight:800}
+.rc-card{border:1px solid var(--line);border-radius:12px;padding:13px 15px;margin:10px 0;background:var(--card)}
+.rc-card.high{border-color:rgba(239,68,68,.65)}
+.rc-card.medium{border-color:rgba(251,191,36,.55)}
+.rc-head{display:flex;gap:10px;justify-content:space-between;align-items:flex-start}
+.rc-title{font-weight:700;min-width:0}
+.rc-title a{color:inherit}
+.rc-badge{flex:0 0 auto;border-radius:99px;padding:2px 12px;font-size:.8rem;font-weight:800;color:#0B1226}
+.rc-badge.high{background:#F87171}
+.rc-badge.medium{background:#FBBF24}
+.rc-badge.low{background:#34D399}
+.rc-badge.wait{background:#94A3B8}
+.rc-flag{border-top:1px dashed var(--line);padding:9px 0 2px;margin-top:9px}
+.rc-flag b{font-size:.95rem}
+.rc-flag p{margin:3px 0}
+.rc-flag .fix{color:var(--muted,#9aa)}
+.rc-manual{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.rc-manual input{flex:1;min-width:200px}
+input[type=text],textarea{background:var(--card);color:inherit;border:1px solid var(--line);border-radius:9px;padding:8px 10px;font:inherit}
+</style>
+</head>
+<body>
+<header class="site"><a class="brand" href="/"><img src="/logo.svg" alt="FindAnAI logo">Find<span>An</span>AI</a>
+<nav class="main"><a href="/">Home</a><a href="/ai-tools/">AI Tools</a><a href="/category/">Categories</a><a href="/free-ai-tools/">Free AI Tools</a><a href="/compare/">Compare AI</a><a href="/guides/">AI Guides</a><a href="/find-ai-tool/">Find a Tool</a><a href="/submit-a-tool/">Submit a Tool</a><a href="/about/">About</a></nav></header>
+<div class="wrap">
+<div class="crumbs"><a href="/">Home</a> › <a href="/free-ai-tools/">Free AI Tools</a> › Monetization Risk Checker</div>
+<h1>YouTube Monetization Risk Checker</h1>
+<p>Paste links to your videos and this checker reads each video's <strong>title and channel name</strong> from YouTube's public data, then flags the patterns that most often get channels rejected or videos demonetised under YouTube's <strong>reused-content</strong> and copyright rules — full movies, TV episodes, lyrics videos, sports highlights, compilations, and uploads that belong to a different channel. Every flag comes with the reason in plain words and what to do about it.</p>
+<div class="rc-note"><strong>Read this first — honesty about what this tool is:</strong> this is the <strong>FindAnAI risk guide</strong>, a heuristic check of public title and channel signals. It is <strong>not YouTube's official verdict</strong>. YouTube reviews the actual video, your channel's history and more that no outside tool can see. A "low risk" result means <em>no common patterns were found in the title</em> — never treat it as approval or a guarantee.</div>
+
+<div class="rc-form">
+<label for="urlBox"><strong>Your video links</strong> — up to 30, one per line (watch links, youtu.be links and Shorts links all work)</label>
+<textarea id="urlBox" placeholder="https://www.youtube.com/watch?v=…&#10;https://youtu.be/…&#10;https://www.youtube.com/shorts/…"></textarea>
+<label for="chanBox"><strong>Your channel name or @handle</strong> (optional — videos published under a different channel name get flagged)</label>
+<input type="text" id="chanBox" maxlength="80" placeholder="e.g. Maya Carter or @MayaCarter">
+<label for="titleBox"><strong>…or paste video titles directly</strong> — one per line (use this for unlisted drafts, or if a link cannot be read)</label>
+<textarea id="titleBox" placeholder="My first video title&#10;Another video title"></textarea>
+<div class="rc-actions">
+<button class="btn" id="checkBtn" type="button">Check my videos</button>
+<button class="btn ghost" id="clearBtn" type="button">Clear everything</button>
+</div>
+<p class="small" id="formMsg"></p>
+</div>
+
+<div id="results"></div>
+
+<h2>What this checker looks for</h2>
+<p>The patterns below are the classic shapes of reused content. A pattern in a title is a <em>signal, not proof</em> — your own original song can have a "lyrics" video, and your own match footage is yours. That is why every result tells you the reason and the fix instead of just a colour.</p>
+<ul>
+<li><strong>Full movie / full episode / full match</strong> — complete works are almost always someone else's.</li>
+<li><strong>"Official video" / "official audio"</strong> — wording from the artist's or label's own upload.</li>
+<li><strong>Lyrics videos</strong> of commercial songs — usually unlicensed.</li>
+<li><strong>"No copyright" claims</strong> — saying it does not make it true; a known red-flag phrase.</li>
+<li><strong>Sports highlights and "vs" fixtures</strong> — match footage belongs to broadcasters and leagues.</li>
+<li><strong>Compilations</strong> of other people's clips.</li>
+<li><strong>Karaoke, instrumental and cover versions</strong> — grey zone: the underlying song still has owners, so licences matter.</li>
+<li><strong>TV episode / drama / serial patterns</strong> and <strong>edited song uploads</strong> (sped up, slowed, nightcore, 8D audio).</li>
+<li><strong>The same title twice</strong> in your own list — a re-upload pattern.</li>
+<li><strong>A different channel name</strong> than the one you entered — the video looks like someone else's upload.</li>
+</ul>
+<p class="small">What this checker cannot see: the video itself, its footage, audio, duration or your channel's history — YouTube's review can. Nothing you paste here is sent to FindAnAI (this site has no server for it); titles are fetched by your own browser from YouTube's public oEmbed endpoint.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>What counts as 'reused content' on YouTube?</h3>
+<p>Reused content is material you did not create yourself — other people's videos, TV shows and episodes, movies, sports broadcasts, songs — re-uploaded without adding significant original commentary or value of your own. YouTube's Partner Programme policy is about whether the video is fundamentally yours; posting someone else's work does not become monetisable just because you uploaded it, and in some cases even having the owner's permission is not enough if the video adds nothing original.</p>
+<h3>Can a filter, mirror flip, pitch change or speed change make a copied video safe?</h3>
+<p>No. Small technical changes do not change who owns the content or make it original, and disguised copies are exactly what the reused-content policy targets. YouTube's review looks at the substance of the video — there is no effect, setting or trick that turns someone else's video into your own work.</p>
+<h3>Is this checker YouTube's official verdict?</h3>
+<p>No. This is FindAnAI's heuristic guide: it reads public signals — your video titles and channel names, fetched from YouTube's public oEmbed data — and matches them against common reused-content patterns. YouTube's reviewers and systems look at the actual video, your channel's history and more that no outside tool can see. Treat a low-risk result as 'no common patterns found in the title', never as approval or a guarantee.</p>
+<h3>What actually makes a video monetisable?</h3>
+<p>Footage you shot or created yourself; your own voice, face and commentary over material you are allowed to use; properly licensed stock footage or music (keep the licence proof somewhere safe); and editing that adds real new meaning — reviews, criticism, tutorials and reactions with substantial original input follow this pattern. The safest test: for every element in the video, you can say how it is yours or how it is licensed. Starting a channel the honest way? Our <a href="/earn-with-ai/faceless-youtube/">faceless YouTube guide</a> walks through it, costs included.</p>
+</div>
+<footer class="site"><p>FindAnAI — Find the Right AI Tool for Any Task.</p>
+<p><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms/">Terms of Service</a><a href="/disclaimer/">Disclaimer</a><a href="/editorial-policy/">Editorial Policy</a><a href="/cookie-policy/">Cookie Policy</a><a href="/submit-a-tool/">Submit a Tool</a><a href="/earn-with-ai/">Earn with AI</a></p>
+<p>&copy; 2026 FindAnAI. Tool information is checked against official sources; always confirm pricing on the tool's own website.</p></footer>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+var urlBox=$('urlBox'),chanBox=$('chanBox'),titleBox=$('titleBox'),results=$('results'),msg=$('formMsg');
+var entries=[]; // {key, videoId, url, title, author, status: 'loading'|'ok'|'failed'|'manual'}
+var seq=0;
+
+function esc(s){var d=document.createElement('div');d.textContent=String(s==null?'':s);return d.innerHTML}
+function parseId(line){
+  var s=line.trim();
+  var m=s.match(/(?:youtube\.com\/(?:watch\?[^#\s]*v=|shorts\/|embed\/|live\/|v\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+  if(m)return m[1];
+  if(/^[A-Za-z0-9_-]{11}$/.test(s))return s;
+  return null;
+}
+function squash(s){return String(s||'').toLowerCase().replace(/^@/,'').replace(/[^a-z0-9]+/g,'')}
+function H(label,why,fix){return{level:'high',label:label,why:why,fix:fix}}
+function M(label,why,fix){return{level:'medium',label:label,why:why,fix:fix}}
+
+function titleFlags(t){
+  var L=' '+String(t).toLowerCase().replace(/\s+/g,' ')+' ';
+  var F=[];
+  function has(re){return re.test(L)}
+  if(has(/\bfull movie\b/))F.push(H('“Full movie” in the title','A complete film uploaded in full is almost always someone else\u2019s copyrighted work — the single most common reused-content rejection.','Only keep it if you made the film or hold a written licence. Otherwise delete it before applying for monetization.'));
+  if(has(/\bfull episode\b/))F.push(H('“Full episode” in the title','Complete TV episodes belong to the show\u2019s producers and broadcasters, not to the channel that re-uploads them.','Remove it, or replace it with your own review/recap built from short clips plus your own commentary.'));
+  if(has(/\bfull match\b/))F.push(H('“Full match” in the title','Full sports matches are broadcasters\u2019 and leagues\u2019 content, even when recorded from a TV or stream.','Delete it. If you cover sports, make your own analysis with your voice and face instead of match footage.'));
+  if(has(/\bofficial (music )?video\b/)||has(/\bofficial audio\b/))F.push(H('“Official video / audio” wording','That phrasing normally belongs to the artist\u2019s or label\u2019s own upload. On any other channel it signals a copied music upload.','If this is not the artist\u2019s own channel, treat it as someone else\u2019s video and remove it.'));
+  if(has(/\blyrics?\b/))F.push(H('Lyrics video','Lyrics videos of commercial songs are usually unlicensed uses of both the recording and the song\u2019s words.','Fine if it is genuinely your own song — keep your proof of ownership. Otherwise remove it or use properly licensed music.'));
+  if(has(/\bno copyright\b/))F.push(H('“No copyright” claim','Writing “no copyright” in a title does not make a song or video free to use — it is a known red-flag phrase on copied uploads.','Check the actual licence of the track. If you cannot prove one, replace the music with a licensed or original track.'));
+  var sports=has(/\bvs\.?\b/)||has(/\bmatch\b/)||has(/\b(premier league|ipl|psl|fifa|world cup|nba|nfl|uefa|la liga|serie a|bundesliga)\b/);
+  if(has(/\bhighlights?\b/)){
+    if(sports)F.push(H('Sports highlights','Match highlights are owned by the league and its broadcast partners; highlight reels are a classic reused-content rejection.','Remove the footage-based video. Sports commentary and analysis in your own words is the monetisable format.'));
+    else F.push(M('Highlights compilation','A “highlights” reel is usually built from footage shot by other people.','If every clip is your own footage, this is fine. If the clips came from elsewhere, remake it with your own material and commentary.'));
+  }
+  if(has(/\bvs\.?\b/)&&!has(/\bhighlights?\b/)&&!has(/\bfull match\b/))F.push(M('Fixture-style “vs” title','“Team vs Team” titles usually mean sports fixture content, which belongs to broadcasters.','If the video is match footage, remove it. If it is your own preview/analysis with your commentary, the risk is much lower.'));
+  if(has(/\bcompilation\b/))F.push(M('Compilation','Compilations assembled from other people\u2019s clips are reused content unless the clips are yours or licensed.','Keep compilations only when the underlying clips are your own or you hold licences for them.'));
+  if(has(/\bkaraoke\b/))F.push(M('Karaoke track — check your licence','Karaoke backing tracks are recordings owned by their producers, and the song itself has writers and publishers.','Use karaoke tracks you made or licensed, and keep the licence. Singing over a ripped backing track is not enough.'));
+  if(has(/\bcover\b/))F.push(M('Cover song — grey zone','A cover can be monetisable, but the song\u2019s writers still own it; revenue may be claimed by the publisher, and some covers need a licence.','Check YouTube\u2019s cover-song rules and the song\u2019s status in Audio Library / Content ID before relying on this video\u2019s income.'));
+  if(has(/\binstrumental\b/))F.push(M('Instrumental version — check your licence','An instrumental is still the same composition and often someone else\u2019s recording with the vocal removed or re-played.','Keep proof the recording is yours or licensed. “No vocals” does not mean “no copyright”.'));
+  if(has(/\bepisode\s*\d+\b/)||has(/\bep\.?\s*\d+\b/)||has(/\bseason\s*\d+\b/))F.push(M('TV episode pattern','Numbered episodes and seasons signal a TV series upload rather than original content.','If it is a show you did not make, remove it. Reviews and recaps with your own commentary are the safe format.'));
+  if(has(/\bdrama\b/)||has(/\bserial\b/))F.push(M('TV drama / serial pattern','Drama and serial uploads are one of the most common reused-content patterns on YouTube.','Only keep it if it is your own production. Otherwise take it down before applying.'));
+  if(has(/\bsped up\b/)||has(/\bslowed\b/)||has(/\bnightcore\b/)||has(/\b8d audio\b/)||has(/\breverb\b/))F.push(M('Edited song upload','Speed, pitch and “8D” edits of someone else\u2019s song are still that song — editing does not transfer ownership.','Use your own or licensed music. An edit of a commercial track is not original content.'));
+  return F;
+}
+
+function entryFlags(e){
+  var F=[];
+  if(e.title)F=titleFlags(e.title);
+  var mine=chanBox.value.trim();
+  if(mine&&e.author){
+    var a=squash(e.author),b=squash(mine);
+    if(a&&b&&a.indexOf(b)===-1&&b.indexOf(a)===-1){
+      F.push(H('Published on a different channel','This video\u2019s channel is \u201C'+e.author+'\u201D, not \u201C'+mine+'\u201D — it looks like someone else\u2019s upload, not one of yours.','Only count videos published on your own channel that you created or licensed. If the name is just written differently, correct the channel name above and re-check.'));
+    }
+  }
+  return F;
+}
+function levelOf(F){
+  if(F.some(function(f){return f.level==='high'}))return'high';
+  if(F.length)return'medium';
+  return'low';
+}
+
+function render(){
+  // duplicate titles across entries that have titles
+  var counts={};
+  entries.forEach(function(e){if(e.title){var k=e.title.toLowerCase().replace(/\s+/g,' ').trim();counts[k]=(counts[k]||0)+1}});
+  var rows=entries.map(function(e,i){
+    var F=e.title?entryFlags(e):[];
+    if(e.title){var k=e.title.toLowerCase().replace(/\s+/g,' ').trim();
+      if(counts[k]>1)F=F.concat([M('Same title appears '+counts[k]+' times in your list','Identical titles usually mean the same video posted again, or a copy of another upload — a re-upload pattern reviewers look for.','Keep one original version. Delete duplicates, or remake the video with your own footage and commentary.')]);}
+    return{e:e,F:F,level:e.title?levelOf(F):'wait',i:i};
+  });
+  var order={high:0,medium:1,low:2,wait:3};
+  var done=rows.filter(function(r){return r.level!=='wait'});
+  var sorted=rows.slice().sort(function(a,b){return order[a.level]-order[b.level]||a.i-b.i});
+  var c={high:0,medium:0,low:0};
+  done.forEach(function(r){c[r.level]++});
+  var html='';
+  if(entries.length){
+    html+='<h2>Your results — FindAnAI risk guide</h2>';
+    html+='<div class="rc-summary">'
+      +'<div class="card"><div class="v">'+entries.length+'</div><div class="small">videos checked</div></div>'
+      +'<div class="card"><div class="v" style="color:#F87171">'+c.high+'</div><div class="small">high risk</div></div>'
+      +'<div class="card"><div class="v" style="color:#FBBF24">'+c.medium+'</div><div class="small">medium — check the flags</div></div>'
+      +'<div class="card"><div class="v" style="color:#34D399">'+c.low+'</div><div class="small">low — no common patterns found</div></div></div>'
+      +'<p class="small">Sorted highest risk first. These levels come only from title and channel signals — the final decision on any video is always YouTube\u2019s.</p>';
+  }
+  html+=sorted.map(function(r){
+    var e=r.e;
+    var badge=r.level==='wait'?'<span class="rc-badge wait">reading…</span>'
+      :'<span class="rc-badge '+r.level+'">'+r.level.toUpperCase()+' RISK</span>';
+    var titleHtml=e.title?esc(e.title):(e.url?esc(e.url):'Untitled');
+    if(e.videoId)titleHtml='<a href="https://www.youtube.com/watch?v='+e.videoId+'" target="_blank" rel="noopener">'+titleHtml+'</a>';
+    var sub=e.author?'<div class="small">Channel: '+esc(e.author)+'</div>':'';
+    var body='';
+    if(e.status==='loading')body='<p class="small">Reading the title from YouTube…</p>';
+    else if(e.status==='failed')body='<p class="small">Couldn\u2019t read this video — it may be private or deleted, or the fetch was blocked. Type its title here and we\u2019ll check it:</p>'
+      +'<div class="rc-manual"><input type="text" data-manual="'+e.key+'" maxlength="150" placeholder="Type the video\u2019s title"><button class="btn ghost" type="button" data-use="'+e.key+'">Use this title</button></div>';
+    else if(r.level==='low')body='<p>No common reused-content patterns found in this title. That is not a guarantee — YouTube reviews the video itself, so make sure the footage and audio are genuinely yours or licensed.</p>';
+    else body=r.F.map(function(f){
+      return '<div class="rc-flag"><b>'+esc(f.label)+'</b><p>'+esc(f.why)+'</p><p class="fix"><strong>What to do:</strong> '+esc(f.fix)+'</p></div>';
+    }).join('');
+    return '<div class="rc-card '+r.level+'"><div class="rc-head"><div class="rc-title">'+titleHtml+sub+'</div>'+badge+'</div>'+body+'</div>';
+  }).join('');
+  results.innerHTML=html;
+  results.querySelectorAll('[data-use]').forEach(function(b){b.addEventListener('click',function(){
+    var inp=results.querySelector('[data-manual="'+b.dataset.use+'"]');
+    var e=entries.find(function(x){return x.key===b.dataset.use});
+    if(e&&inp&&inp.value.trim()){e.title=inp.value.trim();e.status='manual';render();}
+  })});
+}
+
+function check(){
+  entries=[];seq=0;msg.textContent='';
+  var lines=urlBox.value.split('\n').map(function(s){return s.trim()}).filter(Boolean);
+  var bad=[];
+  var seen={};
+  lines.forEach(function(line){
+    var id=parseId(line);
+    if(!id){bad.push(line);return}
+    if(seen[id])return;seen[id]=1;
+    if(entries.length>=30)return;
+    entries.push({key:'e'+(++seq),videoId:id,url:'https://www.youtube.com/watch?v='+id,title:null,author:null,status:'loading'});
+  });
+  var dropped=Object.keys(seen).length>30;
+  titleBox.value.split('\n').map(function(s){return s.trim()}).filter(Boolean).forEach(function(t){
+    if(entries.length>=30)return;
+    entries.push({key:'e'+(++seq),videoId:null,url:null,title:t,author:null,status:'manual'});
+  });
+  if(!entries.length){msg.textContent='Paste at least one video link or title first.';results.innerHTML='';return}
+  var notes=[];
+  if(bad.length)notes.push('Couldn\u2019t understand '+bad.length+' line(s) — use full YouTube links.');
+  if(dropped)notes.push('Only the first 30 videos were checked.');
+  msg.textContent=notes.join(' ');
+  render();
+  entries.filter(function(e){return e.status==='loading'}).forEach(function(e){
+    var oe='https://www.youtube.com/oembed?url='+encodeURIComponent(e.url)+'&format=json';
+    fetch(oe).then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json()})
+      .then(function(j){e.title=j.title||null;e.author=j.author_name||null;e.status=e.title?'ok':'failed';render()})
+      .catch(function(){e.status='failed';render()});
+  });
+}
+$('checkBtn').addEventListener('click',check);
+$('clearBtn').addEventListener('click',function(){
+  urlBox.value='';chanBox.value='';titleBox.value='';entries=[];results.innerHTML='';msg.textContent='';
+});
+})();
+</script>
+</body>
+</html>
