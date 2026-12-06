@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Add Page Numbers to PDF Free — In Your Browser | FindAnAI</title>
+<meta name="description" content="Stamp page numbers on a PDF: choose the position, the format (Page X of Y, X, X / Y) and the starting number. Free, in your browser — nothing uploaded.">
+<link rel="canonical" href="https://harrywatson5247-cell.github.io/free-ai-tools/add-page-numbers-pdf/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FindAnAI">
+<meta property="og:title" content="Add Page Numbers to PDF Free — In Your Browser | FindAnAI">
+<meta property="og:description" content="Number the pages of a PDF with your choice of position and format, free in your browser. Your file never leaves your device.">
+<meta property="og:url" content="https://harrywatson5247-cell.github.io/free-ai-tools/add-page-numbers-pdf/">
+<link rel="stylesheet" href="/assets/hub.css">
+<meta name="google-adsense-account" content="ca-pub-1504044373211571">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1504044373211571" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I start numbering from a page other than the first?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, in two ways: set the starting number (for example 5, so the first stamped page shows 5), and use the skip first page option when your document has a cover page that should not carry a number."}}, {"@type": "Question", "name": "Which number format should I use?", "acceptedAnswer": {"@type": "Answer", "text": "Page X of Y is clearest for shared documents because readers can see the total length. A plain number suits formal documents and manuscripts. The preview of each format is shown right in the format list."}}, {"@type": "Question", "name": "Can I remove the numbers later?", "acceptedAnswer": {"@type": "Answer", "text": "The numbers are drawn onto each page of the new file, so keep your original PDF if you might need an unnumbered copy. Removing stamped numbers from the copy is not reliably possible."}}, {"@type": "Question", "name": "Is my PDF uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. The numbering happens in your browser on your own device. Your file is never sent to a server."}}]}</script>
+<style>
+.pt-drop{border:2px dashed var(--line);border-radius:14px;padding:26px 18px;text-align:center;background:var(--card);cursor:pointer;margin:14px 0}
+.pt-drop.over{border-color:var(--purple);background:rgba(124,58,237,.10)}
+.pt-actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.pt-status{min-height:1.4em}
+.pt-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.pt-check{display:flex;gap:8px;align-items:center;margin:10px 0}
+.pt-check input{width:auto;margin:0}
+</style>
+</head>
+<body>
+<header class="site"><a class="brand" href="/"><img src="/logo.svg" alt="FindAnAI logo">Find<span>An</span>AI</a>
+<nav class="main"><a href="/">Home</a><a href="/ai-tools/">AI Tools</a><a href="/category/">Categories</a><a href="/free-ai-tools/">Free AI Tools</a><a href="/compare/">Compare AI</a><a href="/guides/">AI Guides</a><a href="/find-ai-tool/">Find a Tool</a><a href="/submit-a-tool/">Submit a Tool</a><a href="/about/">About</a></nav></header>
+<div class="wrap">
+<div class="crumbs"><a href="/">Home</a> › <a href="/free-ai-tools/">Free AI Tools</a> › Add Page Numbers</div>
+<h1>Add Page Numbers to a PDF — Free</h1>
+<p>Stamp page numbers onto a PDF with your choice of position, format and starting number — for reports, manuscripts, ebooks and shared documents. It runs <strong>entirely in your browser</strong>: your file never leaves your device, no watermark, no sign-up.</p>
+
+<div class="pt-drop" id="drop">
+<p><strong>Drop a PDF here</strong> or click to choose one</p>
+<p class="small" id="fileInfo">One PDF file at a time.</p>
+<input type="file" id="fileInput" accept="application/pdf,.pdf" hidden>
+</div>
+
+<div class="pt-opts">
+<div><label for="pos">Position</label>
+<select id="pos">
+<option value="bottom-center" selected>Bottom centre</option>
+<option value="bottom-right">Bottom right</option>
+<option value="bottom-left">Bottom left</option>
+<option value="top-center">Top centre</option>
+<option value="top-right">Top right</option>
+<option value="top-left">Top left</option>
+</select></div>
+<div><label for="format">Format</label>
+<select id="format">
+<option value="pageof" selected>Page 3 of 12</option>
+<option value="plain">3</option>
+<option value="slash">3 / 12</option>
+<option value="dash">- 3 -</option>
+</select></div>
+<div><label for="startAt">First page shows number</label>
+<input type="number" id="startAt" value="1" min="0" max="9999"></div>
+<div><label for="size">Text size</label>
+<select id="size">
+<option value="9">Small (9 pt)</option>
+<option value="11" selected>Medium (11 pt)</option>
+<option value="14">Large (14 pt)</option>
+</select></div>
+</div>
+<label class="pt-check"><input type="checkbox" id="skipFirst"> Skip the first page (e.g. a cover page)</label>
+
+<div class="pt-actions">
+<button class="btn" id="goBtn" type="button">Add Numbers &amp; Download</button>
+</div>
+<p class="small pt-status" id="status"></p>
+<div id="result"></div>
+
+<h2>How to use it</h2>
+<ol>
+<li>Add your PDF — the tool reads its page count.</li>
+<li>Choose the position, format, starting number and size; tick <em>Skip first page</em> for cover pages.</li>
+<li>Click <strong>Add Numbers &amp; Download</strong>.</li>
+</ol>
+<h2>Honest limits</h2>
+<p>Numbers are drawn onto the pages of the new file in a standard font (Helvetica, dark grey) — keep your original if you need an unnumbered copy. On pages that are already rotated, numbers are placed for the page's stored orientation. Password-protected PDFs cannot be opened. Building a document from several files first? <a href="/free-ai-tools/merge-pdf/">Merge</a> them, then number the result.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>Can I start numbering from a page other than the first?</h3>
+<p>Yes, in two ways: set the starting number (for example 5, so the first stamped page shows 5), and use the <em>skip first page</em> option when your document has a cover page that should not carry a number.</p>
+<h3>Which number format should I use?</h3>
+<p><em>Page X of Y</em> is clearest for shared documents because readers can see the total length. A plain number suits formal documents and manuscripts. Each format is shown right in the format list.</p>
+<h3>Can I remove the numbers later?</h3>
+<p>The numbers are drawn onto each page of the new file, so keep your original PDF if you might need an unnumbered copy. Removing stamped numbers from the copy is not reliably possible.</p>
+<h3>Is my PDF uploaded?</h3>
+<p>No. The numbering happens in your browser on your own device. Your file is never sent to a server.</p>
+</div>
+<footer class="site"><p>FindAnAI — Find the Right AI Tool for Any Task.</p>
+<p><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms/">Terms of Service</a><a href="/disclaimer/">Disclaimer</a><a href="/editorial-policy/">Editorial Policy</a><a href="/cookie-policy/">Cookie Policy</a><a href="/submit-a-tool/">Submit a Tool</a><a href="/earn-with-ai/">Earn with AI</a></p>
+<p>&copy; 2026 FindAnAI. Tool information is checked against official sources; always confirm pricing on the tool's own website.</p></footer>
+<script>
+(function(){
+var PDFLIB_URL='https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js';
+var libPromise=null;
+function loadLib(){
+  if(window.PDFLib)return Promise.resolve();
+  if(libPromise)return libPromise;
+  libPromise=new Promise(function(res,rej){
+    var s=document.createElement('script');s.src=PDFLIB_URL;
+    s.onload=function(){res()};s.onerror=function(){rej(new Error('Could not load the PDF library. Check your connection and try again.'))};
+    document.head.appendChild(s);
+  });
+  return libPromise;
+}
+var $=function(id){return document.getElementById(id)};
+function fmtSize(b){if(b<1024)return b+' B';if(b<1048576)return (b/1024).toFixed(1)+' KB';return (b/1048576).toFixed(2)+' MB'}
+var theFile=null,pageCount=0;
+function setFile(f){
+  if(!f||!/\.pdf$/i.test(f.name)&&f.type!=='application/pdf'){$('status').textContent='That does not look like a PDF file.';return;}
+  theFile=f;pageCount=0;
+  $('fileInfo').textContent=f.name+' · '+fmtSize(f.size)+' — reading page count…';
+  loadLib().then(function(){return f.arrayBuffer()}).then(function(buf){return PDFLib.PDFDocument.load(buf)}).then(function(doc){
+    pageCount=doc.getPageCount();
+    $('fileInfo').textContent=f.name+' · '+fmtSize(f.size)+' · '+pageCount+' page'+(pageCount===1?'':'s');
+    $('status').textContent='Ready — choose your options and click Add Numbers & Download.';
+  }).catch(function(){$('status').textContent='This PDF could not be opened (password-protected or damaged).';theFile=null;});
+}
+var drop=$('drop'),input=$('fileInput');
+drop.addEventListener('click',function(){input.click()});
+input.addEventListener('change',function(){setFile(input.files[0]);input.value='';});
+['dragover','dragenter'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('over')})});
+['dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('over')})});
+drop.addEventListener('drop',function(e){setFile(e.dataTransfer.files[0])});
+function label(fmt,n,total){
+  if(fmt==='pageof')return 'Page '+n+' of '+total;
+  if(fmt==='slash')return n+' / '+total;
+  if(fmt==='dash')return '- '+n+' -';
+  return ''+n;
+}
+$('goBtn').addEventListener('click',function(){
+  if(!theFile||!pageCount){$('status').textContent='Add a readable PDF first.';return;}
+  var pos=$('pos').value,fmt=$('format').value,size=parseFloat($('size').value)||11;
+  var startAt=parseInt($('startAt').value,10);if(isNaN(startAt)||startAt<0)startAt=1;
+  var skipFirst=$('skipFirst').checked;
+  var total=pageCount-(skipFirst?1:0);
+  $('status').textContent='Stamping page numbers…';
+  loadLib().then(function(){return theFile.arrayBuffer()}).then(function(buf){return PDFLib.PDFDocument.load(buf)}).then(function(doc){
+    return doc.embedFont(PDFLib.StandardFonts.Helvetica).then(function(font){
+      var color=PDFLib.rgb(0.25,0.25,0.28);
+      var stamped=0;
+      for(var i=0;i<pageCount;i++){
+        if(skipFirst&&i===0)continue;
+        var n=startAt+stamped;
+        var text=label(fmt,n,startAt+total-1);
+        var page=doc.getPage(i);
+        var w=page.getWidth(),h=page.getHeight();
+        var tw=font.widthOfTextAtSize(text,size);
+        var x,y;
+        if(pos.indexOf('left')>-1)x=36;else if(pos.indexOf('right')>-1)x=w-36-tw;else x=(w-tw)/2;
+        if(pos.indexOf('top')===0)y=h-28;else y=24;
+        page.drawText(text,{x:x,y:y,size:size,font:font,color:color});
+        stamped++;
+      }
+      return doc.save().then(function(bytes){return {bytes:bytes,stamped:stamped}});
+    });
+  }).then(function(r){
+    var blob=new Blob([r.bytes],{type:'application/pdf'});
+    var url=URL.createObjectURL(blob);
+    $('result').innerHTML='<div class="card"><h3>Your numbered PDF is ready</h3><p>'+r.stamped+' page'+(r.stamped===1?'':'s')+' numbered · '+fmtSize(blob.size)+'</p><p><a class="btn" href="'+url+'" download="'+theFile.name.replace(/\.pdf$/i,'')+'-numbered.pdf">Download numbered PDF</a></p></div>';
+    $('status').textContent='Done — created on your device, nothing was uploaded.';
+  }).catch(function(e){$('status').textContent='Something went wrong: '+(e&&e.message?e.message:e)});
+});
+})();
+</script>
+</body>
+</html>

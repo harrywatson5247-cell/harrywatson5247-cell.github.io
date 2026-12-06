@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rotate PDF Free — Turn Pages 90, 180 or 270 Degrees | FindAnAI</title>
+<meta name="description" content="Rotate all pages or selected pages of a PDF by 90, 180 or 270 degrees and save the result. Free, in your browser — your file never leaves your device.">
+<link rel="canonical" href="https://harrywatson5247-cell.github.io/free-ai-tools/rotate-pdf/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FindAnAI">
+<meta property="og:title" content="Rotate PDF Free — Turn Pages 90, 180 or 270 Degrees | FindAnAI">
+<meta property="og:description" content="Fix sideways or upside-down PDF pages permanently, free in your browser. Nothing is uploaded.">
+<meta property="og:url" content="https://harrywatson5247-cell.github.io/free-ai-tools/rotate-pdf/">
+<link rel="stylesheet" href="/assets/hub.css">
+<meta name="google-adsense-account" content="ca-pub-1504044373211571">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1504044373211571" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is the rotation permanent?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The tool changes each page's saved rotation inside the PDF file itself, so the downloaded copy opens the right way up in every reader — unlike the rotate view button in a PDF reader, which only turns the page on your screen temporarily."}}, {"@type": "Question", "name": "Can I rotate only some pages?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Choose Selected pages and type the pages or ranges to turn, like 2,4-6. Every other page keeps its current orientation."}}, {"@type": "Question", "name": "Which direction should I pick for a sideways scan?", "acceptedAnswer": {"@type": "Answer", "text": "If the top of the page points to the left, rotate 90 degrees clockwise. If it points to the right, choose 270 degrees clockwise (the same as 90 counter-clockwise). If the page is simply upside down, choose 180."}}, {"@type": "Question", "name": "Is my PDF uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. Rotation happens in your browser on your own device. Your file is never sent to a server."}}]}</script>
+<style>
+.pt-drop{border:2px dashed var(--line);border-radius:14px;padding:26px 18px;text-align:center;background:var(--card);cursor:pointer;margin:14px 0}
+.pt-drop.over{border-color:var(--purple);background:rgba(124,58,237,.10)}
+.pt-actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.pt-status{min-height:1.4em}
+.pt-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+</style>
+</head>
+<body>
+<header class="site"><a class="brand" href="/"><img src="/logo.svg" alt="FindAnAI logo">Find<span>An</span>AI</a>
+<nav class="main"><a href="/">Home</a><a href="/ai-tools/">AI Tools</a><a href="/category/">Categories</a><a href="/free-ai-tools/">Free AI Tools</a><a href="/compare/">Compare AI</a><a href="/guides/">AI Guides</a><a href="/find-ai-tool/">Find a Tool</a><a href="/submit-a-tool/">Submit a Tool</a><a href="/about/">About</a></nav></header>
+<div class="wrap">
+<div class="crumbs"><a href="/">Home</a> › <a href="/free-ai-tools/">Free AI Tools</a> › Rotate PDF</div>
+<h1>Rotate PDF — Free</h1>
+<p>Fix sideways scans and upside-down pages — permanently, inside the file. Rotate every page or just the ones you pick, by 90°, 180° or 270°. It all happens <strong>in your browser</strong>: your file never leaves your device, no watermark, no sign-up.</p>
+
+<div class="pt-drop" id="drop">
+<p><strong>Drop a PDF here</strong> or click to choose one</p>
+<p class="small" id="fileInfo">One PDF file at a time.</p>
+<input type="file" id="fileInput" accept="application/pdf,.pdf" hidden>
+</div>
+
+<div class="pt-opts">
+<div><label for="angle">Rotation (clockwise)</label>
+<select id="angle">
+<option value="90" selected>90° — top of page currently points left</option>
+<option value="180">180° — page is upside down</option>
+<option value="270">270° — top of page currently points right</option>
+</select></div>
+<div><label for="scope">Pages to rotate</label>
+<select id="scope">
+<option value="all" selected>All pages</option>
+<option value="some">Selected pages only</option>
+</select></div>
+</div>
+<div id="pagesBox" style="display:none">
+<label for="pages">Pages (e.g. 2,4-6)</label>
+<input type="text" id="pages" placeholder="2,4-6">
+</div>
+
+<div class="pt-actions">
+<button class="btn" id="goBtn" type="button">Rotate &amp; Download</button>
+</div>
+<p class="small pt-status" id="status"></p>
+<div id="result"></div>
+
+<h2>How to use it</h2>
+<ol>
+<li>Add your PDF — the tool reads its page count.</li>
+<li>Choose the rotation and whether it applies to all pages or selected ones.</li>
+<li>Click <strong>Rotate &amp; Download</strong> and save the fixed file.</li>
+</ol>
+<h2>Honest limits</h2>
+<p>Rotation is applied on top of each page's existing rotation, so a page that was already turned 90° and is rotated another 90° ends at 180°. The tool rotates whole pages — it cannot straighten a slightly crooked scan (that is deskewing, a different job). Password-protected PDFs cannot be opened. Need to reorder or remove pages instead? See <a href="/free-ai-tools/split-pdf/">Split PDF</a> and <a href="/free-ai-tools/merge-pdf/">Merge PDF</a>.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>Is the rotation permanent?</h3>
+<p>Yes. The tool changes each page's saved rotation inside the PDF file itself, so the downloaded copy opens the right way up in every reader — unlike the <em>rotate view</em> button in a PDF reader, which only turns the page on your screen temporarily.</p>
+<h3>Can I rotate only some pages?</h3>
+<p>Yes. Choose <em>Selected pages</em> and type the pages or ranges to turn, like <em>2,4-6</em>. Every other page keeps its current orientation.</p>
+<h3>Which direction should I pick for a sideways scan?</h3>
+<p>If the top of the page points to the left, rotate 90° clockwise. If it points to the right, choose 270° clockwise (the same as 90° counter-clockwise). If the page is simply upside down, choose 180°.</p>
+<h3>Is my PDF uploaded?</h3>
+<p>No. Rotation happens in your browser on your own device. Your file is never sent to a server.</p>
+</div>
+<footer class="site"><p>FindAnAI — Find the Right AI Tool for Any Task.</p>
+<p><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms/">Terms of Service</a><a href="/disclaimer/">Disclaimer</a><a href="/editorial-policy/">Editorial Policy</a><a href="/cookie-policy/">Cookie Policy</a><a href="/submit-a-tool/">Submit a Tool</a><a href="/earn-with-ai/">Earn with AI</a></p>
+<p>&copy; 2026 FindAnAI. Tool information is checked against official sources; always confirm pricing on the tool's own website.</p></footer>
+<script>
+(function(){
+var PDFLIB_URL='https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js';
+var libPromise=null;
+function loadLib(){
+  if(window.PDFLib)return Promise.resolve();
+  if(libPromise)return libPromise;
+  libPromise=new Promise(function(res,rej){
+    var s=document.createElement('script');s.src=PDFLIB_URL;
+    s.onload=function(){res()};s.onerror=function(){rej(new Error('Could not load the PDF library. Check your connection and try again.'))};
+    document.head.appendChild(s);
+  });
+  return libPromise;
+}
+var $=function(id){return document.getElementById(id)};
+function fmtSize(b){if(b<1024)return b+' B';if(b<1048576)return (b/1024).toFixed(1)+' KB';return (b/1048576).toFixed(2)+' MB'}
+var theFile=null,pageCount=0;
+function setFile(f){
+  if(!f||!/\.pdf$/i.test(f.name)&&f.type!=='application/pdf'){$('status').textContent='That does not look like a PDF file.';return;}
+  theFile=f;pageCount=0;
+  $('fileInfo').textContent=f.name+' · '+fmtSize(f.size)+' — reading page count…';
+  loadLib().then(function(){return f.arrayBuffer()}).then(function(buf){return PDFLib.PDFDocument.load(buf)}).then(function(doc){
+    pageCount=doc.getPageCount();
+    $('fileInfo').textContent=f.name+' · '+fmtSize(f.size)+' · '+pageCount+' page'+(pageCount===1?'':'s');
+    $('status').textContent='Ready — choose the rotation and click Rotate & Download.';
+  }).catch(function(){$('status').textContent='This PDF could not be opened (password-protected or damaged).';theFile=null;});
+}
+var drop=$('drop'),input=$('fileInput');
+drop.addEventListener('click',function(){input.click()});
+input.addEventListener('change',function(){setFile(input.files[0]);input.value='';});
+['dragover','dragenter'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('over')})});
+['dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('over')})});
+drop.addEventListener('drop',function(e){setFile(e.dataTransfer.files[0])});
+$('scope').addEventListener('change',function(){$('pagesBox').style.display=$('scope').value==='some'?'':'none'});
+function parsePages(str,total){
+  var set={};
+  String(str||'').split(',').map(function(s){return s.trim()}).filter(Boolean).forEach(function(p){
+    var m=p.match(/^(\d+)\s*-\s*(\d+)$/);
+    if(m){var a=+m[1],b=+m[2];if(a>b){var t=a;a=b;b=t;}for(var i=a;i<=b;i++){
+      if(i<1||i>total)throw new Error('Page '+i+' is out of range — the document has '+total+' pages.');set[i-1]=true;}}
+    else if(/^\d+$/.test(p)){var n=+p;if(n<1||n>total)throw new Error('Page '+n+' is out of range — the document has '+total+' pages.');set[n-1]=true;}
+    else throw new Error('Could not understand "'+p+'". Use pages and ranges like 2,4-6.');
+  });
+  return Object.keys(set).map(Number);
+}
+$('goBtn').addEventListener('click',function(){
+  if(!theFile||!pageCount){$('status').textContent='Add a readable PDF first.';return;}
+  var angle=parseInt($('angle').value,10)||90;
+  var targets;
+  try{
+    if($('scope').value==='all'){targets=[];for(var i=0;i<pageCount;i++)targets.push(i);}
+    else{targets=parsePages($('pages').value,pageCount);if(!targets.length)throw new Error('Type the pages to rotate first, e.g. 2,4-6.');}
+  }catch(e){$('status').textContent=e.message;return;}
+  $('status').textContent='Rotating…';
+  loadLib().then(function(){return theFile.arrayBuffer()}).then(function(buf){return PDFLib.PDFDocument.load(buf)}).then(function(doc){
+    targets.forEach(function(i){
+      var page=doc.getPage(i);
+      var current=page.getRotation().angle||0;
+      page.setRotation(PDFLib.degrees((current+angle)%360));
+    });
+    return doc.save();
+  }).then(function(bytes){
+    var blob=new Blob([bytes],{type:'application/pdf'});
+    var url=URL.createObjectURL(blob);
+    $('result').innerHTML='<div class="card"><h3>Your rotated PDF is ready</h3><p>'+targets.length+' page'+(targets.length===1?'':'s')+' rotated '+angle+'° · '+fmtSize(blob.size)+'</p><p><a class="btn" href="'+url+'" download="'+theFile.name.replace(/\.pdf$/i,'')+'-rotated.pdf">Download rotated PDF</a></p></div>';
+    $('status').textContent='Done — created on your device, nothing was uploaded.';
+  }).catch(function(e){$('status').textContent='Something went wrong: '+(e&&e.message?e.message:e)});
+});
+})();
+</script>
+</body>
+</html>

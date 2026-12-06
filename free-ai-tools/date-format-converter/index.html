@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Date Format Converter — DD/MM/YYYY, MM/DD/YYYY, ISO &amp; Written Dates | FindAnAI</title>
+<meta name="description" content="Convert any date between DD/MM/YYYY, MM/DD/YYYY, YYYY-MM-DD, DD-Mon-YYYY and full written forms, with the day of the week. Ambiguous dates show both readings — never a silent guess. Free and instant.">
+<link rel="canonical" href="https://harrywatson5247-cell.github.io/free-ai-tools/date-format-converter/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FindAnAI">
+<meta property="og:title" content="Date Format Converter — All Formats + Day of the Week | FindAnAI">
+<meta property="og:description" content="Paste a date in any common format and see it in every format, with its weekday. Ambiguous slash dates show both readings, labelled.">
+<meta property="og:url" content="https://harrywatson5247-cell.github.io/free-ai-tools/date-format-converter/">
+<link rel="stylesheet" href="/assets/hub.css">
+<meta name="google-adsense-account" content="ca-pub-1504044373211571">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1504044373211571" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does the converter show two results for my date?", "acceptedAnswer": {"@type": "Answer", "text": "Because a date like 05/06/2026 genuinely means two different days: 5 June in DD/MM/YYYY (used in most of the world) and May 6 in MM/DD/YYYY (used in the United States). When both readings are possible, the converter shows both, clearly labelled, instead of silently guessing — guessing is how deadlines get missed."}}, {"@type": "Question", "name": "Which formats can I paste in?", "acceptedAnswer": {"@type": "Answer", "text": "Slash dates (05/06/2026), ISO dates (2026-06-05), dotted dates (05.06.2026), dashed dates (05-06-2026), month-name dates (05-Dec-2026) and written dates (5 June 2026 or June 5, 2026). You can also pick a date from the calendar picker, or paste a whole list, one date per line."}}, {"@type": "Question", "name": "What is the ISO date format used for?", "acceptedAnswer": {"@type": "Answer", "text": "YYYY-MM-DD is the international standard (ISO 8601). It is unambiguous everywhere, sorts correctly in filenames and spreadsheets, and is what most software expects — when in doubt, share dates in ISO format."}}, {"@type": "Question", "name": "Does the converter check that a date is real?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Impossible dates like 31 February are rejected with an explanation, including leap-year rules — 29 February is accepted only in leap years."}}]}</script>
+<style>
+.df-actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.df-table{width:100%;border-collapse:collapse;margin:12px 0}
+.df-table th,.df-table td{border:1px solid var(--line);padding:8px 10px;text-align:left;font-size:14.5px;vertical-align:top}
+.df-amb{background:rgba(124,58,237,.10);border:1px solid var(--purple);border-radius:10px;padding:10px 14px;margin:10px 0}
+.df-err{border:1px solid #b91c1c;border-radius:10px;padding:10px 14px;margin:10px 0;background:rgba(185,28,28,.10)}
+.df-copy{background:none;border:1px solid var(--line);color:inherit;border-radius:8px;padding:4px 10px;cursor:pointer;font-size:.82rem}
+</style>
+</head>
+<body>
+<header class="site"><a class="brand" href="/"><img src="/logo.svg" alt="FindAnAI logo">Find<span>An</span>AI</a>
+<nav class="main"><a href="/">Home</a><a href="/ai-tools/">AI Tools</a><a href="/category/">Categories</a><a href="/free-ai-tools/">Free AI Tools</a><a href="/compare/">Compare AI</a><a href="/guides/">AI Guides</a><a href="/find-ai-tool/">Find a Tool</a><a href="/submit-a-tool/">Submit a Tool</a><a href="/about/">About</a></nav></header>
+<div class="wrap">
+<div class="crumbs"><a href="/">Home</a> › <a href="/free-ai-tools/">Free AI Tools</a> › Date Format Converter</div>
+<h1>Date Format Converter</h1>
+<p>Type or paste a date in almost any format and see it in <strong>every</strong> common format — DD/MM/YYYY, MM/DD/YYYY, ISO (YYYY-MM-DD), DD-Mon-YYYY and full written forms — plus the <strong>day of the week</strong>. One honest rule: when a date like 05/06/2026 can be read two ways, you get <strong>both readings, clearly labelled</strong>. This tool never silently guesses.</p>
+
+<label for="single">One date</label>
+<input type="text" id="single" placeholder="e.g. 05/06/2026, 2026-06-05, 5 June 2026, June 5 2026…">
+<label for="picker">…or pick it from a calendar</label>
+<input type="date" id="picker">
+
+<label for="batch">…or convert a list (one date per line)</label>
+<textarea id="batch" rows="5" placeholder="05/06/2026&#10;2026-12-25&#10;1 January 2027"></textarea>
+
+<div class="df-actions">
+<button class="btn" id="goBtn" type="button">Convert</button>
+<button class="btn ghost" id="clearBtn" type="button">Clear</button>
+</div>
+<div id="result"></div>
+
+<h2>How to use it</h2>
+<ol>
+<li>Type one date, pick one from the calendar, or paste a list — then click <strong>Convert</strong>.</li>
+<li>Read the format you need from the table; use the Copy button to grab the ISO version.</li>
+<li>If a date is ambiguous, both readings are shown with labels — pick the one that matches the source's convention (most of the world writes DD/MM/YYYY; the United States writes MM/DD/YYYY).</li>
+</ol>
+<h2>Honest limits</h2>
+<p>Two-digit years (05/06/26) are read as 20xx and flagged as an assumption. Dates before the year 1000 and far-future dates work, but weekday calculation relies on the standard Gregorian calendar. This converter changes how a date is <em>written</em> — it does not convert time zones or times of day.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>Why does the converter show two results for my date?</h3>
+<p>Because a date like 05/06/2026 genuinely means two different days: 5 June in DD/MM/YYYY (used in most of the world) and May 6 in MM/DD/YYYY (used in the United States). When both readings are possible, the converter shows both, clearly labelled, instead of silently guessing — guessing is how deadlines get missed.</p>
+<h3>Which formats can I paste in?</h3>
+<p>Slash dates (05/06/2026), ISO dates (2026-06-05), dotted dates (05.06.2026), dashed dates (05-06-2026), month-name dates (05-Dec-2026) and written dates (<em>5 June 2026</em> or <em>June 5, 2026</em>). You can also pick a date from the calendar picker, or paste a whole list, one date per line.</p>
+<h3>What is the ISO date format used for?</h3>
+<p>YYYY-MM-DD is the international standard (ISO 8601). It is unambiguous everywhere, sorts correctly in filenames and spreadsheets, and is what most software expects — when in doubt, share dates in ISO format.</p>
+<h3>Does the converter check that a date is real?</h3>
+<p>Yes. Impossible dates like 31 February are rejected with an explanation, including leap-year rules — 29 February is accepted only in leap years.</p>
+</div>
+<footer class="site"><p>FindAnAI — Find the Right AI Tool for Any Task.</p>
+<p><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms/">Terms of Service</a><a href="/disclaimer/">Disclaimer</a><a href="/editorial-policy/">Editorial Policy</a><a href="/cookie-policy/">Cookie Policy</a><a href="/submit-a-tool/">Submit a Tool</a><a href="/earn-with-ai/">Earn with AI</a></p>
+<p>&copy; 2026 FindAnAI. Tool information is checked against official sources; always confirm pricing on the tool's own website.</p></footer>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+function esc(s){var d=document.createElement('div');d.textContent=String(s==null?'':s);return d.innerHTML}
+var MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+var MON3=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+var DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+function monthNum(tok){
+  tok=tok.toLowerCase().replace(/\./g,'');
+  for(var i=0;i<12;i++){
+    if(MONTHS[i].toLowerCase()===tok||MON3[i].toLowerCase()===tok)return i+1;
+    if(MONTHS[i].toLowerCase().indexOf(tok)===0&&tok.length>=3)return i+1;
+  }
+  return 0;
+}
+function isLeap(y){return (y%4===0&&y%100!==0)||y%400===0}
+function daysIn(y,m){return [31,isLeap(y)?29:28,31,30,31,30,31,31,30,31,30,31][m-1]}
+function valid(y,m,d){
+  if(m<1||m>12)return 'month '+m+' does not exist';
+  if(d<1||d>daysIn(y,m))return MONTHS[m-1]+' '+y+' has only '+daysIn(y,m)+' days';
+  return null;
+}
+function mk(y,m,d,label,note){return {y:y,m:m,d:d,label:label,note:note||''}}
+// parse one string -> {readings:[...]} or {error:"..."}
+function parseDate(raw){
+  var s=String(raw||'').trim().replace(/,/g,' ').replace(/\s+/g,' ');
+  if(!s)return null;
+  var m,note='';
+  // ISO: YYYY-MM-DD or YYYY/MM/DD
+  m=s.match(/^(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})$/);
+  if(m){var y=+m[1],mo=+m[2],d=+m[3];var e=valid(y,mo,d);if(e)return {error:'"'+raw+'" — '+e+'.'};return {readings:[mk(y,mo,d,'ISO date (YYYY-MM-DD)')]};}
+  // numeric A sep B sep C with / . -
+  m=s.match(/^(\d{1,2})([\/.\-])(\d{1,2})\2(\d{2}|\d{4})$/);
+  if(m){
+    var a=+m[1],b=+m[3],yy=+m[4];
+    if(m[4].length===2){yy=2000+yy;note='Two-digit year read as '+yy+'. ';}
+    var readings=[];
+    if(a>12&&b<=12){var e1=valid(yy,b,a);if(e1)return {error:'"'+raw+'" — '+e1+'.'};readings.push(mk(yy,b,a,'Read as DD'+m[2]+'MM'+m[2]+'YYYY (day first)',note));}
+    else if(b>12&&a<=12){var e2=valid(yy,a,b);if(e2)return {error:'"'+raw+'" — '+e2+'.'};readings.push(mk(yy,a,b,'Read as MM'+m[2]+'DD'+m[2]+'YYYY (month first)',note));}
+    else if(a===b){var e3=valid(yy,a,b);if(e3)return {error:'"'+raw+'" — '+e3+'.'};readings.push(mk(yy,a,b,'Same date in both readings',note));}
+    else if(a<1||b<1){return {error:'"'+raw+'" — day and month must be at least 1.'};}
+    else{
+      var eA=valid(yy,b,a),eB=valid(yy,a,b);
+      if(!eA)readings.push(mk(yy,b,a,'Reading 1 — as DD'+m[2]+'MM'+m[2]+'YYYY (day first; most of the world)',note));
+      if(!eB)readings.push(mk(yy,a,b,'Reading 2 — as MM'+m[2]+'DD'+m[2]+'YYYY (month first; United States)',note));
+      if(!readings.length)return {error:'"'+raw+'" — not a real date in either reading.'};
+    }
+    return {readings:readings,ambiguous:readings.length>1};
+  }
+  // dashed month-name: 05-Dec-2026 or Dec-05-2026
+  m=s.match(/^(\d{1,2})[-\s]([A-Za-z]+)[-\s](\d{4})$/);
+  if(m&&monthNum(m[2])){var d2=+m[1],mo2=monthNum(m[2]),y2=+m[3];var e4=valid(y2,mo2,d2);if(e4)return {error:'"'+raw+'" — '+e4+'.'};return {readings:[mk(y2,mo2,d2,'Month-name date')]};}
+  m=s.match(/^([A-Za-z]+)[-\s](\d{1,2})[-\s](\d{4})$/);
+  if(m&&monthNum(m[1])){var mo3=monthNum(m[1]),d3=+m[2],y3=+m[3];var e5=valid(y3,mo3,d3);if(e5)return {error:'"'+raw+'" — '+e5+'.'};return {readings:[mk(y3,mo3,d3,'Month-name date')]};}
+  // written: 5 June 2026 / 5th June 2026 / June 5 2026 / June 5th 2026
+  m=s.match(/^(\d{1,2})(st|nd|rd|th)?\s+([A-Za-z]+)\s+(\d{4})$/i);
+  if(m&&monthNum(m[3])){var d4=+m[1],mo4=monthNum(m[3]),y4=+m[4];var e6=valid(y4,mo4,d4);if(e6)return {error:'"'+raw+'" — '+e6+'.'};return {readings:[mk(y4,mo4,d4,'Written date (day first)')]};}
+  m=s.match(/^([A-Za-z]+)\s+(\d{1,2})(st|nd|rd|th)?\s+(\d{4})$/i);
+  if(m&&monthNum(m[1])){var mo5=monthNum(m[1]),d5=+m[2],y5=+m[4];var e7=valid(y5,mo5,d5);if(e7)return {error:'"'+raw+'" — '+e7+'.'};return {readings:[mk(y5,mo5,d5,'Written date (month first)')]};}
+  return {error:'"'+raw+'" — format not recognised. Try 05/06/2026, 2026-06-05, 05-Dec-2026 or 5 June 2026.'};
+}
+function pad(n){return String(n).padStart(2,'0')}
+function formats(r){
+  var dt=new Date(Date.UTC(r.y,r.m-1,r.d));
+  return {
+    dmy:pad(r.d)+'/'+pad(r.m)+'/'+r.y,
+    mdy:pad(r.m)+'/'+pad(r.d)+'/'+r.y,
+    iso:r.y+'-'+pad(r.m)+'-'+pad(r.d),
+    dmon:pad(r.d)+'-'+MON3[r.m-1]+'-'+r.y,
+    written:r.d+' '+MONTHS[r.m-1]+' '+r.y,
+    us:MONTHS[r.m-1]+' '+r.d+', '+r.y,
+    weekday:DAYS[dt.getUTCDay()]
+  };
+}
+function renderOne(raw,parsed){
+  if(parsed.error)return '<div class="df-err"><strong>Could not convert:</strong> '+esc(parsed.error)+'</div>';
+  var html='';
+  if(parsed.ambiguous)html+='<div class="df-amb"><strong>Ambiguous date:</strong> “'+esc(raw)+'” can be read two ways. Both are shown — this tool never guesses.</div>';
+  html+='<table class="df-table"><tr><th>Format</th><th>'+esc(raw)+'</th></tr>';
+  parsed.readings.forEach(function(r){
+    var f=formats(r);
+    html+='<tr><td colspan="2"><strong>'+esc(r.label)+'</strong>'+(r.note?' <span class="small">'+esc(r.note)+'</span>':'')+'<br><span class="small">Day of the week: <strong>'+f.weekday+'</strong></span></td></tr>';
+    html+='<tr><td>DD/MM/YYYY</td><td>'+f.dmy+'</td></tr>';
+    html+='<tr><td>MM/DD/YYYY</td><td>'+f.mdy+'</td></tr>';
+    html+='<tr><td>YYYY-MM-DD (ISO)</td><td>'+f.iso+' <button type="button" class="df-copy" data-copy="'+f.iso+'">Copy</button></td></tr>';
+    html+='<tr><td>DD-Mon-YYYY</td><td>'+f.dmon+'</td></tr>';
+    html+='<tr><td>Written</td><td>'+f.written+'</td></tr>';
+    html+='<tr><td>Written (US)</td><td>'+f.us+'</td></tr>';
+  });
+  html+='</table>';
+  return html;
+}
+function convert(){
+  var inputs=[];
+  var single=$('single').value.trim();
+  if(single)inputs.push(single);
+  if($('picker').value)inputs.push($('picker').value);
+  $('batch').value.split(/\n/).forEach(function(l){if(l.trim())inputs.push(l.trim())});
+  if(!inputs.length){$('result').innerHTML='<div class="df-err">Type or pick at least one date first.</div>';return;}
+  $('result').innerHTML=inputs.map(function(raw){
+    var p=parseDate(raw);
+    return p?renderOne(raw,p):'';
+  }).join('');
+  $('result').querySelectorAll('[data-copy]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var t=b.getAttribute('data-copy');
+      if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){b.textContent='Copied'},function(){b.textContent='Copy failed'});
+      else b.textContent='Copy: '+t;
+    });
+  });
+}
+$('goBtn').addEventListener('click',convert);
+$('single').addEventListener('keydown',function(e){if(e.key==='Enter')convert()});
+$('picker').addEventListener('change',convert);
+$('clearBtn').addEventListener('click',function(){$('single').value='';$('picker').value='';$('batch').value='';$('result').innerHTML='';});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free PDF Editor — Add Text, Signatures, Images &amp; Marks In Your Browser | FindAnAI</title>
+<meta name="description" content="Edit a PDF in your browser: add text boxes, place a signature or logo image, draw and sign freehand, highlight, and cover content visually. Export one flattened PDF. Free — nothing uploaded.">
+<link rel="canonical" href="https://harrywatson5247-cell.github.io/free-ai-tools/pdf-editor/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FindAnAI">
+<meta property="og:title" content="Free PDF Editor — Add Text, Signatures, Images & Marks | FindAnAI">
+<meta property="og:description" content="Add text, signatures, images, drawings and highlights to a PDF, free in your browser, and download the flattened result. Your file never leaves your device.">
+<meta property="og:url" content="https://harrywatson5247-cell.github.io/free-ai-tools/pdf-editor/">
+<link rel="stylesheet" href="/assets/hub.css">
+<meta name="google-adsense-account" content="ca-pub-1504044373211571">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1504044373211571" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can this editor change the text that is already inside my PDF?", "acceptedAnswer": {"@type": "Answer", "text": "No — and we say so plainly. This editor adds new content on top of a page: text boxes, images and signatures, drawings, highlights and cover boxes. The PDF's original embedded text cannot be edited or deleted with it. To hide something visually, use a Cover box — but note the original content is still underneath it in the file."}}, {"@type": "Question", "name": "How do I sign a PDF with it?", "acceptedAnswer": {"@type": "Answer", "text": "Two ways: use the Draw tool and sign with your mouse, finger or stylus directly on the page, or add an image of your signature (a PNG with a transparent background looks best) and drag it into place. Then export — the signature is flattened into the downloaded PDF."}}, {"@type": "Question", "name": "Does the Cover box really remove what's underneath?", "acceptedAnswer": {"@type": "Answer", "text": "No. A cover box paints an opaque rectangle over content so it cannot be seen or printed — but the original content is still present in the file underneath and could be recovered by someone technical. Never use it to redact secrets from a file you share."}}, {"@type": "Question", "name": "Is my document uploaded while I edit it?", "acceptedAnswer": {"@type": "Answer", "text": "No. The editor runs entirely in your browser on your own device. Your PDF is never sent to a server."}}]}</script>
+<style>
+.pt-drop{border:2px dashed var(--line);border-radius:14px;padding:26px 18px;text-align:center;background:var(--card);cursor:pointer;margin:14px 0}
+.pt-drop.over{border-color:var(--purple);background:rgba(124,58,237,.10)}
+.pt-actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0;align-items:center}
+.pt-status{min-height:1.4em}
+.ed-toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;align-items:center}
+.ed-tool{border:1px solid var(--line);background:var(--card);color:inherit;border-radius:10px;padding:8px 13px;cursor:pointer;font-size:.92rem}
+.ed-tool.on{border-color:var(--purple);background:rgba(124,58,237,.16);font-weight:700}
+.ed-swatches{display:flex;gap:6px;align-items:center}
+.ed-sw{width:26px;height:26px;border-radius:8px;border:2px solid transparent;cursor:pointer;padding:0}
+.ed-sw.on{border-color:#fff}
+.ed-stage-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px;background:#3a3f4a;padding:10px;text-align:center}
+.ed-stage{position:relative;margin:0 auto;background:#fff;box-shadow:0 6px 24px rgba(0,0,0,.4);text-align:left}
+.ed-stage canvas.page{position:absolute;left:0;top:0}
+.ed-stage canvas.draw{position:absolute;left:0;top:0}
+.ed-obj{position:absolute;box-sizing:border-box}
+.ed-obj.sel{outline:2px solid var(--purple);outline-offset:1px}
+.ed-grip{position:absolute;top:-17px;left:0;height:15px;padding:0 8px;background:rgba(124,58,237,.85);color:#fff;font-size:10px;line-height:15px;text-align:center;cursor:move;border-radius:3px;user-select:none;touch-action:none;white-space:nowrap;z-index:6}
+.ed-textbox textarea{width:100%;border:none;background:rgba(255,255,255,.75);resize:none;overflow:hidden;padding:1px 2px;font-family:Helvetica,Arial,sans-serif;line-height:1.25}
+.ed-resize{position:absolute;right:-9px;bottom:-9px;width:18px;height:18px;border-radius:50%;background:var(--purple);border:2px solid #fff;cursor:nwse-resize;touch-action:none;z-index:5}
+.ed-nav{display:flex;gap:10px;align-items:center;justify-content:center;margin:10px 0;flex-wrap:wrap}
+.ed-nav input{width:70px;text-align:center}
+.ed-hint{font-size:.85rem;color:var(--mut)}
+select.ed-mini,input.ed-mini{width:auto;display:inline-block;margin:0}
+</style>
+</head>
+<body>
+<header class="site"><a class="brand" href="/"><img src="/logo.svg" alt="FindAnAI logo">Find<span>An</span>AI</a>
+<nav class="main"><a href="/">Home</a><a href="/ai-tools/">AI Tools</a><a href="/category/">Categories</a><a href="/free-ai-tools/">Free AI Tools</a><a href="/compare/">Compare AI</a><a href="/guides/">AI Guides</a><a href="/find-ai-tool/">Find a Tool</a><a href="/submit-a-tool/">Submit a Tool</a><a href="/about/">About</a></nav></header>
+<div class="wrap">
+<div class="crumbs"><a href="/">Home</a> › <a href="/free-ai-tools/">Free AI Tools</a> › PDF Editor</div>
+<h1>PDF Editor — Free</h1>
+<p>Add things <strong>on top of</strong> a PDF: text boxes, a signature or logo image, freehand drawing and signing, highlights, and cover boxes — then download one flattened PDF. It runs <strong>entirely in your browser</strong>; your document never leaves your device. <strong>Honest scope:</strong> this editor is best for adding text, signatures, images and marks — it does <em>not</em> edit the PDF's original embedded text.</p>
+
+<div class="pt-drop" id="drop">
+<p><strong>Drop a PDF here</strong> or click to choose one</p>
+<p class="small" id="fileInfo">One PDF file at a time.</p>
+<input type="file" id="fileInput" accept="application/pdf,.pdf" hidden>
+</div>
+
+<div id="editorUI" style="display:none">
+<div class="ed-toolbar" role="toolbar" aria-label="Editor tools">
+<button type="button" class="ed-tool on" data-tool="select">Select / Move</button>
+<button type="button" class="ed-tool" data-tool="text">+ Text box</button>
+<button type="button" class="ed-tool" data-tool="image">+ Image / Signature</button>
+<input type="file" id="imgInput" accept="image/png,image/jpeg,.png,.jpg,.jpeg" hidden>
+<button type="button" class="ed-tool" data-tool="draw">Draw / Sign</button>
+<button type="button" class="ed-tool" data-tool="highlight">Highlight</button>
+<button type="button" class="ed-tool" data-tool="whiteout">Cover box</button>
+</div>
+<div class="ed-toolbar">
+<span class="ed-hint">Colour:</span>
+<span class="ed-swatches" id="swatches"></span>
+<input type="color" id="customColor" value="#1a1a2e" style="width:38px;height:30px;padding:2px">
+<span class="ed-hint">Text size:</span>
+<select id="fontSize" class="ed-mini">
+<option value="12">12</option><option value="16">16</option><option value="20" selected>20</option><option value="28">28</option><option value="36">36</option>
+</select>
+<span class="ed-hint">Pen:</span>
+<select id="penSize" class="ed-mini">
+<option value="2">Thin</option><option value="3.5" selected>Medium</option><option value="6">Thick</option>
+</select>
+</div>
+<p class="ed-hint" id="toolHint">Select tool: drag items by their purple handle to move them; drag the round corner to resize images and boxes. Click a text box to type.</p>
+<p class="ed-hint"><strong>Cover box honesty note:</strong> a cover box hides content <em>visually only</em> — the original content underneath is <strong>not</strong> removed from the file. Never use it to redact secrets.</p>
+
+<div class="ed-nav">
+<button type="button" class="ed-tool" id="prevBtn">← Prev</button>
+<span>Page <input type="number" id="pageJump" min="1" value="1"> of <span id="pageTotal">1</span></span>
+<button type="button" class="ed-tool" id="nextBtn">Next →</button>
+</div>
+
+<div class="ed-stage-wrap"><div class="ed-stage" id="stage"></div></div>
+
+<div class="pt-actions">
+<button type="button" class="btn ghost" id="undoBtn">Undo</button>
+<button type="button" class="btn ghost" id="clearBtn">Clear this page's additions</button>
+<button type="button" class="btn" id="exportBtn">Export PDF</button>
+</div>
+</div>
+<p class="small pt-status" id="status"></p>
+<div id="result"></div>
+
+<h2>How to use it</h2>
+<ol>
+<li>Add your PDF, then move between pages with the page controls.</li>
+<li>Use the toolbar: add a text box and type, place a signature/logo image, draw or sign freehand, drag out a highlight, or cover something with a cover box.</li>
+<li>Drag items by their purple handle; resize images and boxes by the round corner. <strong>Undo</strong> steps back on the current page.</li>
+<li>Click <strong>Export PDF</strong> — every addition is flattened into the downloaded file.</li>
+</ol>
+<h2>Honest limits</h2>
+<p>This editor adds a layer on top of the page; the original embedded text, images and links stay exactly as they were underneath, and cannot be edited or truly deleted here — including under a cover box (visual only). Added text uses a standard Helvetica font. Very large PDFs render page by page on your device and can be slow on phones. For merging, splitting, rotating or numbering pages, see the other tools in our <a href="/free-ai-tools/">PDF tools suite</a>.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>Can this editor change the text that is already inside my PDF?</h3>
+<p>No — and we say so plainly. This editor adds new content on top of a page: text boxes, images and signatures, drawings, highlights and cover boxes. The PDF's original embedded text cannot be edited or deleted with it. To hide something visually, use a Cover box — but note the original content is still underneath it in the file.</p>
+<h3>How do I sign a PDF with it?</h3>
+<p>Two ways: use the Draw tool and sign with your mouse, finger or stylus directly on the page, or add an image of your signature (a PNG with a transparent background looks best) and drag it into place. Then export — the signature is flattened into the downloaded PDF.</p>
+<h3>Does the Cover box really remove what's underneath?</h3>
+<p>No. A cover box paints an opaque rectangle over content so it cannot be seen or printed — but the original content is still present in the file underneath and could be recovered by someone technical. Never use it to redact secrets from a file you share.</p>
+<h3>Is my document uploaded while I edit it?</h3>
+<p>No. The editor runs entirely in your browser on your own device. Your PDF is never sent to a server.</p>
+</div>
+<footer class="site"><p>FindAnAI — Find the Right AI Tool for Any Task.</p>
+<p><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms/">Terms of Service</a><a href="/disclaimer/">Disclaimer</a><a href="/editorial-policy/">Editorial Policy</a><a href="/cookie-policy/">Cookie Policy</a><a href="/submit-a-tool/">Submit a Tool</a><a href="/earn-with-ai/">Earn with AI</a></p>
+<p>&copy; 2026 FindAnAI. Tool information is checked against official sources; always confirm pricing on the tool's own website.</p></footer>
+<script>
+(function(){
+var PDFLIB_URL='https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js';
+var PDFJS_URL='https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js';
+var PDFJS_WORKER='https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+var loaded={};
+function loadLib(url,key){
+  if(loaded[key])return loaded[key];
+  loaded[key]=new Promise(function(res,rej){
+    var s=document.createElement('script');s.src=url;
+    s.onload=function(){res()};s.onerror=function(){rej(new Error('Could not load a required library. Check your connection and try again.'))};
+    document.head.appendChild(s);
+  });
+  return loaded[key];
+}
+var $=function(id){return document.getElementById(id)};
+function fmtSize(b){if(b<1024)return b+' B';if(b<1048576)return (b/1024).toFixed(1)+' KB';return (b/1048576).toFixed(2)+' MB'}
+function clone(o){return JSON.parse(JSON.stringify(o))}
+// ---------------- state ----------------
+var pdfFile=null,pdfJsDoc=null,pdfBytes=null,pageCount=0,cur=1;
+var pageW=0,pageH=0,scale=1;         // current page size in points; display scale
+var objects={};                       // pageNum -> [obj]
+var undoStacks={};                    // pageNum -> [snapshots]
+var tool='select',selId=null,nextId=1;
+var curColor='#1a1a2e';
+var HINTS={
+  select:'Select tool: drag items by their purple handle to move them; drag the round corner to resize images and boxes. Click a text box to type.',
+  text:'Text: click anywhere on the page to place a text box there, then type in it.',
+  image:'Image: choose a PNG or JPG (a transparent PNG works best for signatures) — it lands in the middle of the page; drag it into place.',
+  draw:'Draw / Sign: draw directly on the page with your mouse, finger or stylus. Each stroke is kept when you lift.',
+  highlight:'Highlight: drag a rectangle on the page to highlight that area.',
+  whiteout:'Cover: drag a rectangle to cover content. Visual only — the original content underneath is NOT removed.'
+};
+function objs(){if(!objects[cur])objects[cur]=[];return objects[cur]}
+function pushUndo(){
+  if(!undoStacks[cur])undoStacks[cur]=[];
+  undoStacks[cur].push(clone(objects[cur]||[]));
+  if(undoStacks[cur].length>40)undoStacks[cur].shift();
+}
+// ---------------- loading ----------------
+function setFile(f){
+  if(!f||!/\.pdf$/i.test(f.name)&&f.type!=='application/pdf'){$('status').textContent='That does not look like a PDF file.';return;}
+  pdfFile=f;objects={};undoStacks={};selId=null;cur=1;
+  $('fileInfo').textContent=f.name+' · '+fmtSize(f.size)+' — loading…';
+  $('status').textContent='Loading the editor libraries (one-time download)…';
+  loadLib(PDFJS_URL,'pdfjs').then(function(){
+    pdfjsLib.GlobalWorkerOptions.workerSrc=PDFJS_WORKER;
+    return f.arrayBuffer();
+  }).then(function(buf){
+    pdfBytes=new Uint8Array(buf);
+    return pdfjsLib.getDocument({data:pdfBytes.slice()}).promise;
+  }).then(function(doc){
+    pdfJsDoc=doc;pageCount=doc.numPages;
+    $('pageTotal').textContent=pageCount;
+    $('fileInfo').textContent=f.name+' · '+fmtSize(f.size)+' · '+pageCount+' page'+(pageCount===1?'':'s');
+    $('editorUI').style.display='';
+    $('status').textContent='PDF loaded. Pick a tool above and start adding.';
+    renderPage();
+  }).catch(function(e){
+    $('status').textContent='This PDF could not be opened ('+(e&&e.message?e.message:'password-protected or damaged')+').';
+  });
+}
+var drop=$('drop'),input=$('fileInput');
+drop.addEventListener('click',function(){input.click()});
+input.addEventListener('change',function(){setFile(input.files[0]);input.value='';});
+['dragover','dragenter'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('over')})});
+['dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('over')})});
+drop.addEventListener('drop',function(e){setFile(e.dataTransfer.files[0])});
+// ---------------- rendering ----------------
+var stage=$('stage'),pageCanvas=null,drawCanvas=null;
+function renderPage(){
+  if(!pdfJsDoc)return;
+  pdfJsDoc.getPage(cur).then(function(page){
+    var base=page.getViewport({scale:1});
+    pageW=base.width;pageH=base.height;
+    var wrapW=stage.parentElement.clientWidth-22;
+    var dispW=Math.min(wrapW,900);
+    scale=dispW/pageW;
+    var vp=page.getViewport({scale:scale});
+    stage.style.width=Math.floor(vp.width)+'px';
+    stage.style.height=Math.floor(vp.height)+'px';
+    stage.innerHTML='';
+    pageCanvas=document.createElement('canvas');
+    pageCanvas.className='page';
+    pageCanvas.width=Math.floor(vp.width);pageCanvas.height=Math.floor(vp.height);
+    stage.appendChild(pageCanvas);
+    var ctx=pageCanvas.getContext('2d');
+    ctx.fillStyle='#ffffff';ctx.fillRect(0,0,pageCanvas.width,pageCanvas.height);
+    page.render({canvasContext:ctx,viewport:vp});
+    drawCanvas=document.createElement('canvas');
+    drawCanvas.className='draw';
+    drawCanvas.width=pageCanvas.width;drawCanvas.height=pageCanvas.height;
+    drawCanvas.style.pointerEvents='none';
+    stage.appendChild(drawCanvas);
+    redrawDraw();
+    renderObjects();
+    bindStage();
+    $('pageJump').value=cur;
+  });
+}
+function redrawDraw(){
+  if(!drawCanvas)return;
+  var ctx=drawCanvas.getContext('2d');
+  ctx.clearRect(0,0,drawCanvas.width,drawCanvas.height);
+  ctx.lineCap='round';ctx.lineJoin='round';
+  objs().forEach(function(o){
+    if(o.type!=='draw')return;
+    ctx.strokeStyle=o.color;ctx.lineWidth=o.width*scale;
+    o.strokes.forEach(function(st){
+      if(st.length<2)return;
+      ctx.beginPath();
+      st.forEach(function(p,i){var x=p.x*scale,y=p.y*scale;if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)});
+      ctx.stroke();
+    });
+  });
+}
+function objEl(o){
+  var el=document.createElement('div');
+  el.className='ed-obj';el.dataset.id=o.id;
+  el.style.left=(o.x*scale)+'px';el.style.top=(o.y*scale)+'px';
+  el.style.width=(o.w*scale)+'px';
+  if(o.type==='text'){
+    el.classList.add('ed-textbox');
+    el.style.height='auto';
+    var grip=document.createElement('div');grip.className='ed-grip';grip.textContent='⠿ drag';
+    el.appendChild(grip);
+    var ta=document.createElement('textarea');
+    ta.rows=Math.max(1,(o.text||'').split('\n').length);
+    ta.value=o.text||'';
+    ta.style.fontSize=(o.size*scale)+'px';
+    ta.style.color=o.color;
+    ta.style.height=((o.size*scale)*1.3*ta.rows+4)+'px';
+    ta.addEventListener('input',function(){
+      o.text=ta.value;
+      ta.rows=Math.max(1,ta.value.split('\n').length);
+      ta.style.height=((o.size*scale)*1.3*ta.rows+4)+'px';
+      measureText(o);
+    });
+    ta.addEventListener('pointerdown',function(e){e.stopPropagation();select(o.id)});
+    el.appendChild(ta);
+  }else if(o.type==='image'){
+    el.style.height=(o.h*scale)+'px';
+    var img=document.createElement('img');
+    img.src=o.src;img.style.width='100%';img.style.height='100%';img.style.display='block';img.draggable=false;
+    el.appendChild(img);
+  }else if(o.type==='highlight'||o.type==='whiteout'){
+    el.style.height=(o.h*scale)+'px';
+    el.style.background=o.type==='highlight'?hexA(o.color,0.38):'#ffffff';
+    if(o.type==='whiteout')el.style.border='1px dashed #999';
+  }
+  if(o.type!=='draw'){
+    var grip2=el.querySelector('.ed-grip');
+    if(!grip2&&(o.type!=='text')){
+      grip2=document.createElement('div');grip2.className='ed-grip';grip2.textContent='⠿ drag';
+      el.insertBefore(grip2,el.firstChild);
+    }
+    var rz=document.createElement('div');rz.className='ed-resize';rz.title='Drag to resize';
+    if(o.type==='text')rz.style.display='none';
+    el.appendChild(rz);
+    bindDrag(el,grip2,o);
+    bindResize(el,rz,o);
+    el.addEventListener('pointerdown',function(){select(o.id)});
+  }
+  if(o.id===selId)el.classList.add('sel');
+  return el;
+}
+function renderObjects(){
+  stage.querySelectorAll('.ed-obj').forEach(function(e){e.remove()});
+  objs().forEach(function(o){if(o.type!=='draw')stage.appendChild(objEl(o))});
+}
+function select(id){
+  selId=id;
+  // class toggle only — a full re-render here would destroy the element
+  // being clicked/dragged (and a focused text box) mid-gesture.
+  stage.querySelectorAll('.ed-obj').forEach(function(e){e.classList.toggle('sel',+e.dataset.id===id)});
+}
+// text width measurement (points)
+var measureCtx=document.createElement('canvas').getContext('2d');
+function measureText(o){
+  measureCtx.font='400 '+o.size+'px Helvetica, Arial, sans-serif';
+  var max=10;
+  (o.text||'').split('\n').forEach(function(l){max=Math.max(max,measureCtx.measureText(l||' ').width)});
+  o.w=max+6;
+  o.h=o.size*1.3*Math.max(1,(o.text||'').split('\n').length);
+}
+// ---------------- dragging / resizing ----------------
+function stagePos(e){
+  var r=stage.getBoundingClientRect();
+  return {x:(e.clientX-r.left)/scale,y:(e.clientY-r.top)/scale};
+}
+function bindDrag(el,handle,o){
+  if(!handle)return;
+  handle.addEventListener('pointerdown',function(e){
+    e.preventDefault();e.stopPropagation();
+    select(o.id);
+    var start=stagePos(e),ox=o.x,oy=o.y,moved=false;
+    pushUndoOnce();
+    function mv(ev){
+      var p=stagePos(ev);
+      o.x=Math.max(0,Math.min(pageW-o.w,ox+(p.x-start.x)));
+      o.y=Math.max(0,Math.min(pageH-(o.h||10),oy+(p.y-start.y)));
+      moved=true;
+      el.style.left=(o.x*scale)+'px';el.style.top=(o.y*scale)+'px';
+    }
+    function up(){
+      window.removeEventListener('pointermove',mv);window.removeEventListener('pointerup',up);
+      if(!moved)undoStacks[cur].pop();
+    }
+    window.addEventListener('pointermove',mv);window.addEventListener('pointerup',up);
+  });
+}
+var undoPushed=false;
+function pushUndoOnce(){pushUndo()}
+function bindResize(el,handle,o){
+  handle.addEventListener('pointerdown',function(e){
+    e.preventDefault();e.stopPropagation();
+    select(o.id);
+    var start=stagePos(e),ow=o.w,oh=o.h,moved=false;
+    pushUndo();
+    var aspect=(o.type==='image'&&o.h)?(o.w/o.h):null;
+    function mv(ev){
+      var p=stagePos(ev);
+      o.w=Math.max(12,ow+(p.x-start.x));
+      o.h=Math.max(10,aspect?o.w/aspect:oh+(p.y-start.y));
+      moved=true;
+      el.style.width=(o.w*scale)+'px';el.style.height=(o.h*scale)+'px';
+    }
+    function up(){
+      window.removeEventListener('pointermove',mv);window.removeEventListener('pointerup',up);
+      if(!moved)undoStacks[cur].pop();
+    }
+    window.addEventListener('pointermove',mv);window.addEventListener('pointerup',up);
+  });
+}
+// ---------------- stage interactions (draw + rect + text placement) ----------------
+var drawing=null,rectStart=null,rectGhost=null;
+function bindStage(){
+  stage.onpointerdown=function(e){
+    if(e.target!==stage&&e.target!==pageCanvas&&e.target!==drawCanvas)return;
+    var p=stagePos(e);
+    if(tool==='text'){
+      pushUndo();
+      var o={id:nextId++,type:'text',x:Math.max(0,p.x-4),y:Math.max(0,p.y-10),w:120,h:26,text:'',size:+$('fontSize').value,color:curColor};
+      measureText(o);o.text='Type here';measureText(o);
+      objs().push(o);selId=o.id;renderObjects();
+      var ta=stage.querySelector('.ed-obj[data-id="'+o.id+'"] textarea');
+      if(ta){ta.focus();ta.select()}
+      setTool('select');
+    }else if(tool==='draw'){
+      pushUndo();
+      var d=objs().filter(function(x){return x.type==='draw'&&x.color===curColor&&x.width===+$('penSize').value})[0];
+      if(!d){d={id:nextId++,type:'draw',strokes:[],color:curColor,width:+$('penSize').value};objs().push(d)}
+      drawing={obj:d,stroke:[p]};d.strokes.push(drawing.stroke);
+      drawCanvas.style.pointerEvents='none';
+    }else if(tool==='highlight'||tool==='whiteout'){
+      rectStart=p;
+      rectGhost=document.createElement('div');
+      rectGhost.style.cssText='position:absolute;border:1.5px dashed #7C3AED;background:'+(tool==='highlight'?'rgba(250,204,21,.30)':'rgba(255,255,255,.65)');
+      stage.appendChild(rectGhost);
+    }
+  };
+  stage.onpointermove=function(e){
+    var p=stagePos(e);
+    if(drawing){
+      drawing.stroke.push(p);
+      redrawDraw();
+    }else if(rectStart&&rectGhost){
+      var x=Math.min(rectStart.x,p.x),y=Math.min(rectStart.y,p.y);
+      var w=Math.abs(p.x-rectStart.x),h=Math.abs(p.y-rectStart.y);
+      rectGhost.style.left=(x*scale)+'px';rectGhost.style.top=(y*scale)+'px';
+      rectGhost.style.width=(w*scale)+'px';rectGhost.style.height=(h*scale)+'px';
+    }
+  };
+  stage.onpointerup=function(e){
+    if(drawing){drawing=null}
+    if(rectStart){
+      var p=stagePos(e);
+      var x=Math.min(rectStart.x,p.x),y=Math.min(rectStart.y,p.y);
+      var w=Math.abs(p.x-rectStart.x),h=Math.abs(p.y-rectStart.y);
+      if(rectGhost)rectGhost.remove();rectGhost=null;rectStart=null;
+      if(w>4&&h>4){
+        pushUndo();
+        objs().push({id:nextId++,type:tool,x:x,y:y,w:w,h:h,color:curColor});
+        renderObjects();
+      }
+    }
+  };
+}
+// ---------------- toolbar ----------------
+var HINT_EL=$('toolHint');
+function setTool(t){
+  tool=t;
+  document.querySelectorAll('[data-tool]').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-tool')===t)});
+  HINT_EL.textContent=HINTS[t];
+  stage.style.cursor=(t==='draw'||t==='highlight'||t==='whiteout')?'crosshair':'default';
+  stage.style.touchAction=(t==='draw'||t==='highlight'||t==='whiteout')?'none':'auto';
+}
+document.querySelectorAll('[data-tool]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var t=b.getAttribute('data-tool');
+    if(t==='image'){$('imgInput').click();return;}
+    setTool(t);
+  });
+});
+$('imgInput').addEventListener('change',function(){
+  var f=$('imgInput').files[0];$('imgInput').value='';
+  if(!f)return;
+  var reader=new FileReader();
+  reader.onload=function(){
+    var img=new Image();
+    img.onload=function(){
+      pushUndo();
+      var w=pageW*0.28,h=w*(img.naturalHeight/img.naturalWidth);
+      objs().push({id:nextId++,type:'image',x:(pageW-w)/2,y:(pageH-h)/2,w:w,h:h,src:reader.result,mime:/png/i.test(f.type)||/\.png$/i.test(f.name)?'png':'jpg'});
+      selId=nextId-1;renderObjects();setTool('select');
+    };
+    img.src=reader.result;
+  };
+  reader.readAsDataURL(f);
+});
+var SWATCHES=['#1a1a2e','#000000','#b91c1c','#1d4ed8','#15803d','#facc15','#ffffff'];
+var sw=$('swatches');
+SWATCHES.forEach(function(c){
+  var b=document.createElement('button');
+  b.type='button';b.className='ed-sw'+(c===curColor?' on':'');b.style.background=c;b.title=c;
+  b.addEventListener('click',function(){
+    curColor=c;
+    sw.querySelectorAll('.ed-sw').forEach(function(x){x.classList.remove('on')});
+    b.classList.add('on');
+    applyToSelected();
+  });
+  sw.appendChild(b);
+});
+$('customColor').addEventListener('input',function(){curColor=$('customColor').value;applyToSelected()});
+function applyToSelected(){
+  var o=objs().filter(function(x){return x.id===selId})[0];
+  if(!o)return;
+  if(o.type==='text'||o.type==='highlight'){o.color=curColor;renderObjects()}
+}
+$('fontSize').addEventListener('change',function(){
+  var o=objs().filter(function(x){return x.id===selId})[0];
+  if(o&&o.type==='text'){pushUndo();o.size=+$('fontSize').value;measureText(o);renderObjects()}
+});
+// ---------------- page nav ----------------
+function gotoPage(n){
+  cur=Math.max(1,Math.min(pageCount,n));selId=null;renderPage();
+}
+$('prevBtn').addEventListener('click',function(){gotoPage(cur-1)});
+$('nextBtn').addEventListener('click',function(){gotoPage(cur+1)});
+$('pageJump').addEventListener('change',function(){gotoPage(+$('pageJump').value||1)});
+window.addEventListener('resize',function(){if(pdfJsDoc)renderPage()});
+// ---------------- undo / clear ----------------
+$('undoBtn').addEventListener('click',function(){
+  var st=undoStacks[cur];
+  if(!st||!st.length){$('status').textContent='Nothing to undo on this page.';return;}
+  objects[cur]=st.pop();selId=null;redrawDraw();renderObjects();
+  $('status').textContent='Undone.';
+});
+$('clearBtn').addEventListener('click',function(){
+  if(!objs().length){$('status').textContent='This page has no additions to clear.';return;}
+  pushUndo();objects[cur]=[];selId=null;redrawDraw();renderObjects();
+  $('status').textContent='This page\u2019s additions are cleared (Undo can bring them back).';
+});
+// ---------------- export ----------------
+function hexRgb(hex){
+  var m=String(hex).replace('#','');
+  if(m.length===3)m=m.split('').map(function(c){return c+c}).join('');
+  var n=parseInt(m,16);
+  return {r:((n>>16)&255)/255,g:((n>>8)&255)/255,b:(n&255)/255};
+}
+function hexA(hex,a){
+  var c=hexRgb(hex);
+  return 'rgba('+Math.round(c.r*255)+','+Math.round(c.g*255)+','+Math.round(c.b*255)+','+a+')';
+}
+$('exportBtn').addEventListener('click',function(){
+  if(!pdfBytes){$('status').textContent='Add a PDF first.';return;}
+  var any=false;
+  Object.keys(objects).forEach(function(k){if(objects[k].length)any=true});
+  if(!any){$('status').textContent='Nothing added yet — place some text, an image or a mark first.';return;}
+  $('status').textContent='Building your edited PDF…';
+  loadLib(PDFLIB_URL,'pdf-lib').then(function(){
+    return PDFLib.PDFDocument.load(pdfBytes.slice());
+  }).then(function(doc){
+    return doc.embedFont(PDFLib.StandardFonts.Helvetica).then(function(font){
+      var chain=Promise.resolve();
+      Object.keys(objects).forEach(function(k){
+        var list=objects[k];
+        if(!list.length)return;
+        var page=doc.getPage(+k-1);
+        var W=page.getWidth(),H=page.getHeight();
+        list.forEach(function(o){
+          if(o.type==='highlight'||o.type==='whiteout'){
+            var c=hexRgb(o.color);
+            page.drawRectangle({x:o.x,y:H-o.y-o.h,width:o.w,height:o.h,
+              color:o.type==='whiteout'?PDFLib.rgb(1,1,1):PDFLib.rgb(c.r,c.g,c.b),
+              opacity:o.type==='whiteout'?1:0.38});
+          }else if(o.type==='text'){
+            var c2=hexRgb(o.color);
+            var lines=(o.text||'').split('\n');
+            lines.forEach(function(line,li){
+              var safe=line.replace(/[^\x20-\x7E\u00A0-\u024F\u2018\u2019\u201C\u201D\u2013\u2014\u2026]/g,'');
+              if(!safe)return;
+              page.drawText(safe,{x:o.x,y:H-o.y-(li*o.size*1.3)-o.size*0.95,size:o.size,font:font,color:PDFLib.rgb(c2.r,c2.g,c2.b)});
+            });
+          }
+        });
+        // images + draw layers need async embedding
+        var jobs=[];
+        list.forEach(function(o){
+          if(o.type==='image'){
+            var bin=atob(o.src.split(',')[1]);var bytes=new Uint8Array(bin.length);
+            for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+            jobs.push((o.mime==='png'?doc.embedPng(bytes):doc.embedJpg(bytes)).then(function(img){
+              page.drawImage(img,{x:o.x,y:H-o.y-o.h,width:o.w,height:o.h});
+            }).catch(function(){}));
+          }else if(o.type==='draw'){
+            var S=3,cv=document.createElement('canvas');
+            cv.width=Math.floor(W*S);cv.height=Math.floor(H*S);
+            var ctx=cv.getContext('2d');
+            ctx.lineCap='round';ctx.lineJoin='round';
+            ctx.strokeStyle=o.color;ctx.lineWidth=o.width*S;
+            o.strokes.forEach(function(st){
+              if(st.length<2)return;
+              ctx.beginPath();
+              st.forEach(function(p,i){if(i===0)ctx.moveTo(p.x*S,p.y*S);else ctx.lineTo(p.x*S,p.y*S)});
+              ctx.stroke();
+            });
+            var bin2=atob(cv.toDataURL('image/png').split(',')[1]);var bytes2=new Uint8Array(bin2.length);
+            for(var j=0;j<bin2.length;j++)bytes2[j]=bin2.charCodeAt(j);
+            jobs.push(doc.embedPng(bytes2).then(function(img){
+              page.drawImage(img,{x:0,y:0,width:W,height:H});
+            }).catch(function(){}));
+          }
+        });
+        chain=chain.then(function(){return Promise.all(jobs)});
+      });
+      return chain.then(function(){return doc.save()});
+    });
+  }).then(function(bytes){
+    var blob=new Blob([bytes],{type:'application/pdf'});
+    var url=URL.createObjectURL(blob);
+    $('result').innerHTML='<div class="card"><h3>Your edited PDF is ready</h3><p>'+fmtSize(blob.size)+' · all additions flattened in</p><p><a class="btn" href="'+url+'" download="'+pdfFile.name.replace(/\.pdf$/i,'')+'-edited.pdf">Download edited PDF</a></p></div>';
+    $('status').textContent='Done — created on your device, nothing was uploaded.';
+  }).catch(function(e){$('status').textContent='Export failed: '+(e&&e.message?e.message:e)});
+});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JPG to PDF Free — Turn Images Into One PDF In Your Browser | FindAnAI</title>
+<meta name="description" content="Combine JPG, PNG or WebP images into a single PDF, in your order, with page size and margin options. Free, no watermark — runs in your browser, nothing uploaded.">
+<link rel="canonical" href="https://harrywatson5247-cell.github.io/free-ai-tools/jpg-to-pdf/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FindAnAI">
+<meta property="og:title" content="JPG to PDF Free — Turn Images Into One PDF In Your Browser | FindAnAI">
+<meta property="og:description" content="Make one PDF from your images, in your order, free in your browser. Your images never leave your device.">
+<meta property="og:url" content="https://harrywatson5247-cell.github.io/free-ai-tools/jpg-to-pdf/">
+<link rel="stylesheet" href="/assets/hub.css">
+<meta name="google-adsense-account" content="ca-pub-1504044373211571">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1504044373211571" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which image formats can I use?", "acceptedAnswer": {"@type": "Answer", "text": "JPG, PNG and WebP all work, and you can mix them in one PDF. Each image becomes one page, in the order shown in the list."}}, {"@type": "Question", "name": "What do the page size options mean?", "acceptedAnswer": {"@type": "Answer", "text": "Fit to image makes each page exactly the size of its image — best for scans and photos. A4 or Letter puts every image on a standard page with the margin you choose, which is better for documents you plan to print."}}, {"@type": "Question", "name": "Will my images lose quality?", "acceptedAnswer": {"@type": "Answer", "text": "JPG and PNG images are embedded exactly as they are — no recompression. WebP images are converted to JPEG inside your browser, which is a small, usually invisible change."}}, {"@type": "Question", "name": "Are my photos uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. The PDF is built by your browser on your device. Your images are never sent to a server."}}]}</script>
+<style>
+.pt-drop{border:2px dashed var(--line);border-radius:14px;padding:26px 18px;text-align:center;background:var(--card);cursor:pointer;margin:14px 0}
+.pt-drop.over{border-color:var(--purple);background:rgba(124,58,237,.10)}
+.pt-row{display:flex;gap:10px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin:7px 0;background:var(--card)}
+.pt-row img{width:44px;height:44px;object-fit:cover;border-radius:6px;background:#fff}
+.pt-row .meta{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pt-mini{background:none;border:1px solid var(--line);color:inherit;border-radius:8px;padding:5px 10px;cursor:pointer;font-size:.85rem}
+.pt-actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.pt-status{min-height:1.4em}
+.pt-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+</style>
+</head>
+<body>
+<header class="site"><a class="brand" href="/"><img src="/logo.svg" alt="FindAnAI logo">Find<span>An</span>AI</a>
+<nav class="main"><a href="/">Home</a><a href="/ai-tools/">AI Tools</a><a href="/category/">Categories</a><a href="/free-ai-tools/">Free AI Tools</a><a href="/compare/">Compare AI</a><a href="/guides/">AI Guides</a><a href="/find-ai-tool/">Find a Tool</a><a href="/submit-a-tool/">Submit a Tool</a><a href="/about/">About</a></nav></header>
+<div class="wrap">
+<div class="crumbs"><a href="/">Home</a> › <a href="/free-ai-tools/">Free AI Tools</a> › JPG to PDF</div>
+<h1>JPG to PDF — Free</h1>
+<p>Turn a set of images into one tidy PDF — scanned pages, photos of documents, screenshots, receipts. It runs <strong>entirely in your browser</strong>: your images never leave your device, there is no watermark and no sign-up.</p>
+
+<div class="pt-drop" id="drop">
+<p><strong>Drop images here</strong> or click to choose them</p>
+<p class="small">JPG, PNG or WebP. Each image becomes one page, in list order.</p>
+<input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" multiple hidden>
+</div>
+
+<div id="list"></div>
+
+<div class="pt-opts">
+<div><label for="pageSize">Page size</label>
+<select id="pageSize">
+<option value="fit" selected>Fit to image (each page = image size)</option>
+<option value="a4">A4 (210 × 297 mm)</option>
+<option value="letter">US Letter (8.5 × 11 in)</option>
+</select></div>
+<div><label for="margin">Margin on A4 / Letter pages</label>
+<select id="margin">
+<option value="0">No margin</option>
+<option value="36" selected>Small (12.7 mm)</option>
+<option value="72">Large (25.4 mm)</option>
+</select></div>
+</div>
+
+<div class="pt-actions">
+<button class="btn" id="goBtn" type="button">Create PDF</button>
+<button class="btn ghost" id="clearBtn" type="button">Clear list</button>
+</div>
+<p class="small pt-status" id="status"></p>
+<div id="result"></div>
+
+<h2>How to use it</h2>
+<ol>
+<li>Add your images and arrange them with the ↑ and ↓ buttons — the first image becomes page 1.</li>
+<li>Choose a page size: Fit to image for scans/photos, A4 or Letter for printable documents.</li>
+<li>Click <strong>Create PDF</strong> and download the file.</li>
+</ol>
+<h2>Honest limits</h2>
+<p>The PDF contains your images as pictures — it is not searchable text (that would need OCR, which this tool does not do). JPG and PNG files are embedded without recompression; WebP is converted to JPEG in your browser. Very large photos are fine, but dozens of huge images can strain a phone's memory. Need pages back out of a PDF? Use <a href="/free-ai-tools/pdf-to-jpg/">PDF to JPG</a>.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>Which image formats can I use?</h3>
+<p>JPG, PNG and WebP all work, and you can mix them in one PDF. Each image becomes one page, in the order shown in the list.</p>
+<h3>What do the page size options mean?</h3>
+<p><strong>Fit to image</strong> makes each page exactly the size of its image — best for scans and photos. <strong>A4</strong> or <strong>Letter</strong> puts every image on a standard page with the margin you choose, which is better for documents you plan to print.</p>
+<h3>Will my images lose quality?</h3>
+<p>JPG and PNG images are embedded exactly as they are — no recompression. WebP images are converted to JPEG inside your browser, which is a small, usually invisible change.</p>
+<h3>Are my photos uploaded?</h3>
+<p>No. The PDF is built by your browser on your device. Your images are never sent to a server.</p>
+</div>
+<footer class="site"><p>FindAnAI — Find the Right AI Tool for Any Task.</p>
+<p><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms/">Terms of Service</a><a href="/disclaimer/">Disclaimer</a><a href="/editorial-policy/">Editorial Policy</a><a href="/cookie-policy/">Cookie Policy</a><a href="/submit-a-tool/">Submit a Tool</a><a href="/earn-with-ai/">Earn with AI</a></p>
+<p>&copy; 2026 FindAnAI. Tool information is checked against official sources; always confirm pricing on the tool's own website.</p></footer>
+<script>
+(function(){
+var PDFLIB_URL='https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js';
+var libPromise=null;
+function loadLib(){
+  if(window.PDFLib)return Promise.resolve();
+  if(libPromise)return libPromise;
+  libPromise=new Promise(function(res,rej){
+    var s=document.createElement('script');s.src=PDFLIB_URL;
+    s.onload=function(){res()};s.onerror=function(){rej(new Error('Could not load the PDF library. Check your connection and try again.'))};
+    document.head.appendChild(s);
+  });
+  return libPromise;
+}
+var $=function(id){return document.getElementById(id)};
+function esc(s){var d=document.createElement('div');d.textContent=String(s==null?'':s);return d.innerHTML}
+function fmtSize(b){if(b<1024)return b+' B';if(b<1048576)return (b/1024).toFixed(1)+' KB';return (b/1048576).toFixed(2)+' MB'}
+var files=[]; // {file, url}
+function render(){
+  $('list').innerHTML=files.map(function(f,i){
+    return '<div class="pt-row"><span style="display:flex;gap:10px;align-items:center;min-width:0"><img src="'+f.url+'" alt=""><span class="meta"><strong>'+(i+1)+'.</strong> '+esc(f.file.name)+' <span class="small">'+fmtSize(f.file.size)+'</span></span></span>'+
+    '<span><button type="button" class="pt-mini" data-up="'+i+'">↑</button> <button type="button" class="pt-mini" data-down="'+i+'">↓</button> <button type="button" class="pt-mini" data-del="'+i+'">Remove</button></span></div>';
+  }).join('');
+  $('list').querySelectorAll('[data-up]').forEach(function(b){b.addEventListener('click',function(){var i=+b.getAttribute('data-up');if(i>0){var t=files[i-1];files[i-1]=files[i];files[i]=t;render();}})});
+  $('list').querySelectorAll('[data-down]').forEach(function(b){b.addEventListener('click',function(){var i=+b.getAttribute('data-down');if(i<files.length-1){var t=files[i+1];files[i+1]=files[i];files[i]=t;render();}})});
+  $('list').querySelectorAll('[data-del]').forEach(function(b){b.addEventListener('click',function(){var f=files.splice(+b.getAttribute('data-del'),1)[0];if(f)URL.revokeObjectURL(f.url);render();})});
+}
+function addFiles(list){
+  var arr=Array.prototype.slice.call(list||[]).filter(function(f){return /^image\/(jpeg|png|webp)$/.test(f.type)||/\.(jpe?g|png|webp)$/i.test(f.name)});
+  if(!arr.length){$('status').textContent='No JPG, PNG or WebP images were found in what you added.';return;}
+  arr.forEach(function(f){files.push({file:f,url:URL.createObjectURL(f)})});
+  render();$('status').textContent=files.length+' image'+(files.length===1?'':'s')+' ready.';
+}
+var drop=$('drop'),input=$('fileInput');
+drop.addEventListener('click',function(){input.click()});
+input.addEventListener('change',function(){addFiles(input.files);input.value='';});
+['dragover','dragenter'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('over')})});
+['dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('over')})});
+drop.addEventListener('drop',function(e){addFiles(e.dataTransfer.files)});
+$('clearBtn').addEventListener('click',function(){files.forEach(function(f){URL.revokeObjectURL(f.url)});files=[];render();$('result').innerHTML='';$('status').textContent='';});
+function toJpegBytes(file){
+  return new Promise(function(res,rej){
+    var img=new Image();
+    img.onload=function(){
+      var c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;
+      var ctx=c.getContext('2d');ctx.fillStyle='#ffffff';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(img,0,0);
+      URL.revokeObjectURL(img.src);
+      c.toBlob(function(b){if(b)b.arrayBuffer().then(res,rej);else rej(new Error('Image conversion failed'))},'image/jpeg',0.92);
+    };
+    img.onerror=function(){rej(new Error('Could not read an image'))};
+    img.src=URL.createObjectURL(file);
+  });
+}
+$('goBtn').addEventListener('click',function(){
+  if(!files.length){$('status').textContent='Add at least one image first.';return;}
+  var mode=$('pageSize').value,margin=parseFloat($('margin').value)||0;
+  $('status').textContent='Loading the PDF library…';
+  loadLib().then(function(){return PDFLib.PDFDocument.create()}).then(function(out){
+    var chain=Promise.resolve();
+    files.forEach(function(f,idx){
+      chain=chain.then(function(){
+        $('status').textContent='Adding image '+(idx+1)+' of '+files.length+'…';
+        var isJpg=/jpe?g$/i.test(f.file.name)||f.file.type==='image/jpeg';
+        var isPng=/png$/i.test(f.file.name)||f.file.type==='image/png';
+        var getBytes=(isJpg||isPng)?f.file.arrayBuffer():toJpegBytes(f.file);
+        return getBytes.then(function(ab){
+          return (isPng?out.embedPng(ab):out.embedJpg(ab));
+        }).then(function(img){
+          var iw=img.width,ih=img.height;
+          if(mode==='fit'){
+            var page=out.addPage([iw,ih]);
+            page.drawImage(img,{x:0,y:0,width:iw,height:ih});
+          }else{
+            var pw=mode==='a4'?595.28:612,ph=mode==='a4'?841.89:792;
+            if(iw>ih){var t=pw;pw=ph;ph=t;} // landscape image -> landscape page
+            var page2=out.addPage([pw,ph]);
+            var maxW=pw-margin*2,maxH=ph-margin*2;
+            var s=Math.min(maxW/iw,maxH/ih);
+            var w=iw*s,h=ih*s;
+            page2.drawImage(img,{x:(pw-w)/2,y:(ph-h)/2,width:w,height:h});
+          }
+        });
+      });
+    });
+    return chain.then(function(){return out.save()}).then(function(bytes){
+      var blob=new Blob([bytes],{type:'application/pdf'});
+      var url=URL.createObjectURL(blob);
+      $('result').innerHTML='<div class="card"><h3>Your PDF is ready</h3><p>'+files.length+' page'+(files.length===1?'':'s')+' · '+fmtSize(blob.size)+'</p><p><a class="btn" href="'+url+'" download="images.pdf">Download images.pdf</a></p></div>';
+      $('status').textContent='Done — created on your device, nothing was uploaded.';
+    });
+  }).catch(function(e){$('status').textContent='Something went wrong: '+(e&&e.message?e.message:e)});
+});
+})();
+</script>
+</body>
+</html>

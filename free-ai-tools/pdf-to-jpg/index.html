@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PDF to JPG Free — Convert PDF Pages to Images In Your Browser | FindAnAI</title>
+<meta name="description" content="Turn every page of a PDF into a JPG image. Download pages one by one or all together in a ZIP. Free, in your browser — your file never leaves your device.">
+<link rel="canonical" href="https://harrywatson5247-cell.github.io/free-ai-tools/pdf-to-jpg/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FindAnAI">
+<meta property="og:title" content="PDF to JPG Free — Convert PDF Pages to Images In Your Browser | FindAnAI">
+<meta property="og:description" content="Convert each PDF page to a JPG image, free in your browser. Download individually or as one ZIP. Nothing is uploaded.">
+<meta property="og:url" content="https://harrywatson5247-cell.github.io/free-ai-tools/pdf-to-jpg/">
+<link rel="stylesheet" href="/assets/hub.css">
+<meta name="google-adsense-account" content="ca-pub-1504044373211571">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1504044373211571" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which resolution should I pick?", "acceptedAnswer": {"@type": "Answer", "text": "Standard (about 110 DPI) is fine for sharing and viewing on screen. High (about 150 DPI) is better for documents you might print. Print (about 220 DPI) gives the sharpest images but larger files and slower conversion on big documents."}}, {"@type": "Question", "name": "Can I download all the pages at once?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. After converting, each page appears with its own download link, and the Download all as ZIP button bundles every page into one file."}}, {"@type": "Question", "name": "Is my PDF uploaded for conversion?", "acceptedAnswer": {"@type": "Answer", "text": "No. Pages are rendered by your own browser, on your device. The file never leaves your computer or phone."}}, {"@type": "Question", "name": "How many pages can I convert?", "acceptedAnswer": {"@type": "Answer", "text": "There is no limit set by us, but every page is rendered on your device, so a very long document (hundreds of pages) can take a while and use a lot of memory. For big books, splitting the PDF first and converting in parts is faster."}}]}</script>
+<style>
+.pt-drop{border:2px dashed var(--line);border-radius:14px;padding:26px 18px;text-align:center;background:var(--card);cursor:pointer;margin:14px 0}
+.pt-drop.over{border-color:var(--purple);background:rgba(124,58,237,.10)}
+.pt-actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.pt-status{min-height:1.4em}
+.pt-bar{height:10px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin:8px 0}
+.pt-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7C3AED,#2563EB)}
+.pt-thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:14px 0}
+.pt-thumb{border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--card);text-align:center}
+.pt-thumb img{max-width:100%;height:auto;border-radius:6px;background:#fff}
+</style>
+</head>
+<body>
+<header class="site"><a class="brand" href="/"><img src="/logo.svg" alt="FindAnAI logo">Find<span>An</span>AI</a>
+<nav class="main"><a href="/">Home</a><a href="/ai-tools/">AI Tools</a><a href="/category/">Categories</a><a href="/free-ai-tools/">Free AI Tools</a><a href="/compare/">Compare AI</a><a href="/guides/">AI Guides</a><a href="/find-ai-tool/">Find a Tool</a><a href="/submit-a-tool/">Submit a Tool</a><a href="/about/">About</a></nav></header>
+<div class="wrap">
+<div class="crumbs"><a href="/">Home</a> › <a href="/free-ai-tools/">Free AI Tools</a> › PDF to JPG</div>
+<h1>PDF to JPG — Free</h1>
+<p>Turn every page of a PDF into a JPG image you can share, post or drop into a document. The conversion happens <strong>entirely in your browser</strong> — your file never leaves your device, there is no watermark and no sign-up.</p>
+
+<div class="pt-drop" id="drop">
+<p><strong>Drop a PDF here</strong> or click to choose one</p>
+<p class="small" id="fileInfo">One PDF file at a time.</p>
+<input type="file" id="fileInput" accept="application/pdf,.pdf" hidden>
+</div>
+
+<label for="res">Image resolution</label>
+<select id="res">
+<option value="1.5">Standard — about 110 DPI, good for screen &amp; sharing</option>
+<option value="2" selected>High — about 150 DPI, good for most uses</option>
+<option value="3">Print — about 220 DPI, sharpest (slower, larger files)</option>
+</select>
+
+<div class="pt-actions">
+<button class="btn" id="goBtn" type="button">Convert to JPG</button>
+<button class="btn ghost" id="zipBtn" type="button" style="display:none">Download all as ZIP</button>
+</div>
+<div class="pt-bar"><i id="prog"></i></div>
+<p class="small pt-status" id="status"></p>
+<div class="pt-thumbs" id="thumbs"></div>
+
+<h2>How to use it</h2>
+<ol>
+<li>Add your PDF with the box above and pick a resolution.</li>
+<li>Click <strong>Convert to JPG</strong> — pages appear below as they are rendered.</li>
+<li>Download single pages from their cards, or all of them in one ZIP.</li>
+</ol>
+<h2>Honest limits</h2>
+<p>Images are rendered from the PDF exactly as it displays, so a scanned or low-quality original gives a low-quality image — conversion cannot add detail that is not there. Long documents render page by page on your device and can take a while at Print resolution. Need to go the other way? Use <a href="/free-ai-tools/jpg-to-pdf/">JPG to PDF</a>.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>Which resolution should I pick?</h3>
+<p>Standard (about 110 DPI) is fine for sharing and viewing on screen. High (about 150 DPI) is better for documents you might print. Print (about 220 DPI) gives the sharpest images but larger files and slower conversion on big documents.</p>
+<h3>Can I download all the pages at once?</h3>
+<p>Yes. After converting, each page appears with its own download link, and the <strong>Download all as ZIP</strong> button bundles every page into one file.</p>
+<h3>Is my PDF uploaded for conversion?</h3>
+<p>No. Pages are rendered by your own browser, on your device. The file never leaves your computer or phone.</p>
+<h3>How many pages can I convert?</h3>
+<p>There is no limit set by us, but every page is rendered on your device, so a very long document (hundreds of pages) can take a while and use a lot of memory. For big books, <a href="/free-ai-tools/split-pdf/">splitting the PDF</a> first and converting in parts is faster.</p>
+</div>
+<footer class="site"><p>FindAnAI — Find the Right AI Tool for Any Task.</p>
+<p><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms/">Terms of Service</a><a href="/disclaimer/">Disclaimer</a><a href="/editorial-policy/">Editorial Policy</a><a href="/cookie-policy/">Cookie Policy</a><a href="/submit-a-tool/">Submit a Tool</a><a href="/earn-with-ai/">Earn with AI</a></p>
+<p>&copy; 2026 FindAnAI. Tool information is checked against official sources; always confirm pricing on the tool's own website.</p></footer>
+<script>
+(function(){
+var PDFJS_URL='https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js';
+var PDFJS_WORKER='https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+var JSZIP_URL='https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js';
+var loaded={};
+function loadLib(url,key){
+  if(loaded[key])return loaded[key];
+  loaded[key]=new Promise(function(res,rej){
+    var s=document.createElement('script');s.src=url;
+    s.onload=function(){res()};s.onerror=function(){rej(new Error('Could not load a required library. Check your connection and try again.'))};
+    document.head.appendChild(s);
+  });
+  return loaded[key];
+}
+var $=function(id){return document.getElementById(id)};
+function fmtSize(b){if(b<1024)return b+' B';if(b<1048576)return (b/1024).toFixed(1)+' KB';return (b/1048576).toFixed(2)+' MB'}
+var theFile=null,pages=[]; // {n, blob, url, name}
+function baseName(){return theFile.name.replace(/\.pdf$/i,'')}
+function setFile(f){
+  if(!f||!/\.pdf$/i.test(f.name)&&f.type!=='application/pdf'){$('status').textContent='That does not look like a PDF file.';return;}
+  theFile=f;pages=[];$('thumbs').innerHTML='';$('zipBtn').style.display='none';
+  $('fileInfo').textContent=f.name+' · '+fmtSize(f.size);
+  $('status').textContent='Ready — pick a resolution and click Convert to JPG.';
+}
+var drop=$('drop'),input=$('fileInput');
+drop.addEventListener('click',function(){input.click()});
+input.addEventListener('change',function(){setFile(input.files[0]);input.value='';});
+['dragover','dragenter'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('over')})});
+['dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('over')})});
+drop.addEventListener('drop',function(e){setFile(e.dataTransfer.files[0])});
+$('goBtn').addEventListener('click',function(){
+  if(!theFile){$('status').textContent='Add a PDF first.';return;}
+  var scale=parseFloat($('res').value)||2;
+  var btn=$('goBtn');btn.disabled=true;pages=[];$('thumbs').innerHTML='';$('zipBtn').style.display='none';
+  $('status').textContent='Loading the PDF library (one-time download)…';$('prog').style.width='2%';
+  loadLib(PDFJS_URL,'pdfjs').then(function(){
+    pdfjsLib.GlobalWorkerOptions.workerSrc=PDFJS_WORKER;
+    return theFile.arrayBuffer();
+  }).then(function(buf){
+    return pdfjsLib.getDocument({data:new Uint8Array(buf)}).promise;
+  }).then(function(pdf){
+    var total=pdf.numPages;var chain=Promise.resolve();
+    var addPage=function(n){
+      chain=chain.then(function(){return pdf.getPage(n)}).then(function(page){
+        var vp=page.getViewport({scale:scale});
+        var canvas=document.createElement('canvas');
+        canvas.width=Math.floor(vp.width);canvas.height=Math.floor(vp.height);
+        var ctx=canvas.getContext('2d');
+        ctx.fillStyle='#ffffff';ctx.fillRect(0,0,canvas.width,canvas.height);
+        return page.render({canvasContext:ctx,viewport:vp}).promise.then(function(){
+          return new Promise(function(res){canvas.toBlob(function(b){res(b)},'image/jpeg',0.92)});
+        }).then(function(blob){
+          var name=baseName()+'-page-'+n+'.jpg';
+          var url=URL.createObjectURL(blob);
+          pages.push({n:n,blob:blob,url:url,name:name});
+          var div=document.createElement('div');div.className='pt-thumb';
+          div.innerHTML='<img alt="Page '+n+' preview" src="'+url+'"><p class="small">Page '+n+' · '+fmtSize(blob.size)+'</p><p><a class="btn" href="'+url+'" download="'+name+'">Download</a></p>';
+          $('thumbs').appendChild(div);
+          $('prog').style.width=Math.round(n/total*100)+'%';
+          $('status').textContent='Converted page '+n+' of '+total+'…';
+        });
+      });
+    };
+    for(var i=1;i<=total;i++)addPage(i);
+    return chain.then(function(){return total});
+  }).then(function(total){
+    $('status').textContent='Done — '+total+' page'+(total===1?'':'s')+' converted on your device.';
+    if(pages.length>1)$('zipBtn').style.display='';
+    btn.disabled=false;
+  }).catch(function(e){
+    $('status').textContent='Something went wrong: '+(e&&e.message?e.message:e)+'. Password-protected PDFs cannot be processed.';
+    $('prog').style.width='0';btn.disabled=false;
+  });
+});
+$('zipBtn').addEventListener('click',function(){
+  if(!pages.length)return;
+  $('status').textContent='Building the ZIP…';
+  loadLib(JSZIP_URL,'jszip').then(function(){
+    var zip=new JSZip();
+    pages.forEach(function(p){zip.file(p.name,p.blob)});
+    return zip.generateAsync({type:'blob'});
+  }).then(function(blob){
+    var url=URL.createObjectURL(blob);var a=document.createElement('a');
+    a.href=url;a.download=baseName()+'-pages.zip';document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(url)},4000);
+    $('status').textContent='ZIP downloaded — '+pages.length+' images inside.';
+  }).catch(function(e){$('status').textContent='ZIP failed: '+(e&&e.message?e.message:e)});
+});
+})();
+</script>
+</body>
+</html>

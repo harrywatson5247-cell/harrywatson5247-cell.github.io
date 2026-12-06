@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Split PDF Free — Extract Pages or Split Into Separate PDFs | FindAnAI</title>
+<meta name="description" content="Split a PDF by page ranges, extract selected pages into one file, or save every page as its own PDF. Free, no watermark — runs in your browser, nothing uploaded.">
+<link rel="canonical" href="https://harrywatson5247-cell.github.io/free-ai-tools/split-pdf/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FindAnAI">
+<meta property="og:title" content="Split PDF Free — Extract Pages or Split Into Separate PDFs | FindAnAI">
+<meta property="og:description" content="Extract pages or split a PDF into separate files, free in your browser. Your file never leaves your device.">
+<meta property="og:url" content="https://harrywatson5247-cell.github.io/free-ai-tools/split-pdf/">
+<link rel="stylesheet" href="/assets/hub.css">
+<meta name="google-adsense-account" content="ca-pub-1504044373211571">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1504044373211571" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I write page ranges?", "acceptedAnswer": {"@type": "Answer", "text": "Use commas for separate pages or ranges: 1-3,5,8-10 means pages 1, 2, 3, 5, 8, 9 and 10. Pages are numbered from 1, exactly as your PDF reader shows them."}}, {"@type": "Question", "name": "What is the difference between Extract and Split?", "acceptedAnswer": {"@type": "Answer", "text": "Extract takes the pages you list and builds ONE new PDF from them. Split treats each range you list as its own document — 1-3,4-6 produces two PDFs — and Every page gives you one PDF per page. Split results are delivered as a single ZIP download."}}, {"@type": "Question", "name": "Is my PDF uploaded to a server?", "acceptedAnswer": {"@type": "Answer", "text": "No. The splitting happens in your browser on your own device, using an open-source library. Your document is never sent anywhere."}}, {"@type": "Question", "name": "Will splitting reduce the quality of my pages?", "acceptedAnswer": {"@type": "Answer", "text": "No. Pages are copied exactly as they are — text, images and layout are unchanged. Splitting only changes which pages end up in which file."}}]}</script>
+<style>
+.pt-drop{border:2px dashed var(--line);border-radius:14px;padding:26px 18px;text-align:center;background:var(--card);cursor:pointer;margin:14px 0}
+.pt-drop.over{border-color:var(--purple);background:rgba(124,58,237,.10)}
+.pt-actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.pt-status{min-height:1.4em}
+.pt-modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:12px 0}
+.pt-modes label{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card);cursor:pointer;display:block;margin:0}
+.pt-modes input{width:auto;margin:0 6px 0 0}
+</style>
+</head>
+<body>
+<header class="site"><a class="brand" href="/"><img src="/logo.svg" alt="FindAnAI logo">Find<span>An</span>AI</a>
+<nav class="main"><a href="/">Home</a><a href="/ai-tools/">AI Tools</a><a href="/category/">Categories</a><a href="/free-ai-tools/">Free AI Tools</a><a href="/compare/">Compare AI</a><a href="/guides/">AI Guides</a><a href="/find-ai-tool/">Find a Tool</a><a href="/submit-a-tool/">Submit a Tool</a><a href="/about/">About</a></nav></header>
+<div class="wrap">
+<div class="crumbs"><a href="/">Home</a> › <a href="/free-ai-tools/">Free AI Tools</a> › Split PDF</div>
+<h1>Split PDF — Free</h1>
+<p>Pull the pages you need out of a PDF, or break one long document into separate files. Like the rest of FindAnAI's <a href="/free-ai-tools/">free PDF tools</a>, this runs <strong>entirely in your browser</strong> — your document is never uploaded, there is no watermark and no sign-up.</p>
+
+<div class="pt-drop" id="drop">
+<p><strong>Drop a PDF here</strong> or click to choose one</p>
+<p class="small" id="fileInfo">One PDF file at a time.</p>
+<input type="file" id="fileInput" accept="application/pdf,.pdf" hidden>
+</div>
+
+<h2>What do you want?</h2>
+<div class="pt-modes">
+<label><input type="radio" name="mode" value="extract" checked> <strong>Extract pages</strong><br><span class="small">One new PDF containing only the pages you list.</span></label>
+<label><input type="radio" name="mode" value="ranges"> <strong>Split by ranges</strong><br><span class="small">Each range becomes its own PDF, delivered in a ZIP.</span></label>
+<label><input type="radio" name="mode" value="every"> <strong>Every page separate</strong><br><span class="small">One PDF per page, delivered in a ZIP.</span></label>
+</div>
+<div id="rangeBox">
+<label for="ranges">Pages (e.g. 1-3,5,8-10)</label>
+<input type="text" id="ranges" placeholder="1-3,5,8-10" inputmode="text">
+</div>
+
+<div class="pt-actions">
+<button class="btn" id="goBtn" type="button">Split PDF</button>
+</div>
+<p class="small pt-status" id="status"></p>
+<div id="result"></div>
+
+<h2>How to use it</h2>
+<ol>
+<li>Add your PDF with the box above — the tool shows how many pages it has.</li>
+<li>Pick Extract, Split by ranges, or Every page separate.</li>
+<li>Type your page ranges (for the first two modes) and click <strong>Split PDF</strong>.</li>
+</ol>
+<h2>Honest limits</h2>
+<p>Pages are copied exactly — splitting never changes quality. Password-protected PDFs cannot be opened and will be reported. Very large documents depend on your device's memory, since everything happens locally. Want to put files back together instead? Use <a href="/free-ai-tools/merge-pdf/">Merge PDF</a>.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I write page ranges?</h3>
+<p>Use commas for separate pages or ranges: <em>1-3,5,8-10</em> means pages 1, 2, 3, 5, 8, 9 and 10. Pages are numbered from 1, exactly as your PDF reader shows them.</p>
+<h3>What is the difference between Extract and Split?</h3>
+<p>Extract takes the pages you list and builds <strong>one</strong> new PDF from them. Split treats each range you list as its own document — <em>1-3,4-6</em> produces two PDFs — and Every page gives you one PDF per page. Split results are delivered as a single ZIP download.</p>
+<h3>Is my PDF uploaded to a server?</h3>
+<p>No. The splitting happens in your browser on your own device, using an open-source library. Your document is never sent anywhere.</p>
+<h3>Will splitting reduce the quality of my pages?</h3>
+<p>No. Pages are copied exactly as they are — text, images and layout are unchanged. Splitting only changes which pages end up in which file.</p>
+</div>
+<footer class="site"><p>FindAnAI — Find the Right AI Tool for Any Task.</p>
+<p><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms/">Terms of Service</a><a href="/disclaimer/">Disclaimer</a><a href="/editorial-policy/">Editorial Policy</a><a href="/cookie-policy/">Cookie Policy</a><a href="/submit-a-tool/">Submit a Tool</a><a href="/earn-with-ai/">Earn with AI</a></p>
+<p>&copy; 2026 FindAnAI. Tool information is checked against official sources; always confirm pricing on the tool's own website.</p></footer>
+<script>
+(function(){
+var PDFLIB_URL='https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js';
+var JSZIP_URL='https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js';
+var loaded={};
+function loadLib(url,key){
+  if(loaded[key])return loaded[key];
+  loaded[key]=new Promise(function(res,rej){
+    var s=document.createElement('script');s.src=url;
+    s.onload=function(){res()};s.onerror=function(){rej(new Error('Could not load a required library. Check your connection and try again.'))};
+    document.head.appendChild(s);
+  });
+  return loaded[key];
+}
+var $=function(id){return document.getElementById(id)};
+function fmtSize(b){if(b<1024)return b+' B';if(b<1048576)return (b/1024).toFixed(1)+' KB';return (b/1048576).toFixed(2)+' MB'}
+var theFile=null,pageCount=0;
+function parseRanges(str,total){
+  // returns array of groups; each group is an array of 0-based indices
+  var groups=[];
+  var parts=String(str||'').split(',').map(function(s){return s.trim()}).filter(Boolean);
+  if(!parts.length)throw new Error('Type the pages you want first, e.g. 1-3,5,8-10.');
+  parts.forEach(function(p){
+    var m=p.match(/^(\d+)\s*-\s*(\d+)$/);
+    var idx=[];
+    if(m){var a=+m[1],b=+m[2];if(a>b){var t=a;a=b;b=t;}
+      for(var i=a;i<=b;i++){if(i<1||i>total)throw new Error('Page '+i+' is out of range — the document has '+total+' pages.');idx.push(i-1);}
+    }else if(/^\d+$/.test(p)){var n=+p;if(n<1||n>total)throw new Error('Page '+n+' is out of range — the document has '+total+' pages.');idx.push(n-1);
+    }else{throw new Error('Could not understand "'+p+'". Use pages and ranges like 1-3,5,8-10.');}
+    groups.push(idx);
+  });
+  return groups;
+}
+function setFile(f){
+  if(!f||!/\.pdf$/i.test(f.name)&&f.type!=='application/pdf'){$('status').textContent='That does not look like a PDF file.';return;}
+  theFile=f;pageCount=0;
+  $('fileInfo').textContent=f.name+' · '+fmtSize(f.size)+' — reading page count…';
+  loadLib(PDFLIB_URL,'pdf-lib').then(function(){return f.arrayBuffer()}).then(function(buf){return PDFLib.PDFDocument.load(buf)}).then(function(doc){
+    pageCount=doc.getPageCount();
+    $('fileInfo').textContent=f.name+' · '+fmtSize(f.size)+' · '+pageCount+' page'+(pageCount===1?'':'s');
+    $('status').textContent='Ready. Choose a mode and your pages.';
+  }).catch(function(){$('fileInfo').textContent=f.name+' · '+fmtSize(f.size);$('status').textContent='This PDF could not be opened (password-protected or damaged).';theFile=null;});
+}
+var drop=$('drop'),input=$('fileInput');
+drop.addEventListener('click',function(){input.click()});
+input.addEventListener('change',function(){setFile(input.files[0]);input.value='';});
+['dragover','dragenter'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('over')})});
+['dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('over')})});
+drop.addEventListener('drop',function(e){setFile(e.dataTransfer.files[0])});
+document.querySelectorAll('input[name="mode"]').forEach(function(r){r.addEventListener('change',function(){
+  $('rangeBox').style.display=(r.value==='every'&&r.checked)?'none':'';
+  if(document.querySelector('input[name="mode"]:checked').value==='every')$('rangeBox').style.display='none';else $('rangeBox').style.display='';
+})});
+function buildOne(src,indices){
+  return PDFLib.PDFDocument.create().then(function(out){
+    return out.copyPages(src,indices).then(function(pages){
+      pages.forEach(function(p){out.addPage(p)});
+      return out.save();
+    });
+  });
+}
+function baseName(){return theFile.name.replace(/\.pdf$/i,'')}
+function download(blob,name){
+  var url=URL.createObjectURL(blob);var a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(url)},4000);
+}
+$('goBtn').addEventListener('click',function(){
+  if(!theFile||!pageCount){$('status').textContent='Add a readable PDF first.';return;}
+  var mode=document.querySelector('input[name="mode"]:checked').value;
+  var groups;
+  try{
+    if(mode==='every'){groups=[];for(var i=0;i<pageCount;i++)groups.push([i]);}
+    else{groups=parseRanges($('ranges').value,pageCount);}
+  }catch(e){$('status').textContent=e.message;return;}
+  $('status').textContent='Working…';
+  loadLib(PDFLIB_URL,'pdf-lib').then(function(){return theFile.arrayBuffer()}).then(function(buf){return PDFLib.PDFDocument.load(buf)}).then(function(src){
+    if(mode==='extract'){
+      var all=[];groups.forEach(function(g){all=all.concat(g)});
+      return buildOne(src,all).then(function(bytes){
+        download(new Blob([bytes],{type:'application/pdf'}),baseName()+'-extracted.pdf');
+        $('status').textContent='Done — one PDF with '+all.length+' page'+(all.length===1?'':'s')+' downloaded.';
+        $('result').innerHTML='';
+      });
+    }
+    return loadLib(JSZIP_URL,'jszip').then(function(){
+      var zip=new JSZip();var chain=Promise.resolve();var made=0;
+      groups.forEach(function(g,i){
+        chain=chain.then(function(){
+          $('status').textContent='Building file '+(i+1)+' of '+groups.length+'…';
+          return buildOne(src,g).then(function(bytes){
+            var label=mode==='every'?('page-'+(g[0]+1)):('pages-'+(g[0]+1)+'-'+(g[g.length-1]+1));
+            zip.file(baseName()+'-'+label+'.pdf',bytes);made++;
+          });
+        });
+      });
+      return chain.then(function(){return zip.generateAsync({type:'blob'})}).then(function(blob){
+        download(blob,baseName()+'-split.zip');
+        $('status').textContent='Done — '+made+' PDF'+(made===1?'':'s')+' in one ZIP, downloaded.';
+      });
+    });
+  }).catch(function(e){$('status').textContent='Something went wrong: '+(e&&e.message?e.message:e)});
+});
+})();
+</script>
+</body>
+</html>

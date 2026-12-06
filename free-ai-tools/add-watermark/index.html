@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Add Watermark Free — Watermark Your Photos &amp; PDFs | FindAnAI</title>
+<meta name="description" content="Put your name, brand or logo on your own photos and PDFs: text or logo watermark with position, size, opacity, rotation and tiling controls. Free, in your browser — nothing uploaded.">
+<link rel="canonical" href="https://harrywatson5247-cell.github.io/free-ai-tools/add-watermark/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FindAnAI">
+<meta property="og:title" content="Add Watermark Free — Watermark Your Photos & PDFs | FindAnAI">
+<meta property="og:description" content="Stamp your own text or logo watermark on images and PDFs, free in your browser with live preview. Your files never leave your device.">
+<meta property="og:url" content="https://harrywatson5247-cell.github.io/free-ai-tools/add-watermark/">
+<link rel="stylesheet" href="/assets/hub.css">
+<meta name="google-adsense-account" content="ca-pub-1504044373211571">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1504044373211571" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Should I watermark with text or a logo?", "acceptedAnswer": {"@type": "Answer", "text": "Text — your name, brand or website — is quickest and looks clean on both photos and PDFs. A logo (ideally a PNG with a transparent background) looks more professional on client work and product photos. This tool supports either, on images and on PDFs."}}, {"@type": "Question", "name": "Does a watermark stop people stealing my work?", "acceptedAnswer": {"@type": "Answer", "text": "It deters casual reuse and proves the work is yours, especially tiled across the image — but no watermark makes copying impossible. A determined person can crop or edit one out. Watermark previews and samples you share publicly, and keep your unwatermarked originals private."}}, {"@type": "Question", "name": "Can this tool remove a watermark from someone else's file?", "acceptedAnswer": {"@type": "Answer", "text": "No. This maker only adds your own watermark to your own files. Removing watermarks from other people's work is not something we offer — it would strip the owner's mark from their property."}}, {"@type": "Question", "name": "Are my files uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. Watermarking happens in your browser on your own device, for both images and PDFs. Your files are never sent to a server."}}]}</script>
+<style>
+.pt-drop{border:2px dashed var(--line);border-radius:14px;padding:26px 18px;text-align:center;background:var(--card);cursor:pointer;margin:14px 0}
+.pt-drop.over{border-color:var(--purple);background:rgba(124,58,237,.10)}
+.pt-actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.pt-status{min-height:1.4em}
+.pt-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.pt-tabs{display:flex;gap:8px;margin:14px 0}
+.pt-tab{border:1px solid var(--line);background:var(--card);color:inherit;border-radius:10px;padding:9px 18px;cursor:pointer;font-size:1rem}
+.pt-tab.on{border-color:var(--purple);background:rgba(124,58,237,.14);font-weight:700}
+.pt-preview{margin:14px 0;text-align:center}
+.pt-preview canvas{max-width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
+input[type="range"]{padding:0}
+.pt-check{display:flex;gap:8px;align-items:center;margin:10px 0}
+.pt-check input{width:auto;margin:0}
+</style>
+</head>
+<body>
+<header class="site"><a class="brand" href="/"><img src="/logo.svg" alt="FindAnAI logo">Find<span>An</span>AI</a>
+<nav class="main"><a href="/">Home</a><a href="/ai-tools/">AI Tools</a><a href="/category/">Categories</a><a href="/free-ai-tools/">Free AI Tools</a><a href="/compare/">Compare AI</a><a href="/guides/">AI Guides</a><a href="/find-ai-tool/">Find a Tool</a><a href="/submit-a-tool/">Submit a Tool</a><a href="/about/">About</a></nav></header>
+<div class="wrap">
+<div class="crumbs"><a href="/">Home</a> › <a href="/free-ai-tools/">Free AI Tools</a> › Add Watermark</div>
+<h1>Add a Watermark — Free</h1>
+<p>Protect <strong>your own work</strong>: stamp your name, brand or logo onto your photos and PDFs before you share them. Text or logo, nine positions, size, opacity and rotation controls, an optional tiled pattern — with a <strong>live preview</strong> before you download. Everything runs <strong>in your browser</strong>; your files never leave your device.</p>
+
+<div class="pt-tabs">
+<button type="button" class="pt-tab on" id="tabImg">Watermark an image</button>
+<button type="button" class="pt-tab" id="tabPdf">Watermark a PDF</button>
+</div>
+
+<div class="pt-drop" id="drop">
+<p><strong id="dropTitle">Drop an image here</strong> or click to choose one</p>
+<p class="small" id="fileInfo">JPG, PNG or WebP.</p>
+<input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" hidden>
+</div>
+
+<div class="pt-opts">
+<div><label for="wmText">Watermark text (your name / brand)</label>
+<input type="text" id="wmText" value="© Your Name" maxlength="60"></div>
+<div><label for="logoInput">…or use a logo image instead</label>
+<input type="file" id="logoInput" accept="image/png,image/jpeg,image/webp">
+<p class="small" id="logoInfo">No logo chosen — the text above will be used. <button type="button" class="df-copy" id="logoClear" style="display:none">Remove logo</button></p></div>
+<div><label for="pos">Position</label>
+<select id="pos">
+<option value="tl">Top left</option><option value="tc">Top centre</option><option value="tr">Top right</option>
+<option value="ml">Middle left</option><option value="c" selected>Centre</option><option value="mr">Middle right</option>
+<option value="bl">Bottom left</option><option value="bc">Bottom centre</option><option value="br">Bottom right</option>
+</select></div>
+<div><label for="color">Text colour</label>
+<input type="color" id="color" value="#ffffff" style="height:46px;padding:4px"></div>
+<div><label for="size">Size — <span id="sizeVal">30</span>% of width</label>
+<input type="range" id="size" min="5" max="80" value="30"></div>
+<div><label for="opacity">Opacity — <span id="opVal">50</span>%</label>
+<input type="range" id="opacity" min="5" max="100" value="50"></div>
+<div><label for="rot">Rotation — <span id="rotVal">-30</span>°</label>
+<input type="range" id="rot" min="-45" max="45" value="-30"></div>
+<div><label class="pt-check" style="margin-top:26px"><input type="checkbox" id="tile"> Tile / repeat across the whole file</label></div>
+</div>
+
+<div class="pt-preview" id="previewBox" style="display:none">
+<p class="small" id="previewLabel">Preview (the download is full resolution)</p>
+<canvas id="preview"></canvas>
+</div>
+
+<div class="pt-actions">
+<button class="btn" id="goBtn" type="button">Download watermarked file</button>
+</div>
+<p class="small pt-status" id="status"></p>
+
+<h2>How to use it</h2>
+<ol>
+<li>Choose <em>Watermark an image</em> or <em>Watermark a PDF</em>, then add your file.</li>
+<li>Type your name/brand — or upload a logo (a transparent PNG looks best).</li>
+<li>Adjust position, size, opacity and rotation; tick <em>Tile</em> to repeat the mark across the whole file. Watch the live preview.</li>
+<li>Download the finished file — images export at full resolution; PDFs are stamped on every page.</li>
+</ol>
+<h2>Honest limits</h2>
+<p>A watermark <strong>deters</strong> casual copying and marks the work as yours — it cannot make copying impossible, and a visible mark can always be cropped or edited out by someone determined. For PDFs the mark is stamped onto each page as text or an image layer. This tool only <em>adds</em> watermarks to your own files; it does not remove watermarks from anyone's work. Editing a PDF more deeply? See our <a href="/free-ai-tools/pdf-editor/">PDF Editor</a>.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>Should I watermark with text or a logo?</h3>
+<p>Text — your name, brand or website — is quickest and looks clean on both photos and PDFs. A logo (ideally a PNG with a transparent background) looks more professional on client work and product photos. This tool supports either, on images and on PDFs.</p>
+<h3>Does a watermark stop people stealing my work?</h3>
+<p>It deters casual reuse and proves the work is yours, especially tiled across the image — but no watermark makes copying impossible. A determined person can crop or edit one out. Watermark previews and samples you share publicly, and keep your unwatermarked originals private.</p>
+<h3>Can this tool remove a watermark from someone else's file?</h3>
+<p>No. This maker only adds your own watermark to your own files. Removing watermarks from other people's work is not something we offer — it would strip the owner's mark from their property.</p>
+<h3>Are my files uploaded?</h3>
+<p>No. Watermarking happens in your browser on your own device, for both images and PDFs. Your files are never sent to a server.</p>
+</div>
+<footer class="site"><p>FindAnAI — Find the Right AI Tool for Any Task.</p>
+<p><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms/">Terms of Service</a><a href="/disclaimer/">Disclaimer</a><a href="/editorial-policy/">Editorial Policy</a><a href="/cookie-policy/">Cookie Policy</a><a href="/submit-a-tool/">Submit a Tool</a><a href="/earn-with-ai/">Earn with AI</a></p>
+<p>&copy; 2026 FindAnAI. Tool information is checked against official sources; always confirm pricing on the tool's own website.</p></footer>
+<script>
+(function(){
+var PDFLIB_URL='https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js';
+var PDFJS_URL='https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js';
+var PDFJS_WORKER='https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+var loaded={};
+function loadLib(url,key){
+  if(loaded[key])return loaded[key];
+  loaded[key]=new Promise(function(res,rej){
+    var s=document.createElement('script');s.src=url;
+    s.onload=function(){res()};s.onerror=function(){rej(new Error('Could not load a required library. Check your connection and try again.'))};
+    document.head.appendChild(s);
+  });
+  return loaded[key];
+}
+var $=function(id){return document.getElementById(id)};
+function fmtSize(b){if(b<1024)return b+' B';if(b<1048576)return (b/1024).toFixed(1)+' KB';return (b/1048576).toFixed(2)+' MB'}
+var mode='image';
+var imgFile=null,imgObj=null;      // image mode
+var pdfFile=null,pdfFirstPage=null; // pdf mode: {canvas} render of page 1 + page size in points
+var logoObj=null,logoBytes=null,logoIsPng=false;
+function opts(){
+  return {text:$('wmText').value||'',pos:$('pos').value,color:$('color').value,
+    sizePct:+$('size').value,opacity:+$('opacity').value/100,rot:+$('rot').value,tile:$('tile').checked,useLogo:!!logoObj};
+}
+function anchor(pos,W,H,w,h){
+  var fx={'l':0,'c':0.5,'r':1}[pos.length===1?'c':pos.charAt(pos.length-1)]||0;
+  var col=pos.length===1?'c':pos.charAt(pos.length-1);
+  var row=pos.length===1?'c':pos.charAt(0);
+  fx=col==='l'?0:col==='r'?1:0.5;
+  var fy=row==='t'?0:row==='b'?1:0.5;
+  return {x:fx*(W-w),y:fy*(H-h)};
+}
+// ---------- canvas watermark (shared by image export + pdf preview) ----------
+function drawWatermark(ctx,W,H,o,forExport){
+  ctx.save();
+  ctx.globalAlpha=o.opacity;
+  var useLogo=o.useLogo&&logoObj;
+  // measure the mark
+  var mw,mh,fontPx;
+  if(useLogo){
+    mw=W*o.sizePct/100;mh=mw*(logoObj.naturalHeight/logoObj.naturalWidth);
+  }else{
+    fontPx=Math.max(10,W*o.sizePct/100/ Math.max(4,(o.text||' ').length*0.62));
+    // choose font size so text width ≈ sizePct of W
+    ctx.font='700 '+fontPx+'px Arial, sans-serif';
+    var tw=ctx.measureText(o.text||' ').width||1;
+    fontPx=fontPx*(W*o.sizePct/100)/tw;
+    ctx.font='700 '+fontPx+'px Arial, sans-serif';
+    mw=ctx.measureText(o.text||' ').width;mh=fontPx;
+  }
+  function stamp(cx,cy){
+    ctx.save();
+    ctx.translate(cx,cy);
+    ctx.rotate(o.rot*Math.PI/180);
+    if(useLogo){ctx.drawImage(logoObj,-mw/2,-mh/2,mw,mh);}
+    else{
+      ctx.fillStyle=o.color;
+      ctx.textAlign='center';ctx.textBaseline='middle';
+      ctx.shadowColor='rgba(0,0,0,0.35)';ctx.shadowBlur=Math.max(2,fontPx*0.06);
+      ctx.fillText(o.text,0,0);
+    }
+    ctx.restore();
+  }
+  if(o.tile){
+    var gapX=mw*1.5+40,gapY=mh*3+50;
+    for(var y=gapY/2;y<H+gapY;y+=gapY)
+      for(var x=gapX/2;x<W+gapX;x+=gapX)
+        stamp(x,y);
+  }else{
+    var a=anchor(o.pos,W,H,mw,mh);
+    stamp(a.x+mw/2,a.y+mh/2);
+  }
+  ctx.restore();
+}
+function renderPreview(){
+  var box=$('previewBox'),cv=$('preview');
+  if(mode==='image'&&imgObj){
+    box.style.display='';
+    var maxW=Math.min(imgObj.naturalWidth,1400);
+    var s=maxW/imgObj.naturalWidth;
+    cv.width=Math.round(imgObj.naturalWidth*s);cv.height=Math.round(imgObj.naturalHeight*s);
+    var ctx=cv.getContext('2d');
+    ctx.drawImage(imgObj,0,0,cv.width,cv.height);
+    drawWatermark(ctx,cv.width,cv.height,opts(),false);
+    $('previewLabel').textContent='Preview (the download is full resolution: '+imgObj.naturalWidth+' × '+imgObj.naturalHeight+')';
+  }else if(mode==='pdf'&&pdfFirstPage){
+    box.style.display='';
+    cv.width=pdfFirstPage.width;cv.height=pdfFirstPage.height;
+    var ctx2=cv.getContext('2d');
+    ctx2.drawImage(pdfFirstPage,0,0);
+    drawWatermark(ctx2,cv.width,cv.height,opts(),false);
+    $('previewLabel').textContent='Preview of page 1 (the watermark is stamped on every page)';
+  }else{
+    box.style.display='none';
+  }
+}
+// ---------- file handling ----------
+function setTab(m){
+  mode=m;
+  $('tabImg').classList.toggle('on',m==='image');
+  $('tabPdf').classList.toggle('on',m==='pdf');
+  $('dropTitle').textContent=m==='image'?'Drop an image here':'Drop a PDF here';
+  $('fileInfo').textContent=m==='image'?'JPG, PNG or WebP.':'One PDF — the watermark goes on every page.';
+  $('fileInput').accept=m==='image'?'image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp':'application/pdf,.pdf';
+  renderPreview();
+}
+$('tabImg').addEventListener('click',function(){setTab('image')});
+$('tabPdf').addEventListener('click',function(){setTab('pdf')});
+function setImageFile(f){
+  var url=URL.createObjectURL(f);
+  var img=new Image();
+  img.onload=function(){imgObj=img;imgFile=f;
+    $('fileInfo').textContent=f.name+' · '+img.naturalWidth+' × '+img.naturalHeight+' · '+fmtSize(f.size);
+    $('status').textContent='Image loaded — adjust the watermark and watch the preview.';
+    renderPreview();};
+  img.onerror=function(){$('status').textContent='That image could not be read.'};
+  img.src=url;
+}
+function setPdfFile(f){
+  pdfFile=f;pdfFirstPage=null;
+  $('fileInfo').textContent=f.name+' · '+fmtSize(f.size)+' — rendering page 1 preview…';
+  loadLib(PDFJS_URL,'pdfjs').then(function(){
+    pdfjsLib.GlobalWorkerOptions.workerSrc=PDFJS_WORKER;
+    return f.arrayBuffer();
+  }).then(function(buf){return pdfjsLib.getDocument({data:new Uint8Array(buf)}).promise})
+  .then(function(pdf){return pdf.getPage(1)}).then(function(page){
+    var vp=page.getViewport({scale:1.6});
+    var c=document.createElement('canvas');c.width=Math.floor(vp.width);c.height=Math.floor(vp.height);
+    var ctx=c.getContext('2d');ctx.fillStyle='#ffffff';ctx.fillRect(0,0,c.width,c.height);
+    return page.render({canvasContext:ctx,viewport:vp}).promise.then(function(){
+      pdfFirstPage=c;
+      $('fileInfo').textContent=f.name+' · '+fmtSize(f.size);
+      $('status').textContent='PDF loaded — adjust the watermark and watch the page-1 preview.';
+      renderPreview();
+    });
+  }).catch(function(){$('status').textContent='This PDF could not be opened (password-protected or damaged).';pdfFile=null;});
+}
+var drop=$('drop'),input=$('fileInput');
+drop.addEventListener('click',function(){input.click()});
+input.addEventListener('change',function(){
+  var f=input.files[0];input.value='';
+  if(!f)return;
+  if(mode==='image')setImageFile(f);else setPdfFile(f);
+});
+['dragover','dragenter'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('over')})});
+['dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('over')})});
+drop.addEventListener('drop',function(e){var f=e.dataTransfer.files[0];if(!f)return;if(mode==='image')setImageFile(f);else setPdfFile(f)});
+$('logoInput').addEventListener('change',function(){
+  var f=$('logoInput').files[0];if(!f)return;
+  logoIsPng=/png$/i.test(f.name)||f.type==='image/png';
+  f.arrayBuffer().then(function(ab){logoBytes=ab});
+  var url=URL.createObjectURL(f);var img=new Image();
+  img.onload=function(){logoObj=img;$('logoInfo').firstChild.textContent='Logo loaded: '+f.name+'. ';
+    $('logoClear').style.display='';renderPreview();};
+  img.src=url;
+});
+$('logoClear').addEventListener('click',function(){logoObj=null;logoBytes=null;$('logoInput').value='';$('logoClear').style.display='none';$('logoInfo').firstChild.textContent='No logo chosen — the text above will be used. ';renderPreview()});
+['wmText','pos','color'].forEach(function(id){$(id).addEventListener('input',renderPreview);$(id).addEventListener('change',renderPreview)});
+['size','opacity','rot'].forEach(function(id){
+  $(id).addEventListener('input',function(){
+    $('sizeVal').textContent=$('size').value;$('opVal').textContent=$('opacity').value;$('rotVal').textContent=$('rot').value;
+    renderPreview();
+  });
+});
+$('tile').addEventListener('change',renderPreview);
+// ---------- export ----------
+function download(blob,name){
+  var url=URL.createObjectURL(blob);var a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(url)},4000);
+}
+$('goBtn').addEventListener('click',function(){
+  var o=opts();
+  if(mode==='image'){
+    if(!imgObj){$('status').textContent='Add an image first.';return;}
+    var cv=document.createElement('canvas');
+    cv.width=imgObj.naturalWidth;cv.height=imgObj.naturalHeight;
+    var ctx=cv.getContext('2d');
+    ctx.drawImage(imgObj,0,0);
+    drawWatermark(ctx,cv.width,cv.height,o,true);
+    var isPng=/png$/i.test(imgFile.name)||imgFile.type==='image/png';
+    cv.toBlob(function(b){
+      download(b,imgFile.name.replace(/\.[^.]+$/,'')+'-watermarked.'+(isPng?'png':'jpg'));
+      $('status').textContent='Done — full-resolution file downloaded, created on your device.';
+    },isPng?'image/png':'image/jpeg',0.92);
+    return;
+  }
+  // PDF mode
+  if(!pdfFile){$('status').textContent='Add a PDF first.';return;}
+  $('status').textContent='Loading the PDF library and stamping every page…';
+  loadLib(PDFLIB_URL,'pdf-lib').then(function(){return pdfFile.arrayBuffer()}).then(function(buf){
+    return PDFLib.PDFDocument.load(buf);
+  }).then(function(doc){
+    return doc.embedFont(PDFLib.StandardFonts.HelveticaBold).then(function(font){
+      var logoEmbed=null;
+      var prep=Promise.resolve();
+      if(o.useLogo&&logoBytes){
+        prep=(logoIsPng?doc.embedPng(logoBytes):doc.embedJpg(logoBytes)).then(function(e){logoEmbed=e}).catch(function(){logoEmbed=null});
+      }
+      return prep.then(function(){
+        var rgb=PDFLib.rgb(parseInt(o.color.slice(1,3),16)/255,parseInt(o.color.slice(3,5),16)/255,parseInt(o.color.slice(5,7),16)/255);
+        doc.getPages().forEach(function(page){
+          var W=page.getWidth(),H=page.getHeight();
+          var mw,mh,fontSize;
+          if(logoEmbed){mw=W*o.sizePct/100;mh=mw*(logoEmbed.height/logoEmbed.width);}
+          else{
+            fontSize=Math.max(8,W*o.sizePct/100/ Math.max(4,(o.text||' ').length*0.62));
+            var tw=font.widthOfTextAtSize(o.text||' ',fontSize);
+            fontSize=fontSize*(W*o.sizePct/100)/Math.max(tw,1);
+            mw=font.widthOfTextAtSize(o.text||' ',fontSize);mh=fontSize;
+          }
+          function stamp(cx,cyTop){
+            var cy=H-cyTop; // to PDF coords (y up, from centre)
+            if(logoEmbed){
+              page.drawImage(logoEmbed,{x:cx-mw/2,y:cy-mh/2,width:mw,height:mh,opacity:o.opacity,rotate:PDFLib.degrees(-o.rot)});
+            }else{
+              page.drawText(o.text,{x:cx,y:cy,size:fontSize,font:font,color:rgb,opacity:o.opacity,rotate:PDFLib.degrees(-o.rot)});
+            }
+          }
+          if(o.tile){
+            var gapX=mw*1.5+40,gapY=mh*3+50;
+            for(var yy=gapY/2;yy<H+gapY;yy+=gapY)
+              for(var xx=gapX/2;xx<W+gapX;xx+=gapX)
+                stamp(xx,yy);
+          }else{
+            // text is drawn from its left baseline in pdf-lib; centre it manually
+            var a=anchor(o.pos,W,H,mw,mh);
+            if(logoEmbed)stamp(a.x+mw/2,a.y+mh/2);
+            else{
+              var cx=a.x+mw/2;
+              // drawText x is the left edge; rotate around centre is approximated by
+              // shifting the start point back along the rotation direction.
+              var rad=o.rot*Math.PI/180;
+              var sx=cx-Math.cos(rad)*(mw/2),sy=(H-(a.y+mh/2))-Math.sin(rad)*(mw/2)+fontSize*0.35;
+              page.drawText(o.text,{x:sx,y:sy,size:fontSize,font:font,color:rgb,opacity:o.opacity,rotate:PDFLib.degrees(-o.rot)});
+            }
+          }
+        });
+        return doc.save();
+      });
+    });
+  }).then(function(bytes){
+    download(new Blob([bytes],{type:'application/pdf'}),pdfFile.name.replace(/\.pdf$/i,'')+'-watermarked.pdf');
+    $('status').textContent='Done — watermarked PDF downloaded, created on your device.';
+  }).catch(function(e){$('status').textContent='Something went wrong: '+(e&&e.message?e.message:e)});
+});
+renderPreview();
+})();
+</script>
+</body>
+</html>
