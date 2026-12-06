@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Text to Speech Reader | FindAnAI</title>
+<meta name="description" content="Paste text and hear it read aloud in your browser — pick a voice, speed and pitch. Free, private, nothing uploaded.">
+<link rel="canonical" href="https://harrywatson5247-cell.github.io/free-ai-tools/text-to-speech/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FindAnAI">
+<meta property="og:title" content="Free Text to Speech Reader | FindAnAI">
+<meta property="og:description" content="Paste text and hear it read aloud in your browser — pick a voice, speed and pitch. Free, private, nothing uploaded.">
+<meta property="og:url" content="https://harrywatson5247-cell.github.io/free-ai-tools/text-to-speech/">
+<link rel="stylesheet" href="/assets/hub.css">
+<meta name="google-adsense-account" content="ca-pub-1504044373211571">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1504044373211571" crossorigin="anonymous"></script>
+
+</head>
+<body>
+<header class="site"><a class="brand" href="/"><img src="/logo.svg" alt="FindAnAI logo">Find<span>An</span>AI</a>
+<nav class="main"><a href="/">Home</a><a href="/ai-tools/">AI Tools</a><a href="/category/">Categories</a><a href="/free-ai-tools/">Free AI Tools</a><a href="/compare/">Compare AI</a><a href="/guides/">AI Guides</a><a href="/find-ai-tool/">Find a Tool</a><a href="/submit-a-tool/">Submit a Tool</a><a href="/#about">About</a></nav></header>
+<div class="wrap">
+<div class="crumbs"><a href="/">Home</a> › <a href="/free-ai-tools/">Free AI Tools</a> › Text to Speech Reader</div>
+<h1>Text to Speech Reader</h1>
+<p>Paste text and hear it read aloud — right here in your browser, using your device's own built-in voices. Pick a voice, set the speed and pitch, and listen. Nothing is uploaded, nothing is recorded, and there is no account.</p>
+<label for="txt">Your text</label><textarea id="txt" style="min-height:160px" placeholder="Paste or type the text you want to hear..." oninput="updateStats()">Hello! Paste your script, article or notes here, choose a voice below, and press Play. This reader uses the voices already installed on your device.</textarea>
+<p id="stats" style="font-weight:700">0 words · about 0 min at normal speed</p>
+<p>
+<label for="voice">Voice</label>
+<select id="voice" style="max-width:100%"></select>
+</p>
+<p>
+<label for="rate">Speed: <span id="rateVal">1.0×</span></label>
+<input type="range" id="rate" min="0.5" max="2" step="0.1" value="1" style="width:100%" oninput="document.getElementById('rateVal').textContent=parseFloat(this.value).toFixed(1)+'×';updateStats()">
+<label for="pitch">Pitch: <span id="pitchVal">1.0</span></label>
+<input type="range" id="pitch" min="0.5" max="2" step="0.1" value="1" style="width:100%" oninput="document.getElementById('pitchVal').textContent=parseFloat(this.value).toFixed(1)">
+<label for="vol">Volume: <span id="volVal">100%</span></label>
+<input type="range" id="vol" min="0" max="1" step="0.05" value="1" style="width:100%" oninput="document.getElementById('volVal').textContent=Math.round(this.value*100)+'%'">
+</p>
+<p>
+<button class="btn" id="playBtn" onclick="speak()">▶ Play</button>
+<button class="btn ghost" onclick="pauseResume()" id="pauseBtn">Pause</button>
+<button class="btn ghost" onclick="stopSpeak()">Stop</button>
+<button class="btn ghost" onclick="clearTxt()">Clear</button>
+</p>
+<p id="status" class="small">Ready. Your browser needs sound on — and a voice installed — to read aloud.</p>
+<div id="preview" style="border:1px solid var(--line,#ddd);border-radius:8px;padding:12px;line-height:1.8;white-space:pre-wrap"></div>
+<h2>How to use it</h2>
+<ol><li>Paste or type your text — the word count and estimated listening time update as you type.</li><li>Pick a voice. The list comes from your own device or browser, so it differs between a phone, a laptop and a Chromebook.</li><li>Set the speed and pitch, then press Play. Pause and Resume keep your place; Stop starts over.</li></ol>
+<h2>Honest scope</h2>
+<p>This reader is <strong>not</strong> an AI voice generator: it speaks with the voices your device already has, so the quality and the accents available depend on your device, not on FindAnAI. It reads aloud only — it cannot save the speech as an MP3 or WAV file, and it cannot clone a voice. For downloadable AI voiceovers, voice cloning and studio-quality narration, see the <a href="/tasks/text-to-speech/">best AI text-to-speech tools</a> in our directory.</p>
+<h2>FAQ</h2>
+<h3>Is my text uploaded anywhere?</h3><p>No. Reading happens with your browser's built-in speech synthesis on your own device; the text never leaves it.</p>
+<h3>Why do the voices sound different on different devices?</h3><p>The voices come from the operating system or browser, not from FindAnAI — a phone, a Windows laptop and a Mac each ship different voices. If the list looks empty, your browser may need a moment to load voices, or your device may have none installed.</p>
+<h3>Can I download the spoken audio?</h3><p>No — this tool reads aloud only and cannot export an audio file. For downloadable voiceovers, use one of the AI text-to-speech tools in our <a href="/tasks/text-to-speech/">text-to-speech guide</a>.</p>
+<h3>How is the listening time estimated?</h3><p>At roughly 150 words per minute at normal speed (average narration pace), adjusted for the speed you set — an estimate, not a guarantee.</p>
+</div>
+<footer class="site"><p>FindAnAI — Find the Right AI Tool for Any Task.</p>
+<p><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms/">Terms of Service</a><a href="/disclaimer/">Disclaimer</a><a href="/editorial-policy/">Editorial Policy</a><a href="/cookie-policy/">Cookie Policy</a><a href="/submit-a-tool/">Submit a Tool</a></p>
+<p>© 2026 FindAnAI. Tool information is checked against official sources; always confirm pricing on the tool's own website.</p></footer>
+<script>
+var synth = window.speechSynthesis;
+var voices = [];
+var wordSpans = [];
+var currentUtterance = null;
+var paused = false;
+function supported(){ return ('speechSynthesis' in window); }
+function loadVoices(){
+  voices = synth ? synth.getVoices() : [];
+  var sel = document.getElementById('voice');
+  sel.innerHTML = '';
+  if(!voices.length){
+    var o = document.createElement('option');
+    o.textContent = 'No voices found on this device';
+    sel.appendChild(o);
+    return;
+  }
+  voices.forEach(function(v,i){
+    var o = document.createElement('option');
+    o.value = i;
+    o.textContent = v.name + ' (' + v.lang + ')' + (v.default ? ' — default' : '');
+    sel.appendChild(o);
+  });
+  var en = voices.findIndex(function(v){ return v.lang && v.lang.toLowerCase().indexOf('en') === 0; });
+  if(en >= 0) sel.value = en;
+}
+function wordCount(t){ return (t.trim().match(/\S+/g)||[]).length; }
+function updateStats(){
+  var t = document.getElementById('txt').value;
+  var w = wordCount(t);
+  var rate = parseFloat(document.getElementById('rate').value) || 1;
+  var mins = w / (150 * rate);
+  var mm = mins < 1 ? 'under a minute' : ('about ' + (mins < 60 ? Math.round(mins) + ' min' : (mins/60).toFixed(1) + ' hr'));
+  document.getElementById('stats').textContent = w + (w === 1 ? ' word' : ' words') + ' · ' + mm + ' at ' + rate.toFixed(1) + '× speed';
+  buildPreview(t);
+}
+function buildPreview(t){
+  var pv = document.getElementById('preview');
+  pv.innerHTML = '';
+  wordSpans = [];
+  if(!t.trim()){ pv.textContent = 'Your text will appear here while it plays, with the current word highlighted.'; return; }
+  var re = /\S+\s*/g, m;
+  while((m = re.exec(t)) !== null){
+    var s = document.createElement('span');
+    s.textContent = m[0];
+    s.dataset.start = m.index;
+    s.dataset.end = m.index + m[0].length;
+    pv.appendChild(s);
+    wordSpans.push(s);
+  }
+}
+function setStatus(msg){ document.getElementById('status').textContent = msg; }
+function speak(){
+  if(!supported()){ setStatus('Sorry — this browser does not support speech synthesis. Try Chrome, Edge, Safari or Firefox.'); return; }
+  var t = document.getElementById('txt').value.trim();
+  if(!t){ setStatus('Type or paste some text first.'); return; }
+  stopSpeak(true);
+  var u = new SpeechSynthesisUtterance(t);
+  var vi = parseInt(document.getElementById('voice').value, 10);
+  if(voices[vi]) u.voice = voices[vi];
+  u.rate = parseFloat(document.getElementById('rate').value) || 1;
+  u.pitch = parseFloat(document.getElementById('pitch').value) || 1;
+  u.volume = parseFloat(document.getElementById('vol').value);
+  u.onboundary = function(e){
+    if(e.charIndex == null) return;
+    for(var i = 0; i < wordSpans.length; i++){
+      var s = wordSpans[i];
+      var on = e.charIndex >= (+s.dataset.start) && e.charIndex < (+s.dataset.end);
+      s.style.background = on ? '#fde68a' : '';
+      s.style.borderRadius = on ? '3px' : '';
+    }
+  };
+  u.onstart = function(){ setStatus('Reading aloud…'); document.getElementById('playBtn').textContent = '▶ Playing'; };
+  u.onend = function(){ setStatus('Finished.'); document.getElementById('playBtn').textContent = '▶ Play'; clearHighlight(); currentUtterance = null; };
+  u.onerror = function(ev){ setStatus('Could not read aloud (' + (ev.error || 'speech error') + '). Check your sound and that a voice is installed.'); document.getElementById('playBtn').textContent = '▶ Play'; currentUtterance = null; };
+  currentUtterance = u;
+  paused = false;
+  document.getElementById('pauseBtn').textContent = 'Pause';
+  synth.speak(u);
+}
+function clearHighlight(){ wordSpans.forEach(function(s){ s.style.background = ''; }); }
+function pauseResume(){
+  if(!supported() || !currentUtterance) return;
+  if(synth.paused){ synth.resume(); paused = false; document.getElementById('pauseBtn').textContent = 'Pause'; setStatus('Reading aloud…'); }
+  else if(synth.speaking){ synth.pause(); paused = true; document.getElementById('pauseBtn').textContent = 'Resume'; setStatus('Paused.'); }
+}
+function stopSpeak(silent){
+  if(supported() && (synth.speaking || synth.pending)) synth.cancel();
+  currentUtterance = null; paused = false;
+  document.getElementById('playBtn').textContent = '▶ Play';
+  document.getElementById('pauseBtn').textContent = 'Pause';
+  clearHighlight();
+  if(!silent) setStatus('Stopped.');
+}
+function clearTxt(){ stopSpeak(true); document.getElementById('txt').value=''; updateStats(); setStatus('Ready.'); }
+if(supported()){
+  loadVoices();
+  if(typeof synth.onvoiceschanged !== 'undefined') synth.onvoiceschanged = loadVoices;
+} else {
+  setStatus('Sorry — this browser does not support speech synthesis. Try Chrome, Edge, Safari or Firefox.');
+  document.getElementById('voice').innerHTML = '<option>Speech synthesis not supported in this browser</option>';
+}
+updateStats();
+</script>
+</body>
+</html>
