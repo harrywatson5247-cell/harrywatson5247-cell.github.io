@@ -1,0 +1,138 @@
+# FindAnAI
+
+> FindAnAI is a directory of AI tools verified against their official websites - pricing, free plans and features checked and dated - with task guides, head-to-head comparisons, free in-browser utilities and honest guides to earning with AI.
+
+## Main pages
+- [FindAnAI - Find the Right AI Tool for Any Task](https://harrywatson5247-cell.github.io/): the homepage and search entry point.
+- [AI Tools Directory](https://harrywatson5247-cell.github.io/ai-tools/): every verified AI tool listing, with filters.
+- [Categories](https://harrywatson5247-cell.github.io/category/): browse the directory by category.
+- [Trending AI Radar](https://harrywatson5247-cell.github.io/trending/): recently listed and re-verified tools, ordered by recency from verified records.
+- [About FindAnAI](https://harrywatson5247-cell.github.io/about/): what this site is and how listings are verified.
+- [Editorial Policy](https://harrywatson5247-cell.github.io/editorial-policy/): how tools are checked, dated and corrected.
+
+## Categories
+- [AI Writing](https://harrywatson5247-cell.github.io/category/ai-writing/): AI Writing tools draft, rewrite, summarise and polish text - articles, emails, marketing copy, resumes and everyday documents.
+- [AI Image Generation](https://harrywatson5247-cell.github.io/category/ai-image-generation/): AI Image Generation tools create and edit pictures from text descriptions or uploaded photos - illustrations, product shots, headshots and design assets.
+- [AI Video Generation](https://harrywatson5247-cell.github.io/category/ai-video-generation/): AI Video Generation tools create video clips or full presenter-led videos from text, images or scripts, for Shorts, ads, explainers and social content.
+- [AI Audio](https://harrywatson5247-cell.github.io/category/ai-audio/): AI Audio tools work with sound: generating music, separating stems, producing sound effects and processing recordings.
+- [AI Voice](https://harrywatson5247-cell.github.io/category/ai-voice/): AI Voice tools turn text into spoken audio, clone voices, and dub speech into other languages for narration, videos and voice applications.
+- [AI Coding](https://harrywatson5247-cell.github.io/category/ai-coding/): AI Coding tools help write, complete, explain and debug code - inside an editor, in the terminal, or by building a whole app from a description.
+- [AI Productivity](https://harrywatson5247-cell.github.io/category/ai-productivity/): AI Productivity tools remove routine work - chatting with documents, taking meeting notes, organising information and drafting everyday content faster.
+- [AI Marketing](https://harrywatson5247-cell.github.io/category/ai-marketing/): AI Marketing tools create campaign content, ad creatives and copy, and help teams plan, test and measure marketing work.
+- [AI SEO](https://harrywatson5247-cell.github.io/category/ai-seo/): AI SEO tools research keywords, analyse competitors and backlinks, audit websites and optimise content so pages rank better in search results.
+- [AI Chatbots](https://harrywatson5247-cell.github.io/category/ai-chatbots/): AI Chatbots are conversational assistants you talk to in plain language - for questions, writing, coding help, ideas and everyday tasks.
+- [AI Design](https://harrywatson5247-cell.github.io/category/ai-design/): AI Design tools generate and edit visual designs - logos, brand kits, product photos, presentations and complete websites.
+- [AI Education](https://harrywatson5247-cell.github.io/category/ai-education/): AI Education tools help people learn and teach: tutoring, practice questions, homework explanations and language lessons.
+- [AI Business](https://harrywatson5247-cell.github.io/category/ai-business/): AI Business tools support running a company - documents, presentations, hiring materials, automation and customer-facing content.
+- [AI Research](https://harrywatson5247-cell.github.io/category/ai-research/): AI Research tools search the web or the scholarly literature and answer questions with sources, so findings can be checked rather than trusted blindly.
+- [AI Automation](https://harrywatson5247-cell.github.io/category/ai-automation/): AI Automation tools connect your apps and take over repetitive multi-step work - moving data, enriching leads and running workflows without manual effort.
+- [AI Data Analysis](https://harrywatson5247-cell.github.io/category/ai-data-analysis/): AI Data Analysis tools answer questions about spreadsheets and datasets in plain language, producing totals, trends and charts without manual formulas.
+- [AI Presentation](https://harrywatson5247-cell.github.io/category/ai-presentation/): AI Presentation tools turn an outline, document or prompt into a designed slide deck you can present or export.
+- [AI Transcription](https://harrywatson5247-cell.github.io/category/ai-transcription/): AI Transcription tools convert speech in audio and video into text - transcripts, subtitles, captions and meeting records.
+- [AI Translation](https://harrywatson5247-cell.github.io/category/ai-translation/): AI Translation tools translate text, documents, speech and video between languages while aiming to preserve meaning and formatting.
+- [AI Social Media](https://harrywatson5247-cell.github.io/category/ai-social-media/): AI Social Media tools create, schedule and analyse posts across social networks from one place.
+- [AI Game Creation](https://harrywatson5247-cell.github.io/category/ai-game-creation/): AI Game Creation tools turn ideas, sketches or prompts into playable games - generating the setup, code and assets so creators can focus on mechanics, pacing, art and feel, usually without writing code.
+- [AI Finance](https://harrywatson5247-cell.github.io/category/ai-finance/): AI Finance tools help you run your money: tracking expenses and subscriptions, planning a monthly budget, saving, paying off debt, filing taxes, sending invoices, monitoring your credit score and following investments and net worth - several with genuinely free plans.
+- [AI Job Search](https://harrywatson5247-cell.github.io/category/ai-job-search/): AI Job Search tools help you find and win work: remote job boards, AI resume builders and ATS checkers, application trackers and tools that tailor or even submit applications for you.
+- [Free AI Tools collection](https://harrywatson5247-cell.github.io/categories/free-ai-tools/): tools with a verified free plan or free tier, gathered from every category.
+
+## Task guides
+- [Browse by Task](https://harrywatson5247-cell.github.io/tasks/): task guides that match a job to the verified tools that do it.
+- [Remove a Background from an Image](https://harrywatson5247-cell.github.io/tasks/remove-background/)
+- [Upscale an Image](https://harrywatson5247-cell.github.io/tasks/upscale-image/)
+- [Chat with a PDF](https://harrywatson5247-cell.github.io/tasks/chat-with-pdf/)
+- [Summarize a PDF or Document](https://harrywatson5247-cell.github.io/tasks/summarize-documents/)
+- [Build a Resume](https://harrywatson5247-cell.github.io/tasks/build-a-resume/)
+- [Write a Cover Letter](https://harrywatson5247-cell.github.io/tasks/write-a-cover-letter/)
+- [Paraphrase & Rewrite Text](https://harrywatson5247-cell.github.io/tasks/paraphrase-text/)
+- [Generate Professional Headshots](https://harrywatson5247-cell.github.io/tasks/generate-headshots/)
+- [Make a Logo](https://harrywatson5247-cell.github.io/tasks/make-a-logo/)
+- [Transcribe Audio or Video](https://harrywatson5247-cell.github.io/tasks/transcribe-audio/)
+- [Add Subtitles & Captions to a Video](https://harrywatson5247-cell.github.io/tasks/add-subtitles/)
+- [Generate AI Videos](https://harrywatson5247-cell.github.io/tasks/generate-ai-video/)
+- [Convert Text to Speech](https://harrywatson5247-cell.github.io/tasks/text-to-speech/)
+- [Clone a Voice](https://harrywatson5247-cell.github.io/tasks/clone-a-voice/)
+- [Separate Vocals from Music](https://harrywatson5247-cell.github.io/tasks/separate-vocals/)
+- [Generate Music & Songs](https://harrywatson5247-cell.github.io/tasks/generate-music/)
+- [Take Meeting Notes Automatically](https://harrywatson5247-cell.github.io/tasks/take-meeting-notes/)
+- [Study Smarter & Get Homework Help](https://harrywatson5247-cell.github.io/tasks/study-and-homework/)
+- [Solve Math Problems Step by Step](https://harrywatson5247-cell.github.io/tasks/solve-math-problems/)
+- [Write Marketing & Ad Copy](https://harrywatson5247-cell.github.io/tasks/write-marketing-copy/)
+- [Schedule Social Media Posts](https://harrywatson5247-cell.github.io/tasks/schedule-social-media/)
+- [Create Presentations](https://harrywatson5247-cell.github.io/tasks/create-presentations/)
+- [Generate Images from Text](https://harrywatson5247-cell.github.io/tasks/generate-images/)
+- [Edit Photos with AI](https://harrywatson5247-cell.github.io/tasks/edit-photos/)
+- [Write Better Emails](https://harrywatson5247-cell.github.io/tasks/write-emails/)
+- [Translate Text & Documents](https://harrywatson5247-cell.github.io/tasks/translate-documents/)
+- [Analyze Data & Spreadsheets](https://harrywatson5247-cell.github.io/tasks/analyze-data/)
+- [Write & Debug Code](https://harrywatson5247-cell.github.io/tasks/generate-code/)
+- [Find & Read Research Papers](https://harrywatson5247-cell.github.io/tasks/find-research-papers/)
+- [Build a Website](https://harrywatson5247-cell.github.io/tasks/build-a-website/)
+- [Dub & Translate Videos into Other Languages](https://harrywatson5247-cell.github.io/tasks/dub-and-translate-videos/)
+- [Clip Long Videos into Shorts](https://harrywatson5247-cell.github.io/tasks/clip-long-videos/)
+- [Turn Photos into Videos](https://harrywatson5247-cell.github.io/tasks/turn-photos-into-videos/)
+- [Track Expenses](https://harrywatson5247-cell.github.io/tasks/track-expenses/)
+- [Plan a Monthly Budget](https://harrywatson5247-cell.github.io/tasks/plan-a-monthly-budget/)
+- [Save Money](https://harrywatson5247-cell.github.io/tasks/save-money/)
+- [Cancel Unwanted Subscriptions](https://harrywatson5247-cell.github.io/tasks/cancel-subscriptions/)
+- [Start Investing](https://harrywatson5247-cell.github.io/tasks/invest-for-beginners/)
+- [File Taxes Online](https://harrywatson5247-cell.github.io/tasks/file-taxes-online/)
+- [Create Invoices](https://harrywatson5247-cell.github.io/tasks/create-invoices/)
+- [Pay Off Debt](https://harrywatson5247-cell.github.io/tasks/pay-off-debt/)
+- [Track Your Net Worth](https://harrywatson5247-cell.github.io/tasks/track-net-worth/)
+- [Scan Receipts & Manage Expenses](https://harrywatson5247-cell.github.io/tasks/scan-receipts/)
+- [Check Your Credit Score](https://harrywatson5247-cell.github.io/tasks/check-credit-score/)
+- [Track a Crypto Portfolio](https://harrywatson5247-cell.github.io/tasks/track-crypto-portfolio/)
+- [Find Remote Jobs](https://harrywatson5247-cell.github.io/tasks/find-remote-jobs/)
+- [Apply for Jobs with AI](https://harrywatson5247-cell.github.io/tasks/apply-for-jobs-with-ai/)
+- [Work From Home](https://harrywatson5247-cell.github.io/tasks/work-from-home/)
+- [Start Freelancing](https://harrywatson5247-cell.github.io/tasks/start-freelancing/)
+- [Become a Virtual Assistant](https://harrywatson5247-cell.github.io/tasks/become-a-virtual-assistant/)
+- [Convert Documents To and From PDF](https://harrywatson5247-cell.github.io/tasks/convert-pdf-files/)
+- [Build a Game with AI](https://harrywatson5247-cell.github.io/tasks/build-a-game/)
+- [Dola AI Alternatives](https://harrywatson5247-cell.github.io/tasks/dola-ai-alternatives/)
+
+## Free utilities on FindAnAI
+- [Free AI Tools - utilities](https://harrywatson5247-cell.github.io/free-ai-tools/): free utilities that run on FindAnAI itself, in the browser.
+- [Add Page Numbers to PDF Free — In Your Browser](https://harrywatson5247-cell.github.io/free-ai-tools/add-page-numbers-pdf/)
+- [Add Watermark Free — Watermark Your Photos & PDFs](https://harrywatson5247-cell.github.io/free-ai-tools/add-watermark/)
+- [Free AI Image Prompt Generator](https://harrywatson5247-cell.github.io/free-ai-tools/ai-image-prompt-generator/)
+- [Smart AI Clipper — Find Every Viral Moment & Auto-Caption It](https://harrywatson5247-cell.github.io/free-ai-tools/ai-video-clipper/)
+- [Free Blog Title Generator](https://harrywatson5247-cell.github.io/free-ai-tools/blog-title-generator/)
+- [Free Monthly Budget Planner — Private, In Your Browser](https://harrywatson5247-cell.github.io/free-ai-tools/budget-planner/)
+- [Compress PDF Free — Reduce PDF File Size In Your Browser](https://harrywatson5247-cell.github.io/free-ai-tools/compress-pdf/)
+- [Date Format Converter — DD/MM/YYYY, MM/DD/YYYY, ISO & Written Dates](https://harrywatson5247-cell.github.io/free-ai-tools/date-format-converter/)
+- [Free Personal Expense Tracker — Private, In Your Browser](https://harrywatson5247-cell.github.io/free-ai-tools/expense-tracker/)
+- [Free Hashtag Generator for Shorts, Reels & TikTok](https://harrywatson5247-cell.github.io/free-ai-tools/hashtag-generator/)
+- [JPG to PDF Free — Turn Images Into One PDF In Your Browser](https://harrywatson5247-cell.github.io/free-ai-tools/jpg-to-pdf/)
+- [Merge PDF Files Free — Combine PDFs In Your Browser](https://harrywatson5247-cell.github.io/free-ai-tools/merge-pdf/)
+- [YouTube Monetization Risk Checker — Reused Content Guide](https://harrywatson5247-cell.github.io/free-ai-tools/monetization-risk-checker/)
+- [Free PDF Editor — Add Text, Signatures, Images & Marks In Your Browser](https://harrywatson5247-cell.github.io/free-ai-tools/pdf-editor/)
+- [PDF to JPG Free — Convert PDF Pages to Images In Your Browser](https://harrywatson5247-cell.github.io/free-ai-tools/pdf-to-jpg/)
+- [PDF to Word Free — Convert PDF to Editable DOCX In Your Browser](https://harrywatson5247-cell.github.io/free-ai-tools/pdf-to-word/)
+- [Free Resume Builder](https://harrywatson5247-cell.github.io/free-ai-tools/resume-builder/)
+- [Rotate PDF Free — Turn Pages 90, 180 or 270 Degrees](https://harrywatson5247-cell.github.io/free-ai-tools/rotate-pdf/)
+- [Split PDF Free — Extract Pages or Split Into Separate PDFs](https://harrywatson5247-cell.github.io/free-ai-tools/split-pdf/)
+- [Free Text to Speech Reader](https://harrywatson5247-cell.github.io/free-ai-tools/text-to-speech/)
+- [Photo to Video Studio — Free Slideshow Video Maker, No Watermark](https://harrywatson5247-cell.github.io/free-ai-tools/video-studio/)
+- [Free Word Counter & Case Converter](https://harrywatson5247-cell.github.io/free-ai-tools/word-counter/)
+- [Word to PDF Free — Convert DOCX to PDF In Your Browser](https://harrywatson5247-cell.github.io/free-ai-tools/word-to-pdf/)
+- [Free YouTube Description Generator](https://harrywatson5247-cell.github.io/free-ai-tools/youtube-description-generator/)
+- [Free YouTube Tag Generator](https://harrywatson5247-cell.github.io/free-ai-tools/youtube-tag-generator/)
+
+## Earn with AI
+- [Earn with AI](https://harrywatson5247-cell.github.io/earn-with-ai/): honest, practical guides to earning with AI - no hype, no income promises.
+- [Freelancing AI services](https://harrywatson5247-cell.github.io/earn-with-ai/freelancing-ai-services/): Sell video, writing and design services on Fiverr and Upwork — the fastest-start route.
+- [Faceless YouTube channels](https://harrywatson5247-cell.github.io/earn-with-ai/faceless-youtube/): Build a channel that never shows your face — the slow, patient route, honestly explained.
+- [Digital products](https://harrywatson5247-cell.github.io/earn-with-ai/digital-products/): Make once, sell repeatedly: printables, templates and prompts on Etsy and Gumroad.
+- [Services for local businesses](https://harrywatson5247-cell.github.io/earn-with-ai/local-business-services/): Chatbots, content and ads for real businesses near you, on a retainer-friendly model.
+- [Print-on-demand](https://harrywatson5247-cell.github.io/earn-with-ai/print-on-demand/): AI designs on shirts and posters, sold with no inventory and no upfront stock.
+- [AI writing services](https://harrywatson5247-cell.github.io/earn-with-ai/ai-writing-services/): Blog posts, newsletters and resumes, written with AI help and a human finish.
+
+## Comparisons
+- [Compare AI Tools](https://harrywatson5247-cell.github.io/compare/): head-to-head comparisons built from the directory records.
+- [Midjourney vs DALL-E / ChatGPT Images](https://harrywatson5247-cell.github.io/compare/midjourney-vs-dall-e/): Midjourney vs DALL-E (ChatGPT Images) compared from their directory records: pricing, free access, editing workflow and platforms - with a clear verdict for creators.
+- [Runway vs Kling AI](https://harrywatson5247-cell.github.io/compare/runway-vs-kling/): Runway vs Kling AI compared from their directory records: free plans, character consistency, editing tools and platforms - with a clear verdict for video creators.
+- [ElevenLabs vs Murf](https://harrywatson5247-cell.github.io/compare/elevenlabs-vs-murf/): ElevenLabs vs Murf compared from their directory records: free allowances, voice control, cloning, extra features and platforms - with a clear verdict for voiceover work.
+- [Notion AI vs ChatGPT](https://harrywatson5247-cell.github.io/compare/notion-ai-vs-chatgpt/): Notion AI vs ChatGPT compared from their directory records: where each lives, free access, features and platforms - with a clear verdict for individuals and teams.
+- [Cursor vs GitHub Copilot](https://harrywatson5247-cell.github.io/compare/cursor-vs-github-copilot/): Cursor vs GitHub Copilot compared from their directory records: free plans, agent features, platforms and workflow fit - with a clear verdict for developers.
