@@ -168,6 +168,9 @@ function run(){
   res.innerHTML=html;
 }
 document.getElementById('matchBtn').addEventListener('click',run);
+// Prefill from the homepage discovery box ("What do you want to create
+// today?" submits here with ?q=...): fill the box and run the match once.
+try{var q0=new URLSearchParams(location.search).get('q');if(q0){document.getElementById('jobBox').value=q0;run();}}catch(e){}
 document.getElementById('jobBox').addEventListener('keydown',function(e){if(e.key==='Enter'&&(e.ctrlKey||e.metaKey))run()});
 document.getElementById('clearBtn').addEventListener('click',function(){
   document.getElementById('jobBox').value='';catSel.value='';document.getElementById('freeChk').checked=false;
