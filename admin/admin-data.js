@@ -41,10 +41,6 @@ window.ADMIN_DATA = {
       "modified": "2026-12-06"
     },
     {
-      "file": "2026-12-06-proposed-harapro-handshake.md",
-      "modified": "2026-12-06"
-    },
-    {
       "file": "2026-12-07-ideogram-free-credits-ending.md",
       "modified": "2026-12-07"
     },
