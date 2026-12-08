@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Match Assistant — Describe Your Job, Get Matched AI Tools | FindAnAI</title>
+<meta name="description" content="Type the job you need done in your own words and the FindAnAI AI Match Assistant matches it against our verified directory records — task keywords, categories and free-plan status — and shows up to six matched tools plus the matching task guide. Free, in your browser, no sign-up.">
+<link rel="canonical" href="https://harrywatson5247-cell.github.io/free-ai-tools/ai-match-assistant/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FindAnAI">
+<meta property="og:title" content="AI Match Assistant — Describe Your Job, Get Matched AI Tools | FindAnAI">
+<meta property="og:description" content="Describe your job in your own words and get matched to verified AI tools from the FindAnAI directory — with pricing and free-plan labels from the records. Free, in your browser.">
+<meta property="og:url" content="https://harrywatson5247-cell.github.io/free-ai-tools/ai-match-assistant/">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="AI Match Assistant — Describe Your Job, Get Matched AI Tools | FindAnAI"><meta name="twitter:description" content="Describe your job in your own words and get matched to verified AI tools from the FindAnAI directory — with pricing and free-plan labels from the records. Free, in your browser.">
+<link rel="stylesheet" href="/assets/hub.css">
+<meta name="google-adsense-account" content="ca-pub-1504044373211571">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1504044373211571" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How does the AI Match Assistant choose tools?", "acceptedAnswer": {"@type": "Answer", "text": "It compares the words in your description against FindAnAI's verified directory records: the task keywords and task-guide titles attached to each tool, the tool's categories, and its recorded description. Tools whose records match more of your words rank higher, and when your words match one of our task guides, that guide is shown first with the tools verified for that job. It is a keyword matcher over our own checked listings — not an AI API and not a chatbot."}}, {"@type": "Question", "name": "Are the matched tools really verified?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — the assistant can only return tools that are already listed in the FindAnAI directory, and every listing was checked against the tool's official website, including its pricing type and free-plan status. The date each listing was last checked is on the tool's own page and on the Verified Tool Tracker."}}, {"@type": "Question", "name": "What does the 'must be free' filter check?", "acceptedAnswer": {"@type": "Answer", "text": "It keeps only tools whose directory record shows a genuinely free plan or free tier, using the same strict rule as our Free AI Tools collection: listings that record 'no free plan', and listings whose free plan could not be confirmed on the official website, are excluded. A free trial alone does not count."}}, {"@type": "Question", "name": "What happens if nothing matches my job?", "acceptedAnswer": {"@type": "Answer", "text": "You are never left with an empty page: the assistant shows the closest task guides from the directory instead — the jobs nearest to your words — each collecting the verified tools for that job. You can also browse all task guides or the full directory."}}, {"@type": "Question", "name": "Is anything I type sent anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. Matching runs entirely in your browser against the directory data file this site already loads; what you type is not uploaded, stored or shared, and there is no account or sign-up."}}]}</script>
+<style>
+.ma-form label{display:block;margin:12px 0 5px}
+.ma-form textarea{width:100%;box-sizing:border-box;min-height:96px}
+.ma-form select{max-width:100%}
+.ma-filters{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-end;margin:4px 0 6px}
+.ma-filters .ma-fcheck{margin:0 0 9px}
+.ma-actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.ma-task{border:1px solid rgba(52,211,153,.55);background:rgba(52,211,153,.07);border-radius:12px;padding:13px 16px;margin:14px 0}
+.ma-task p{margin:4px 0}
+input[type=text],textarea,select{background:var(--card);color:inherit;border:1px solid var(--line);border-radius:9px;padding:8px 10px;font:inherit}
+</style>
+</head>
+<body>
+<header class="site"><a class="brand" href="/"><img src="/logo.svg" alt="FindAnAI logo">Find<span>An</span>AI</a>
+<nav class="main"><a href="/">Home</a><a href="/ai-tools/">AI Tools</a><a href="/category/">Categories</a><a href="/free-ai-tools/">Free AI Tools</a><a href="/compare/">Compare AI</a><a href="/guides/">AI Guides</a><a href="/find-ai-tool/">Find a Tool</a><a href="/submit-a-tool/">Submit a Tool</a><a href="/about/">About</a></nav></header>
+<div class="wrap">
+<div class="crumbs"><a href="/">Home</a> › <a href="/free-ai-tools/">Free AI Tools</a> › AI Match Assistant</div>
+<h1>AI Match Assistant</h1>
+<p>Describe the job you need done — in your own words, the way you would say it to a friend — and this assistant matches it against the <a href="/ai-tools/">FindAnAI directory</a>. Matches come only from FindAnAI's verified records: the task keywords, categories and descriptions we checked against each tool's official website. It is a smart matcher over those listings, not an AI API, and we label it that way. Everything runs in your browser; nothing you type is sent anywhere, and there is no sign-up.</p>
+
+<div class="ma-form">
+<label for="jobBox"><strong>Your job or task</strong> — a sentence or two is plenty</label>
+<textarea id="jobBox" placeholder="e.g. I record long podcast episodes and want to turn them into short clips for YouTube Shorts"></textarea>
+<div class="ma-filters">
+<div>
+<label for="catSel"><strong>Category</strong> (optional)</label>
+<select id="catSel"><option value="">Any category</option></select>
+</div>
+<label class="ma-fcheck"><input type="checkbox" id="freeChk"> <strong>Must have a free plan</strong> — only tools whose record shows a verified free plan or tier</label>
+</div>
+<div class="ma-actions">
+<button class="btn" id="matchBtn" type="button">Match my tools</button>
+<button class="btn ghost" id="clearBtn" type="button">Clear</button>
+</div>
+<p class="small" id="formMsg"></p>
+</div>
+
+<div id="results"></div>
+
+<h2>How matching works</h2>
+<ul>
+<li><strong>Your words vs. our records.</strong> The assistant scores every listed tool by how many of your words appear in its recorded task keywords, its task-guide titles, its categories and its directory description.</li>
+<li><strong>Task guides first.</strong> When your description matches one of our <a href="/tasks/">task guides</a>, that guide is shown above the results — it collects exactly the tools verified for that job, with pricing and free-plan detail.</li>
+<li><strong>Honest labels.</strong> The pricing badge on every result is copied from the tool's directory record — including whether a free plan was verified on the official website. FindAnAI publishes no ratings or scores, here or anywhere else.</li>
+<li><strong>Never an empty page.</strong> If nothing scores a match, you get the closest task guides instead, so you always land next to a set of verified tools.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>How does the AI Match Assistant choose tools?</h3>
+<p>It compares the words in your description against FindAnAI's verified directory records: the task keywords and task-guide titles attached to each tool, the tool's categories, and its recorded description. Tools whose records match more of your words rank higher, and when your words match one of our task guides, that guide is shown first with the tools verified for that job. It is a keyword matcher over our own checked listings — not an AI API and not a chatbot.</p>
+<h3>Are the matched tools really verified?</h3>
+<p>Yes — the assistant can only return tools that are already listed in the FindAnAI directory, and every listing was checked against the tool's official website, including its pricing type and free-plan status. The date each listing was last checked is on the tool's own page and on the <a href="/verified-tracker/">Verified Tool Tracker</a>.</p>
+<h3>What does the "must be free" filter check?</h3>
+<p>It keeps only tools whose directory record shows a genuinely free plan or free tier, using the same strict rule as our <a href="/categories/free-ai-tools/">Free AI Tools collection</a>: listings that record "no free plan", and listings whose free plan could not be confirmed on the official website, are excluded. A free trial alone does not count.</p>
+<h3>What happens if nothing matches my job?</h3>
+<p>You are never left with an empty page: the assistant shows the closest task guides from the directory instead — the jobs nearest to your words — each collecting the verified tools for that job. You can also browse <a href="/tasks/">all task guides</a> or the <a href="/ai-tools/">full directory</a>.</p>
+<h3>Is anything I type sent anywhere?</h3>
+<p>No. Matching runs entirely in your browser against the directory data file this site already loads; what you type is not uploaded, stored or shared, and there is no account or sign-up.</p>
+</div>
+<footer class="site"><p>FindAnAI — Find the Right AI Tool for Any Task.</p>
+<p><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms/">Terms of Service</a><a href="/disclaimer/">Disclaimer</a><a href="/editorial-policy/">Editorial Policy</a><a href="/cookie-policy/">Cookie Policy</a><a href="/submit-a-tool/">Submit a Tool</a><a href="/earn-with-ai/">Earn with AI</a><a href="/verified-tracker/">Verified Tool Tracker</a></p>
+<p>&copy; 2026 FindAnAI. Tool information is checked against official sources; always confirm pricing on the tool's own website.</p></footer>
+<script src="/tools-data.js"></script>
+<script>
+(function(){
+var STOP={the:1,a:1,an:1,and:1,or:1,of:1,to:1,for:1,with:1,that:1,this:1,from:1,into:1,onto:1,my:1,me:1,i:1,we:1,our:1,you:1,your:1,it:1,its:1,is:1,are:1,be:1,can:1,could:1,want:1,need:1,needs:1,help:1,helps:1,make:1,makes:1,making:1,create:1,creating:1,use:1,using:1,used:1,tool:1,tools:1,app:1,apps:1,ai:1,please:1,have:1,has:1,get:1,gets:1,do:1,does:1,doing:1,done:1,am:1,im:1,ive:1,so:1,as:1,at:1,on:1,in:1,by:1,per:1,via:1,when:1,what:1,which:1,who:1,how:1,all:1,any:1,each:1,more:1,most:1,very:1,really:1,just:1,than:1,then:1,them:1,they:1,was:1,were:1,will:1,would:1,should:1,about:1,over:1,under:1,out:1,up:1,down:1,one:1,two:1,first:1,way:1,ways:1,work:1,works:1,working:1,job:1,jobs:1,task:1,tasks:1,thing:1,things:1,stuff:1,lot:1,lots:1,bit:1,like:1,able:1,also:1,keep:1,keeps:1,turn:1,turns:1,give:1,gives:1,take:1,takes:1,let:1,lets:1,put:1,puts:1,set:1,sets:1,try:1,tries:1,find:1,finds:1,show:1,shows:1,good:1,best:1,better:1,new:1,own:1,day:1,daily:1,week:1,weekly:1,month:1,monthly:1,year:1,time:1,times:1,long:1,short:1,quick:1,quickly:1,easy:1,easily:1,simple:1,automatic:1,automatically:1,online:1,website:1,web:1,site:1};
+function esc(s){var d=document.createElement('div');d.textContent=String(s==null?'':s);return d.innerHTML}
+function words(text){var out=[],seen={};(String(text||'').toLowerCase().split(/[^a-z0-9]+/)).forEach(function(w){if(w.length>=3&&!STOP[w]&&!seen[w]){seen[w]=1;out.push(w)}});return out}
+function hasFree(t){var fp=t.free_plan||'';if(fp.indexOf('No free')===0||fp.indexOf('could not be confirmed')>=0)return false;return /free (plan|tier)|free for/i.test(fp)}
+function catName(slug){var m=(window.FINDANAI_CATEGORIES||[]).find(function(x){return x[0]===slug});return m?m[1]:slug}
+function tlogo(t){var img=t.logo?'<img src="'+t.logo+'" alt="" loading="lazy" onerror="this.remove()">':'';return '<span class="tlogo"><span class="tletter">'+esc(t.name.charAt(0))+'</span>'+img+'</span>'}
+function toolCard(t){
+  var cats=t.categories.map(catName).join(' · ');
+  return '<div class="card"><div class="chead">'+tlogo(t)+'<h3><a href="/ai-tools/'+t.slug+'/">'+esc(t.name)+'</a></h3></div>'
+    +'<p>'+esc(t.short_description)+'</p>'
+    +'<p><span class="badge">'+esc(t.pricing_type)+'</span>'+(hasFree(t)?' <span class="badge blue">free plan verified</span>':'')+' <span class="badge blue">'+esc(cats)+'</span></p>'
+    +'<p><a href="/ai-tools/'+t.slug+'/">View details</a> · <a href="'+esc(t.official_url)+'" target="_blank" rel="noopener">Visit website</a></p></div>';
+}
+function taskCard(k,sub){
+  return '<div class="card"><h3><a href="/tasks/'+k.slug+'/">'+esc(k.title)+'</a></h3><p>'+esc(sub||'The verified tools for this job, with pricing types and free plans.')+'</p><p><a href="/tasks/'+k.slug+'/">Open the task guide</a></p></div>';
+}
+var catSel=document.getElementById('catSel');
+(window.FINDANAI_CATEGORIES||[]).forEach(function(c){var o=document.createElement('option');o.value=c[0];o.textContent=c[1];catSel.appendChild(o)});
+function scoreTask(k,raw,qwords){
+  var score=0,titleLow=k.title.toLowerCase();
+  (k.keywords||[]).forEach(function(kw){var w=String(kw).toLowerCase();if(w.length>=3&&raw.indexOf(w)>=0)score+=10});
+  qwords.forEach(function(w){
+    if(titleLow.split(/[^a-z0-9]+/).indexOf(w)>=0)score+=3;
+    (k.keywords||[]).forEach(function(kw){if(String(kw).toLowerCase().split(/[^a-z0-9]+/).indexOf(w)>=0)score+=2});
+  });
+  return score;
+}
+function scoreTool(t,raw,qwords){
+  var score=0;
+  if(raw.indexOf(t.name.toLowerCase())>=0)score+=8;
+  (t.keywords||[]).forEach(function(kw){var w=String(kw).toLowerCase();if(w.length>=3&&raw.indexOf(w)>=0)score+=6});
+  var descLow=(t.short_description||'').toLowerCase(),whoLow=(t.who||'').toLowerCase();
+  var kwWords={};(t.keywords||[]).forEach(function(kw){String(kw).toLowerCase().split(/[^a-z0-9]+/).forEach(function(w){kwWords[w]=1})});
+  var catWords={};t.categories.forEach(function(c){catName(c).toLowerCase().split(/[^a-z0-9]+/).forEach(function(w){catWords[w]=1});c.split('-').forEach(function(w){catWords[w]=1})});
+  qwords.forEach(function(w){
+    if(kwWords[w])score+=2;
+    if(catWords[w])score+=3;
+    if(descLow.split(/[^a-z0-9]+/).indexOf(w)>=0)score+=1;
+    else if(whoLow.split(/[^a-z0-9]+/).indexOf(w)>=0)score+=1;
+  });
+  return score;
+}
+function run(){
+  var msg=document.getElementById('formMsg'),res=document.getElementById('results');
+  var raw=document.getElementById('jobBox').value.trim().toLowerCase();
+  var cat=catSel.value,freeOnly=document.getElementById('freeChk').checked;
+  msg.textContent='';
+  if(raw.replace(/[^a-z0-9]+/g,' ').trim().length<3){msg.textContent='Type a few words about your job first — one short sentence is enough.';res.innerHTML='';return}
+  if(!window.FINDANAI_TOOLS||!window.FINDANAI_TASKS){msg.textContent='The directory data has not loaded yet — check your connection and try again.';return}
+  var qwords=words(raw);
+  // Tasks: score all guides; a strong task match leads the results.
+  var tasks=FINDANAI_TASKS.map(function(k){return {k:k,s:scoreTask(k,raw,qwords)}}).sort(function(a,b){return b.s-a.s||a.k.title.localeCompare(b.k.title)});
+  var bestTask=tasks.length&&tasks[0].s>=6?tasks[0]:null;
+  // Tools: score, then apply the visitor's filters.
+  var tools=FINDANAI_TOOLS.map(function(t){return {t:t,s:scoreTool(t,raw,qwords)}});
+  if(bestTask&&(bestTask.k.tools||[]).length){
+    var inTask={};bestTask.k.tools.forEach(function(s){inTask[s]=1});
+    tools.forEach(function(x){if(inTask[x.t.slug])x.s+=Math.round(bestTask.s/2)+4});
+  }
+  tools=tools.filter(function(x){return x.s>0});
+  if(cat)tools=tools.filter(function(x){return x.t.categories.indexOf(cat)>=0});
+  if(freeOnly)tools=tools.filter(function(x){return hasFree(x.t)});
+  tools.sort(function(a,b){return b.s-a.s||(b.t.featured-a.t.featured)||a.t.name.localeCompare(b.t.name)});
+  var top=tools.slice(0,6);
+  var html='';
+  if(bestTask){
+    html+='<div class="ma-task"><p><strong>Closest task guide:</strong> <a href="/tasks/'+bestTask.k.slug+'/">'+esc(bestTask.k.title)+'</a></p>'
+      +'<p class="small">Your words match this guide — it collects the verified tools for that exact job, with pricing and free-plan detail.</p></div>';
+  }
+  if(top.length){
+    html+='<h2>Your matched tools</h2><div class="grid">'+top.map(function(x){return toolCard(x.t)}).join('')+'</div>'
+      +'<p class="small">Matched from FindAnAI\'s verified directory records — the pricing label on each card is copied from its listing. Open a tool\'s page for its features, free-plan detail and the date it was last verified.</p>';
+  }else{
+    var near=tasks.filter(function(x){return x.s>0}).slice(0,3);
+    var fromNear=near.length>0;
+    var showTasks=fromNear?near.map(function(x){return x.k}):FINDANAI_TASKS.slice(0,6);
+    html+='<h2>No direct match — closest task guides</h2>'
+      +'<p>No listed tool\'s record matches those words'+(cat||freeOnly?' under the filters you picked':'')+'. '
+      +(fromNear?'These are the closest jobs in the directory':'Here are popular jobs from the directory to start from')
+      +' — each guide collects the verified tools for that job:</p>'
+      +'<div class="grid">'+showTasks.map(function(k){return taskCard(k)}).join('')+'</div>'
+      +'<p class="small">You can also browse <a href="/tasks/">all task guides</a>, the <a href="/category/">categories</a>, or the <a href="/ai-tools/">full directory</a>.</p>';
+  }
+  res.innerHTML=html;
+}
+document.getElementById('matchBtn').addEventListener('click',run);
+document.getElementById('jobBox').addEventListener('keydown',function(e){if(e.key==='Enter'&&(e.ctrlKey||e.metaKey))run()});
+document.getElementById('clearBtn').addEventListener('click',function(){
+  document.getElementById('jobBox').value='';catSel.value='';document.getElementById('freeChk').checked=false;
+  document.getElementById('results').innerHTML='';document.getElementById('formMsg').textContent='';
+});
+})();
+</script>
+</body>
+</html>

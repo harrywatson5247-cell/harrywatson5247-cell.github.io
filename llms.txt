@@ -7,6 +7,7 @@
 - [AI Tools Directory](https://harrywatson5247-cell.github.io/ai-tools/): every verified AI tool listing, with filters.
 - [Categories](https://harrywatson5247-cell.github.io/category/): browse the directory by category.
 - [Trending AI Radar](https://harrywatson5247-cell.github.io/trending/): recently listed and re-verified tools, ordered by recency from verified records.
+- [Verified Tool Tracker](https://harrywatson5247-cell.github.io/verified-tracker/): every listed tool with its pricing status and the date it was last verified against its official website.
 - [About FindAnAI](https://harrywatson5247-cell.github.io/about/): what this site is and how listings are verified.
 - [Editorial Policy](https://harrywatson5247-cell.github.io/editorial-policy/): how tools are checked, dated and corrected.
 
@@ -97,6 +98,7 @@
 - [Add Page Numbers to PDF Free — In Your Browser](https://harrywatson5247-cell.github.io/free-ai-tools/add-page-numbers-pdf/)
 - [Add Watermark Free — Watermark Your Photos & PDFs](https://harrywatson5247-cell.github.io/free-ai-tools/add-watermark/)
 - [Free AI Image Prompt Generator](https://harrywatson5247-cell.github.io/free-ai-tools/ai-image-prompt-generator/)
+- [AI Match Assistant — Describe Your Job, Get Matched AI Tools](https://harrywatson5247-cell.github.io/free-ai-tools/ai-match-assistant/)
 - [Smart AI Clipper — Find Every Viral Moment & Auto-Caption It](https://harrywatson5247-cell.github.io/free-ai-tools/ai-video-clipper/)
 - [Free Blog Title Generator](https://harrywatson5247-cell.github.io/free-ai-tools/blog-title-generator/)
 - [Free Monthly Budget Planner — Private, In Your Browser](https://harrywatson5247-cell.github.io/free-ai-tools/budget-planner/)
