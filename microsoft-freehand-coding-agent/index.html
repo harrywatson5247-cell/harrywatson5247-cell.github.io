@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Microsoft FreeHand: The Coding Agent That Leaves Every Decision to the Model | FindAnAI</title><meta name="description" content="Microsoft Research open-sourced FreeHand, a coding agent that hands every decision to the model: one bash tool, its own memory, a cost meter. What it is, what the authors claim, and the warning to read first.">
+<link rel="canonical" href="https://harrywatson5247-cell.github.io/microsoft-freehand-coding-agent/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website"><meta property="og:site_name" content="FindAnAI">
+<meta property="og:title" content="Microsoft FreeHand: The Coding Agent That Leaves Every Decision to the Model | FindAnAI"><meta property="og:description" content="Microsoft Research open-sourced FreeHand, a coding agent that hands every decision to the model: one bash tool, its own memory, a cost meter. What it is, what the authors claim, and the warning to read first."><meta property="og:url" content="https://harrywatson5247-cell.github.io/microsoft-freehand-coding-agent/">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="Microsoft FreeHand: The Coding Agent That Leaves Every Decision to the Model | FindAnAI"><meta name="twitter:description" content="Microsoft Research open-sourced FreeHand, a coding agent that hands every decision to the model: one bash tool, its own memory, a cost meter. What it is, what the authors claim, and the warning to read first.">
+<link rel="stylesheet" href="/assets/hub.css">
+<meta name="google-adsense-account" content="ca-pub-1504044373211571">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1504044373211571" crossorigin="anonymous"></script>
+</head><body>
+<header class="site"><a class="brand" href="/"><img src="/logo.svg" alt="FindAnAI logo">Find<span>An</span>AI</a>
+<nav class="main"><a href="/">Home</a><a href="/ai-tools/">AI Tools</a><a href="/category/">Categories</a><a href="/free-ai-tools/">Free AI Tools</a><a href="/compare/">Compare AI</a><a href="/guides/">AI Guides</a><a href="/find-ai-tool/">Find a Tool</a><a href="/submit-a-tool/">Submit a Tool</a><a href="/about/">About</a></nav></header>
+<div class="wrap">
+<div class="crumbs"><a href="/">Home</a> › <a href="/guides/">AI Guides</a> › Microsoft FreeHand</div>
+<h1>Microsoft FreeHand: The Coding Agent That Leaves Every Decision to the Model</h1>
+<p class="small">Published 8 December 2026 · FindAnAI</p>
+<p>In December 2026, Microsoft Research open-sourced FreeHand, a coding agent harness built on one deliberately extreme idea: give a frontier AI model a shell, its own memory and a cost meter — and let it decide everything else.</p>
+<p>Most coding agents surround the model with guardrails: long system prompts that prescribe how to approach a task, twenty or more pre-designed tools, fixed timeouts, and automatic compaction of the conversation at a set threshold. FreeHand strips all of that away. The model gets a runtime description of about 200 words, exactly one tool (`bash`), and control over its own context — it edits its own history, sets each command&#x27;s timeout, and after every turn sees a meter showing context size, tokens, cost and elapsed time.</p>
+<p>The reasoning, in the paper&#x27;s own terms, is the &quot;bitter lesson&quot;: knowledge built into a system helps at first and is eventually outgrown by general methods. For weaker models the presets are a crutch; for frontier models, the authors argue, they become a cage.</p>
+<h3>What the authors claim it does better</h3>
+<p>FreeHand&#x27;s README publishes a benchmark table across five suites — Terminal-Bench 4, Terminal-Bench Science, Agents&#x27; Last Exam, OSWorld 2.1 and AutomationBench — run with three model families (GPT-6-astra, Claude Opus 5.5 and Gemini 4 Carbon). The authors report that, across all 11 settings, FreeHand had the highest score and the lowest cost per task, and was fastest on average; against the model providers&#x27; own harnesses (Codex, Claude Code, Gemini CLI) it scored 5.1 points higher at 49% lower cost. These are the authors&#x27; own results from a preprint paper — treat them as a claim to check, not as an independent verdict.</p>
+<p>The same README is honest about the limit: with lower-tier models the order reverses. On Terminal-Bench 4, the first-party harnesses scored higher with GPT-6 Sol, Claude Sonnet 5.5 and DeepSeek V4.1 Flash. FreeHand is built for frontier models; with a smaller model, that model&#x27;s first-party harness may serve you better.</p>
+<h3>How you run it</h3>
+<p>FreeHand is free and open source under the MIT licence (6,305 GitHub stars at the time of writing). It installs on macOS and Linux with a one-line script, or from PyPI (`pip install freehand-ai`); Windows works through WSL2, with native support listed as coming soon. There is a terminal interface, a web interface (`freehand web`) and a beta desktop app. You sign in with a ChatGPT Plus or Pro plan, or with your own API key (OpenAI, Anthropic, GitHub Copilot experimental, Amazon Bedrock, Azure OpenAI, Google Vertex AI, or any OpenAI-compatible API).</p>
+<p>That last point matters for the price: the harness itself costs nothing, but the model it drives does not. You pay OpenAI, Anthropic or whoever supplies the model — through a subscription or API usage — exactly as you would with any other coding agent.</p>
+<h3>The warning to read before you try it</h3>
+<p>FreeHand is alpha, and it has no sandbox. The model&#x27;s commands run with your permissions and nothing asks first — no approval prompt, no container around it. The README says so plainly: use a container or virtual machine for code you do not trust, and read the security model first. Repository content is treated as untrusted input. There is no telemetry; FreeHand talks only to the model service and the MCP servers you configure.</p>
+<h3>Who it is for</h3>
+<p>FreeHand is a research tool for developers who already run frontier models and want to see what happens when the harness gets out of the way. It is not a beginner-friendly coding assistant, and it is not a free way to get frontier models — the models still need a paid plan or API key. If you want a guided coding assistant with guardrails, the established tools in our AI Coding category are the safer starting point; if you want to experiment with the minimal-harness idea, FreeHand is the one to watch.</p>
+<p>FreeHand is not yet listed in the FindAnAI directory — it is queued for verification and listing. Its project page is microsoft.github.io/FreeHand and its code is at github.com/microsoft/FreeHand.</p>
+<h2>The tools in this story</h2>
+<ul><li><a href="/category/ai-coding/">AI Coding — the verified coding tools in the directory</a></li><li><a href="/ai-tools/claude/">Claude — features, pricing and free plan</a></li></ul>
+</div>
+<footer class="site"><p>FindAnAI — Find the Right AI Tool for Any Task.</p>
+<p><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms/">Terms of Service</a><a href="/disclaimer/">Disclaimer</a><a href="/editorial-policy/">Editorial Policy</a><a href="/cookie-policy/">Cookie Policy</a><a href="/submit-a-tool/">Submit a Tool</a><a href="/earn-with-ai/">Earn with AI</a><a href="/verified-tracker/">Verified Tool Tracker</a></p>
+<p>&copy; 2026 FindAnAI. Tool information is checked against official sources; always confirm pricing on the tool's own website.</p></footer>
+<script src="/assets/fav.js"></script>
+</body></html>
