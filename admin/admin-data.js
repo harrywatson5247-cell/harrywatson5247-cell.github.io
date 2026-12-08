@@ -12,11 +12,11 @@ window.ADMIN_DATA = {
   },
   "tools_last_verified": "2026-12-08",
   "tools_added": "2026-12-08",
-  "free_utilities": 29,
+  "free_utilities": 30,
   "guides": 39,
-  "comparisons": 10,
-  "total_pages": 311,
-  "sitemap_urls": 310,
+  "comparisons": 12,
+  "total_pages": 313,
+  "sitemap_urls": 312,
   "adsense_status": "Getting ready \u2014 review requested 29 Nov 2026",
   "publisher_id": "ca-pub-1504044373211571",
   "site_url": "https://harrywatson5247-cell.github.io/",
@@ -58,6 +58,14 @@ window.ADMIN_DATA = {
     },
     {
       "file": "2026-12-08-microsoft-freehand.md",
+      "modified": "2026-12-08"
+    },
+    {
+      "file": "2026-12-08-proposed-nuance-emma.md",
+      "modified": "2026-12-08"
+    },
+    {
+      "file": "2026-12-08-proposed-pangram.md",
       "modified": "2026-12-08"
     },
     {
