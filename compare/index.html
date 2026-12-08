@@ -15,6 +15,25 @@
 <div class="wrap">
 <h1>Compare AI Tools</h1>
 <p>Head-to-head comparisons researched from each maker's own documentation and pricing pages — job by job, with a clear verdict and honest alternatives. No invented scores.</p>
+<h2>Build your own comparison</h2>
+<p>Pick any two or three tools from the directory and see them side by side. The table is built live from the same verified records as the tool pages — what each tool does, its categories, its pricing type and free-plan status, its platforms, its official website and the date its listing was last verified. No ratings, no invented feature rows: if a fact is not in a tool's verified record, it does not appear here.</p>
+<style>
+.cmp-form{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end;margin:12px 0}
+.cmp-form label{display:block;margin:0 0 5px}
+.cmp-form select{max-width:260px;background:var(--card);color:inherit;border:1px solid var(--line);border-radius:9px;padding:8px 10px;font:inherit}
+.cmp-wrap{overflow-x:auto;margin:14px 0}
+.cmp-wrap table{min-width:560px}
+</style>
+<div class="cmp-form">
+<div><label for="cmpA"><strong>Tool 1</strong></label><select id="cmpA"><option value="">Choose a tool…</option></select></div>
+<div><label for="cmpB"><strong>Tool 2</strong></label><select id="cmpB"><option value="">Choose a tool…</option></select></div>
+<div><label for="cmpC"><strong>Tool 3</strong> (optional)</label><select id="cmpC"><option value="">None</option></select></div>
+<button class="btn" id="cmpGo" type="button">Compare</button>
+</div>
+<p class="small" id="cmpMsg"></p>
+<div id="cmpOut"></div>
+<h2>Researched comparisons</h2>
+<p>Prefer a written verdict? These comparisons weigh two tools job by job — the five record-based ones (Midjourney vs DALL-E, Runway vs Kling, ElevenLabs vs Murf, Notion AI vs ChatGPT, Cursor vs GitHub Copilot) are generated from the same directory records as the builder above:</p>
 <div class="grid"><div class="card"><h3><a href="/chatgpt-vs-gemini/">ChatGPT vs Gemini</a></h3><p>Compared job by job for creators: scripts, images, video, research and free tiers.</p></div>
 <div class="card"><h3><a href="/runway-vs-kling-vs-pika-shorts/">Runway vs Kling vs Pika</a></h3><p>Hands-on test of the three big AI video generators for Shorts.</p></div>
 <div class="card"><h3><a href="/kling-vs-veo-vs-seedance/">Kling vs Veo vs Seedance</a></h3><p>Which AI video generator should creators use? Models compared.</p></div>
@@ -29,5 +48,43 @@
 <footer class="site"><p>FindAnAI — Find the Right AI Tool for Any Task.</p>
 <p><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms/">Terms of Service</a><a href="/disclaimer/">Disclaimer</a><a href="/editorial-policy/">Editorial Policy</a><a href="/cookie-policy/">Cookie Policy</a><a href="/submit-a-tool/">Submit a Tool</a></p>
 <p>© 2026 FindAnAI. Tool information is checked against official sources; always confirm pricing on the tool's own website.</p></footer>
-
+<script src="/tools-data.js"></script>
+<script>
+(function(){
+function esc(s){var d=document.createElement('div');d.textContent=String(s==null?'':s);return d.innerHTML}
+function catName(slug){var m=(window.FINDANAI_CATEGORIES||[]).find(function(x){return x[0]===slug});return m?m[1]:slug}
+function hasFree(t){var fp=t.free_plan||'';if(fp.indexOf('No free')===0||fp.indexOf('could not be confirmed')>=0)return false;return /free (plan|tier)|free for/i.test(fp)}
+var sels=[document.getElementById('cmpA'),document.getElementById('cmpB'),document.getElementById('cmpC')];
+var tools=(window.FINDANAI_TOOLS||[]).slice().sort(function(a,b){return a.name.localeCompare(b.name)});
+tools.forEach(function(t){
+  sels.forEach(function(sel){var o=document.createElement('option');o.value=t.slug;o.textContent=t.name;sel.appendChild(o)});
+});
+var bySlug={};tools.forEach(function(t){bySlug[t.slug]=t});
+function render(){
+  var msg=document.getElementById('cmpMsg'),out=document.getElementById('cmpOut');
+  var picked=sels.map(function(s){return s.value}).filter(function(v){return v});
+  var seen={},dup=false;
+  picked.forEach(function(v){if(seen[v])dup=true;seen[v]=1});
+  if(picked.length<2){msg.textContent='Choose at least two tools to compare.';out.innerHTML='';return}
+  if(dup){msg.textContent='Pick a different tool in each slot — a tool cannot be compared with itself.';out.innerHTML='';return}
+  msg.textContent='';
+  var ts=picked.map(function(v){return bySlug[v]});
+  function row(label,fn){return '<tr><td><strong>'+label+'</strong></td>'+ts.map(function(t){return '<td>'+fn(t)+'</td>'}).join('')+'</tr>'}
+  var html='<div class="cmp-wrap"><table><tr><th></th>'+ts.map(function(t){return '<th><a href="/ai-tools/'+t.slug+'/">'+esc(t.name)+'</a></th>'}).join('')+'</tr>'
+    +row('What it does',function(t){return esc(t.short_description)})
+    +row('Categories',function(t){return esc(t.categories.map(catName).join(' · '))})
+    +row('Pricing type',function(t){return esc(t.pricing_type)})
+    +row('Free plan',function(t){return (hasFree(t)?'Yes — verified free plan or tier. ':'No verified free plan. ')+esc(t.free_plan)})
+    +row('Free trial',function(t){return esc(t.free_trial||'See the official website for current trial details.')})
+    +row('Platforms',function(t){return esc((t.platforms||[]).join(', '))})
+    +row('Official website',function(t){return '<a href="'+esc(t.official_url)+'" target="_blank" rel="noopener">Visit the official '+esc(t.name)+' website</a>'})
+    +row('Last verified',function(t){return esc(t.last_verified_date)})
+    +'</table></div>'
+    +'<p class="small">Built from the FindAnAI directory records for these tools — the same records behind their tool pages. Pricing and plan contents change frequently; confirm on the official website before buying. FindAnAI publishes no ratings for any tool. See when every listing was last checked on the <a href="/verified-tracker/">Verified Tool Tracker</a>.</p>';
+  out.innerHTML=html;
+}
+document.getElementById('cmpGo').addEventListener('click',render);
+sels.forEach(function(s){s.addEventListener('change',function(){if(sels[0].value&&sels[1].value)render()})});
+})();
+</script>
 </body></html>
