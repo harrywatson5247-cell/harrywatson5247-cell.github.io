@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Resume Builder | FindAnAI</title>
+<meta name="description" content="Build a clean, ATS-friendly resume in your browser — type your details, pick a style, print or save as PDF. Free, private, nothing uploaded.">
+<link rel="canonical" href="https://harrywatson5247-cell.github.io/free-ai-tools/resume-builder/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FindAnAI">
+<meta property="og:title" content="Free Resume Builder | FindAnAI">
+<meta property="og:description" content="Build a clean, ATS-friendly resume in your browser — type your details, pick a style, print or save as PDF. Free, private, nothing uploaded.">
+<meta property="og:url" content="https://harrywatson5247-cell.github.io/free-ai-tools/resume-builder/">
+<link rel="stylesheet" href="/assets/hub.css">
+<meta name="google-adsense-account" content="ca-pub-1504044373211571">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1504044373211571" crossorigin="anonymous"></script>
+<style>
+@media print{
+  body *{visibility:hidden}
+  #resume,#resume *{visibility:visible}
+  #resume{position:absolute;inset:0 auto auto 0;width:100%;box-shadow:none!important;border:none!important;margin:0!important}
+  .wrap{max-width:100%!important;padding:0!important}
+}
+.rb-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+@media(max-width:900px){.rb-grid{grid-template-columns:1fr}}
+.rb-form label{display:block;font-weight:700;margin:12px 0 4px}
+.rb-form input,.rb-form textarea,.rb-form select{width:100%;box-sizing:border-box;padding:8px;border:1px solid var(--line,#ddd);border-radius:6px;font:inherit}
+.rb-form textarea{min-height:64px}
+#resume{border:1px solid var(--line,#ddd);border-radius:8px;padding:24px;background:#fff;color:#111;line-height:1.5;font-size:14px}
+#resume h2{margin:0;font-size:22px}
+#resume .rb-title{font-size:15px;color:#444;margin:2px 0 6px}
+#resume .rb-contact{font-size:12.5px;color:#555}
+#resume h3{font-size:13px;text-transform:uppercase;letter-spacing:.08em;border-bottom:1px solid #999;margin:16px 0 6px;padding-bottom:3px}
+#resume .rb-job{margin:10px 0}
+#resume .rb-jobhead{display:flex;justify-content:space-between;font-weight:700}
+#resume .rb-jobsub{font-style:italic;color:#444}
+#resume ul{margin:4px 0 0;padding-left:18px}
+#resume.modern h2{color:#1d4ed8}
+#resume.modern h3{color:#1d4ed8;border-bottom-color:#1d4ed8}
+#resume.modern .rb-jobhead{color:#1e3a8a}
+</style>
+</head>
+<body>
+<header class="site"><a class="brand" href="/"><img src="/logo.svg" alt="FindAnAI logo">Find<span>An</span>AI</a>
+<nav class="main"><a href="/">Home</a><a href="/ai-tools/">AI Tools</a><a href="/category/">Categories</a><a href="/free-ai-tools/">Free AI Tools</a><a href="/compare/">Compare AI</a><a href="/guides/">AI Guides</a><a href="/find-ai-tool/">Find a Tool</a><a href="/submit-a-tool/">Submit a Tool</a><a href="/#about">About</a></nav></header>
+<div class="wrap">
+<div class="crumbs"><a href="/">Home</a> › <a href="/free-ai-tools/">Free AI Tools</a> › Resume Builder</div>
+<h1>Resume Builder</h1>
+<p>Build a clean, ATS-friendly resume right here in your browser. Type your details on the left, watch the resume update on the right, then print it or save it as a PDF. Nothing is uploaded, nothing is recorded, and there is no account — your details stay in your own browser.</p>
+<div class="rb-grid">
+<div class="rb-form">
+<p>
+<label for="style">Style</label>
+<select id="style" onchange="render()">
+<option value="classic">Classic — black and white, single column</option>
+<option value="modern">Modern — blue headings</option>
+</select>
+</p>
+<p><button class="btn ghost" onclick="loadSample()">Load a sample resume</button>
+<button class="btn ghost" onclick="clearAll()">Clear everything</button></p>
+<label for="f-name">Full name</label><input id="f-name" placeholder="Ayesha Khan" oninput="render()">
+<label for="f-title">Job title / headline</label><input id="f-title" placeholder="Customer Support Specialist" oninput="render()">
+<label for="f-email">Email</label><input id="f-email" placeholder="ayesha@example.com" oninput="render()">
+<label for="f-phone">Phone</label><input id="f-phone" placeholder="+92 300 1234567" oninput="render()">
+<label for="f-loc">Location</label><input id="f-loc" placeholder="Lahore, Pakistan" oninput="render()">
+<label for="f-link">Website / LinkedIn</label><input id="f-link" placeholder="linkedin.com/in/ayeshakhan" oninput="render()">
+<label for="f-summary">Professional summary (2–3 sentences)</label><textarea id="f-summary" placeholder="Support specialist with 3 years of experience helping customers over chat and email..." oninput="render()"></textarea>
+<label for="f-skills">Skills (comma-separated)</label><input id="f-skills" placeholder="Customer support, Zendesk, Live chat, Problem solving, Urdu, English" oninput="render()">
+<h2>Experience</h2>
+<p class="small">Up to three jobs. One bullet per line.</p>
+<label for="f-j1t">Job 1 — title</label><input id="f-j1t" placeholder="Customer Support Specialist" oninput="render()">
+<label for="f-j1c">Job 1 — company</label><input id="f-j1c" placeholder="ShopHub" oninput="render()">
+<label for="f-j1d">Job 1 — dates</label><input id="f-j1d" placeholder="Jan 2024 — Present" oninput="render()">
+<label for="f-j1b">Job 1 — achievements</label><textarea id="f-j1b" placeholder="Resolved 60+ tickets a day with a 96% satisfaction score&#10;Trained 4 new team members on the helpdesk" oninput="render()"></textarea>
+<label for="f-j2t">Job 2 — title</label><input id="f-j2t" placeholder="Sales Assistant" oninput="render()">
+<label for="f-j2c">Job 2 — company</label><input id="f-j2c" placeholder="City Mart" oninput="render()">
+<label for="f-j2d">Job 2 — dates</label><input id="f-j2d" placeholder="Jun 2022 — Dec 2023" oninput="render()">
+<label for="f-j2b">Job 2 — achievements</label><textarea id="f-j2b" placeholder="Handled walk-in customers and cash register&#10;Kept the store's top seller record for 6 months" oninput="render()"></textarea>
+<label for="f-j3t">Job 3 — title (optional)</label><input id="f-j3t" placeholder="" oninput="render()">
+<label for="f-j3c">Job 3 — company</label><input id="f-j3c" placeholder="" oninput="render()">
+<label for="f-j3d">Job 3 — dates</label><input id="f-j3d" placeholder="" oninput="render()">
+<label for="f-j3b">Job 3 — achievements</label><textarea id="f-j3b" placeholder="" oninput="render()"></textarea>
+<h2>Education</h2>
+<label for="f-edu">Degree / qualification</label><input id="f-edu" placeholder="BBA — Business Administration" oninput="render()">
+<label for="f-school">School / university</label><input id="f-school" placeholder="University of the Punjab" oninput="render()">
+<label for="f-eduy">Year</label><input id="f-eduy" placeholder="2022" oninput="render()">
+</div>
+<div>
+<div id="resume" class="classic"></div>
+<p style="margin-top:12px">
+<button class="btn" onclick="window.print()">Print / Save as PDF</button>
+<button class="btn ghost" onclick="downloadHTML()">Download as .html</button>
+</p>
+<p class="small">To save as a PDF: press Print, then choose "Save as PDF" as the destination in your browser's print dialog. The printout contains only the resume — the form and buttons are hidden.</p>
+</div>
+</div>
+<h2>How to use it</h2>
+<ol><li>Fill in your details on the left — the resume on the right updates as you type.</li><li>Pick Classic or Modern style. Both are single-column layouts that applicant tracking systems (ATS) can read.</li><li>Press Print / Save as PDF and choose "Save as PDF" in the print dialog. Your details are saved in your browser automatically, so you can come back and edit later.</li></ol>
+<h2>Honest scope</h2>
+<p>This builder is a <strong>template</strong>, not an AI writer: it formats the words you type — it does not write your summary, rewrite your achievements or suggest skills. It has no photo field on purpose: most ATS-friendly resumes skip photos. For AI help writing and tailoring a resume, cover letters and keyword matching, see the <a href="/tasks/build-a-resume/">best AI resume tools</a> in our directory (FlowCV, Kickresume and Rezi).</p>
+<h2>FAQ</h2>
+<h3>Is my resume uploaded anywhere?</h3><p>No. Everything happens in your browser. Your details are stored only in your own browser's local storage so you can return to them; nothing is sent to FindAnAI or any server.</p>
+<h3>Will recruiters' systems (ATS) read this resume?</h3><p>The layout is built for it: single column, standard headings (Summary, Skills, Experience, Education), plain text, no tables, no graphics and no photo. What matters most is still the content — use real numbers in your achievements ("resolved 60 tickets a day") and the keywords from the job ad.</p>
+<h3>Can I download it as a Word file?</h3><p>Not from this tool — it exports PDF (via Print) or HTML. For an editable Word resume, use one of the AI resume tools in our <a href="/tasks/build-a-resume/">resume guide</a>.</p>
+<h3>How long should my resume be?</h3><p>One page for most jobs, two at most for long careers. If your preview runs past one page when printed, trim the oldest job or shorten the bullet points.</p>
+</div>
+<footer class="site"><p>FindAnAI — Find the Right AI Tool for Any Task.</p>
+<p><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms/">Terms of Service</a><a href="/disclaimer/">Disclaimer</a><a href="/editorial-policy/">Editorial Policy</a><a href="/cookie-policy/">Cookie Policy</a><a href="/submit-a-tool/">Submit a Tool</a></p>
+<p>© 2026 FindAnAI. Tool information is checked against official sources; always confirm pricing on the tool's own website.</p></footer>
+<script>
+var FIELDS = ['name','title','email','phone','loc','link','summary','skills','j1t','j1c','j1d','j1b','j2t','j2c','j2d','j2b','j3t','j3c','j3d','j3b','edu','school','eduy'];
+var KEY = 'findanai-resume-builder-v1';
+function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function val(id){ return document.getElementById('f-'+id).value.trim(); }
+function job(n){
+  var t = val('j'+n+'t'), c = val('j'+n+'c'), d = val('j'+n+'d'), b = val('j'+n+'b');
+  if(!t && !c) return '';
+  var h = '<div class="rb-job"><div class="rb-jobhead"><span>'+esc(t)+'</span><span>'+esc(d)+'</span></div>';
+  if(c) h += '<div class="rb-jobsub">'+esc(c)+'</div>';
+  var bullets = b.split('\n').map(function(x){ return x.trim(); }).filter(Boolean);
+  if(bullets.length) h += '<ul>' + bullets.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('') + '</ul>';
+  return h + '</div>';
+}
+function render(){
+  var r = document.getElementById('resume');
+  r.className = document.getElementById('style').value;
+  var name = val('name') || 'Your Name';
+  var contact = [val('email'), val('phone'), val('loc'), val('link')].filter(Boolean).join(' · ');
+  var h = '<h2>'+esc(name)+'</h2>';
+  if(val('title')) h += '<div class="rb-title">'+esc(val('title'))+'</div>';
+  if(contact) h += '<div class="rb-contact">'+esc(contact)+'</div>';
+  if(val('summary')) h += '<h3>Summary</h3><p>'+esc(val('summary'))+'</p>';
+  var skills = val('skills').split(',').map(function(x){ return x.trim(); }).filter(Boolean);
+  if(skills.length) h += '<h3>Skills</h3><p>'+skills.map(esc).join(' · ')+'</p>';
+  var jobs = job(1) + job(2) + job(3);
+  if(jobs) h += '<h3>Experience</h3>' + jobs;
+  if(val('edu') || val('school')) h += '<h3>Education</h3><p><strong>'+esc(val('edu'))+'</strong>' + (val('school') ? ' — '+esc(val('school')) : '') + (val('eduy') ? ' ('+esc(val('eduy'))+')' : '') + '</p>';
+  if(!val('summary') && !skills.length && !jobs && !val('edu')) h += '<p style="color:#666">Fill in the form on the left — your resume will appear here.</p>';
+  r.innerHTML = h;
+  try{
+    var data = {style: document.getElementById('style').value};
+    FIELDS.forEach(function(f){ data[f] = document.getElementById('f-'+f).value; });
+    localStorage.setItem(KEY, JSON.stringify(data));
+  }catch(e){}
+}
+function loadSample(){
+  var s = {
+    name:'Ayesha Khan', title:'Customer Support Specialist', email:'ayesha.khan@example.com',
+    phone:'+92 300 1234567', loc:'Lahore, Pakistan', link:'linkedin.com/in/ayeshakhan',
+    summary:'Customer support specialist with 3 years of experience helping customers over live chat, email and phone. Known for clear communication, calm problem-solving and a 96% customer satisfaction score.',
+    skills:'Customer support, Zendesk, Live chat, Problem solving, Urdu, English',
+    j1t:'Customer Support Specialist', j1c:'ShopHub', j1d:'Jan 2024 — Present',
+    j1b:'Resolved 60+ customer tickets a day with a 96% satisfaction score\nTrained 4 new team members on the helpdesk and wrote the team FAQ',
+    j2t:'Sales Assistant', j2c:'City Mart', j2d:'Jun 2022 — Dec 2023',
+    j2b:'Handled walk-in customers and the cash register\nKept the store\u2019s top-seller record for 6 months running',
+    j3t:'', j3c:'', j3d:'', j3b:'',
+    edu:'BBA — Business Administration', school:'University of the Punjab', eduy:'2022'
+  };
+  FIELDS.forEach(function(f){ document.getElementById('f-'+f).value = s[f] || ''; });
+  render();
+}
+function clearAll(){
+  FIELDS.forEach(function(f){ document.getElementById('f-'+f).value = ''; });
+  try{ localStorage.removeItem(KEY); }catch(e){}
+  render();
+}
+function downloadHTML(){
+  var doc = '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Resume — ' + esc(val('name')||'My Resume') + '</title><style>body{font-family:Georgia,serif;max-width:700px;margin:40px auto;line-height:1.5;color:#111}h2{margin:0;font-size:24px}h3{text-transform:uppercase;font-size:13px;letter-spacing:.08em;border-bottom:1px solid #999;padding-bottom:3px}</style></head><body>' + document.getElementById('resume').innerHTML + '</body></html>';
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([doc], {type:'text/html'}));
+  a.download = 'resume.html';
+  a.click();
+}
+(function(){
+  try{
+    var saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if(saved){
+      if(saved.style) document.getElementById('style').value = saved.style;
+      FIELDS.forEach(function(f){ if(saved[f] != null) document.getElementById('f-'+f).value = saved[f]; });
+    }
+  }catch(e){}
+  render();
+})();
+</script>
+</body>
+</html>
