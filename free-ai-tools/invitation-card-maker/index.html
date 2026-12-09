@@ -42,10 +42,17 @@
 .phone-wrap{margin-top:22px}
 .phone{width:330px;max-width:100%;margin:0 auto;border:11px solid #10131a;border-radius:40px;overflow:hidden;box-shadow:0 16px 40px rgba(2,6,23,.5);background:#000}
 .phone iframe{width:100%;height:600px;border:0;display:block;background:#111}
-.tpl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0 4px}
-.tpl-card{border:1px solid var(--line);background:var(--card);color:inherit;border-radius:14px;padding:10px;cursor:pointer;text-align:left;display:flex;gap:10px;align-items:center}
-.tpl-card.on{border-color:var(--purple);box-shadow:0 0 0 2px rgba(124,58,237,.35);font-weight:700}
-.tpl-sw{width:52px;height:64px;border-radius:8px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;border:1px solid rgba(0,0,0,.25);overflow:hidden}
+.tpl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:12px;margin:10px 0 4px;border-radius:16px}
+.tpl-grid.tpl-flash{animation:tplflash 1.8s ease-in-out}
+@keyframes tplflash{0%,100%{box-shadow:0 0 0 0 rgba(212,175,55,0)}25%,75%{box-shadow:0 0 0 4px rgba(212,175,55,.85)}}
+#tplStep{scroll-margin-top:20px}
+.tpl-card{position:relative;border:2px solid var(--line);background:var(--card);color:inherit;border-radius:14px;padding:12px;cursor:pointer;text-align:left;display:flex;gap:12px;align-items:center}
+.tpl-card.on{border:3px solid #d4af37;box-shadow:0 0 0 3px rgba(212,175,55,.35);font-weight:700}
+.tpl-sel{position:absolute;top:-11px;right:10px;background:#d4af37;color:#231a02;font-size:.72rem;font-weight:800;letter-spacing:.02em;padding:3px 9px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.35);z-index:1}
+.tpl-sw{width:64px;height:86px;border-radius:8px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;border:1px solid rgba(0,0,0,.25);overflow:hidden;box-shadow:inset 0 0 0 2px rgba(255,255,255,.16),inset 0 0 0 6px rgba(0,0,0,.12)}
+.change-tpl-btn{display:inline-block;width:100%;margin:10px 0 4px;background:linear-gradient(135deg,#7c3aed,#d4af37);color:#fff;border:0;border-radius:14px;padding:15px 20px;font-size:1.12rem;font-weight:800;cursor:pointer;box-shadow:0 8px 22px rgba(124,58,237,.35);letter-spacing:.01em}
+.change-tpl-btn:hover{filter:brightness(1.08)}
+.icm-preview .change-tpl-btn{margin:0 0 12px}
 .tpl-meta{min-width:0}
 .tpl-name{display:block;font-size:.95rem;line-height:1.25}
 .tpl-sub{display:block;font-size:.76rem;opacity:.75;margin-top:3px;line-height:1.3}
@@ -66,9 +73,12 @@
 
 <div class="icm-layout">
 <div>
-<h2 style="margin-top:0">1 · Choose your design</h2>
+<h2 style="margin-top:0">1 · Pick your tradition</h2>
 <div class="pt-tabs" id="themeTabs"></div>
-<p class="small">Then pick one of the design templates for that tradition — each has its own colours, pattern, motif, layout and lettering, and it restyles the video, the poster and the web invitation together:</p>
+<p class="small">First pick your tradition, then tap Change Template to pick one of its 6 designs.</p>
+<button class="change-tpl-btn" type="button" data-goto-templates>🎨 Change Template</button>
+<h2 id="tplStep">2 · Choose your template — tap a design</h2>
+<p class="small">Each design has its own colours, pattern, motif, layout and lettering, and it restyles the video, the poster and the web invitation together. The design with the gold border is the one your invitation is using now.</p>
 <div class="tpl-grid" id="tplGrid"></div>
 <div class="sacred-box" id="sacredBox">
 <label><input type="checkbox" id="sacredOn" checked> <span id="sacredLabel">Include the sacred section</span></label>
@@ -78,7 +88,7 @@
 <div class="tpl-grid" id="animGrid"></div>
 <p class="small">Switching the tradition reloads its usual events and sample names (only if you have not typed your own) — every event stays fully editable below.</p>
 
-<h2>2 · Your details</h2>
+<h2>3 · Your details</h2>
 <div class="icm-grid">
 <div><label for="name1">Name one</label><input type="text" id="name1" maxlength="40"></div>
 <div><label for="name2">Name two</label><input type="text" id="name2" maxlength="40"></div>
@@ -93,18 +103,19 @@
 </div>
 <div><label for="message">Your message line</label><input type="text" id="message" maxlength="110"></div>
 
-<h2>3 · Your events</h2>
+<h2>4 · Your events</h2>
 <div id="evList"></div>
 <div class="pt-actions" style="margin-top:6px">
 <button class="btn ghost" id="addEv" type="button">+ Add an event</button>
 </div>
 <p class="small">Dates, times and venues appear in the animation one event at a time — keep venue names short so they fit the card. The dress code appears on each event card in the interactive web invitation.</p>
 
-<h2>4 · Our Story photos (web invitation only)</h2>
+<h2>5 · Our Story photos (web invitation only)</h2>
 <div class="photo-grid" id="photoGrid"></div>
 <p class="small">Up to four photos with a short caption each. They appear as a swipeable "Our Story" carousel in the interactive web invitation, embedded in the file itself — they are never uploaded anywhere. Leave empty and the section is simply left out.</p>
 
-<h2>5 · Download</h2>
+<h2>6 · Download</h2>
+<button class="change-tpl-btn" type="button" data-goto-templates>🎨 Change Template</button>
 <div class="pt-actions">
 <button class="btn" id="dlVideo" type="button">Download video (WebM)</button>
 <button class="btn ghost" id="dlPng" type="button">Download poster (PNG)</button>
@@ -116,6 +127,7 @@
 </div>
 
 <div class="icm-preview">
+<button class="change-tpl-btn" type="button" data-goto-templates>🎨 Change Template</button>
 <canvas id="stage" width="540" height="960"></canvas>
 <p class="small">Live video preview — it updates as you type.</p>
 <div class="phone-wrap">
@@ -351,18 +363,26 @@ function buildTplPicker(){
   var card=document.createElement("button");card.type="button";
   card.className="tpl-card"+(i===tplIdx[themeKey]?" on":"");
   var probe={accent:t.accent,soft:t.soft,bg1:t.bg1,motif:t.motif};
-  card.innerHTML='<span class="tpl-sw" style="background:linear-gradient(160deg,'+t.bg2+','+t.bg1+');border-color:'+t.accent+'">'+motifSVG(probe,34)+'</span>'+
+  card.innerHTML=(i===tplIdx[themeKey]?'<span class="tpl-sel">Selected ✓</span>':'')+'<span class="tpl-sw" style="background:linear-gradient(160deg,'+t.bg2+','+t.bg1+');border-color:'+t.accent+'">'+motifSVG(probe,42)+'</span>'+
    '<span class="tpl-meta"><span class="tpl-name">'+t.name+'</span><span class="tpl-sub">'+t.sub+' · '+(LAYOUT_NAMES[t.layout||"medallion"])+' layout</span></span>';
   card.addEventListener("click",function(){
    if(tplIdx[themeKey]===i)return;
    tplIdx[themeKey]=i;
-   var all=grid.querySelectorAll(".tpl-card");
-   for(var j=0;j<all.length;j++)all[j].className="tpl-card"+(j===i?" on":"");
+   buildTplPicker();
    schedulePhone();
   });
   grid.appendChild(card);
  });
 }
+/* ---------- Change Template buttons: scroll to the picker and flash it ---------- */
+function goTemplates(){
+ var el=$("tplStep");if(!el)return;
+ el.scrollIntoView({behavior:"smooth",block:"start"});
+ var grid=$("tplGrid");
+ setTimeout(function(){grid.classList.add("tpl-flash");setTimeout(function(){grid.classList.remove("tpl-flash")},1900)},450);
+}
+Array.prototype.forEach.call(document.querySelectorAll("[data-goto-templates]"),function(b){b.addEventListener("click",goTemplates)});
+
 var ANIMBUNDLES=[{id:"classic",name:"Classic",sub:"Book-open cover · letter cascade · gentle burst"},{id:"grand",name:"Grand",sub:"Curtain-part cover · soft-zoom names · fuller burst"},{id:"playful",name:"Playful",sub:"Springy cover · pop-in names · confetti"}];
 var THEME_ANIM={muslim:"classic",christian:"classic",hindu:"grand",sikh:"grand",royal:"grand"};
 var animChoice="classic";
