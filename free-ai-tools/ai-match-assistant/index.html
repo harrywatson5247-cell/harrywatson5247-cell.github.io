@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="/assets/hub.css">
 <meta name="google-adsense-account" content="ca-pub-1504044373211571">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1504044373211571" crossorigin="anonymous"></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How does the AI Match Assistant choose tools?", "acceptedAnswer": {"@type": "Answer", "text": "It compares the words in your description against FindAnAI's verified directory records: the task keywords and task-guide titles attached to each tool, the tool's categories, and its recorded description. Tools whose records match more of your words rank higher, and when your words match one of our task guides, that guide is shown first with the tools verified for that job. It is a keyword matcher over our own checked listings — not an AI API and not a chatbot."}}, {"@type": "Question", "name": "Are the matched tools really verified?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — the assistant can only return tools that are already listed in the FindAnAI directory, and every listing was checked against the tool's official website, including its pricing type and free-plan status. The date each listing was last checked is on the tool's own page and on the Verified Tool Tracker."}}, {"@type": "Question", "name": "What does the 'must be free' filter check?", "acceptedAnswer": {"@type": "Answer", "text": "It keeps only tools whose directory record shows a genuinely free plan or free tier, using the same strict rule as our Free AI Tools collection: listings that record 'no free plan', and listings whose free plan could not be confirmed on the official website, are excluded. A free trial alone does not count."}}, {"@type": "Question", "name": "What happens if nothing matches my job?", "acceptedAnswer": {"@type": "Answer", "text": "You are never left with an empty page: the assistant shows the closest task guides from the directory instead — the jobs nearest to your words — each collecting the verified tools for that job. You can also browse all task guides or the full directory."}}, {"@type": "Question", "name": "Is anything I type sent anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. Matching runs entirely in your browser against the directory data file this site already loads; what you type is not uploaded, stored or shared, and there is no account or sign-up."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How does the AI Match Assistant choose tools?", "acceptedAnswer": {"@type": "Answer", "text": "It compares the words in your description against FindAnAI's verified directory records: the task keywords and task-guide titles attached to each tool, the tool's categories, and its recorded description. Tools whose records match more of your words rank higher, and when your words match one of our task guides, that guide is shown first with the tools verified for that job. It is a keyword matcher over our own checked listings — not an AI API and not a chatbot."}}, {"@type": "Question", "name": "Are the matched tools really verified?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — the assistant can only return tools that are already listed in the FindAnAI directory, and every listing was checked against the tool's official website, including its pricing type and free-plan status. The date each listing was last checked is on the tool's own page and on the Verified Tool Tracker."}}, {"@type": "Question", "name": "Can I write my job in Roman Urdu?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Type it the way you would say it — for example 'Mujhe free AI video editor chahiye'. The assistant understands common Roman Urdu and Hindi words (muft, tasveer, likhna, awaz, gana, seekhna and more) and matches them to the same verified English records. If your words ask for free (free or muft), the free-plan filter is applied automatically and the results say so."}}, {"@type": "Question", "name": "What does the budget filter check?", "acceptedAnswer": {"@type": "Answer", "text": "It filters on the tool's directory record. Free plan keeps only tools whose record shows a genuinely free plan or free tier, using the same strict rule as our Free AI Tools collection: listings that record 'no free plan', and listings whose free plan could not be confirmed on the official website, are excluded. A free trial alone does not count. Completely free keeps only tools recorded as free or open-source. Every result card also shows the recorded free-plan detail and the date the listing was last verified."}}, {"@type": "Question", "name": "What does the experience filter do?", "acceptedAnswer": {"@type": "Answer", "text": "It only changes the order of the results. Beginner-friendly first ranks tools whose directory record describes them as easy or for beginners higher; Advanced first ranks tools described as professional or advanced higher. It never hides a tool, because experience level is not a verified field in our records."}}, {"@type": "Question", "name": "What happens if nothing matches my job?", "acceptedAnswer": {"@type": "Answer", "text": "You are never left with an empty page: the assistant shows the closest task guides from the directory instead — the jobs nearest to your words — each collecting the verified tools for that job. You can also browse all task guides or the full directory."}}, {"@type": "Question", "name": "Is anything I type sent anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. Matching runs entirely in your browser against the directory data file this site already loads; what you type is not uploaded, stored or shared, and there is no account or sign-up."}}]}</script>
 <style>
 .ma-form label{display:block;margin:12px 0 5px}
 .ma-form textarea{width:100%;box-sizing:border-box;min-height:96px}
@@ -35,17 +35,24 @@ input[type=text],textarea,select{background:var(--card);color:inherit;border:1px
 <div class="wrap">
 <div class="crumbs"><a href="/">Home</a> › <a href="/free-ai-tools/">Free AI Tools</a> › AI Match Assistant</div>
 <h1>AI Match Assistant</h1>
-<p>Describe the job you need done — in your own words, the way you would say it to a friend — and this assistant matches it against the <a href="/ai-tools/">FindAnAI directory</a>. Matches come only from FindAnAI's verified records: the task keywords, categories and descriptions we checked against each tool's official website. It is a smart matcher over those listings, not an AI API, and we label it that way. Everything runs in your browser; nothing you type is sent anywhere, and there is no sign-up.</p>
+<p>Describe the job you need done — in your own words, the way you would say it to a friend — and this assistant matches it against the <a href="/ai-tools/">FindAnAI directory</a>. Matches come only from FindAnAI's verified records: the task keywords, categories and descriptions we checked against each tool's official website. It is a smart matcher over those listings, not an AI API, and we label it that way. Everything runs in your browser; nothing you type is sent anywhere, and there is no sign-up. <strong>You can write in English or in Roman Urdu / Hindi</strong> — for example, <em>“Mujhe free AI video editor chahiye”</em> works the same as the English version.</p>
 
 <div class="ma-form">
 <label for="jobBox"><strong>Your job or task</strong> — a sentence or two is plenty</label>
-<textarea id="jobBox" placeholder="e.g. I record long podcast episodes and want to turn them into short clips for YouTube Shorts"></textarea>
+<textarea id="jobBox" placeholder="e.g. I record long podcast episodes and want to turn them into short clips for YouTube Shorts — or in Roman Urdu: Mujhe free AI video editor chahiye"></textarea>
 <div class="ma-filters">
 <div>
 <label for="catSel"><strong>Category</strong> (optional)</label>
 <select id="catSel"><option value="">Any category</option></select>
 </div>
-<label class="ma-fcheck"><input type="checkbox" id="freeChk"> <strong>Must have a free plan</strong> — only tools whose record shows a verified free plan or tier</label>
+<div>
+<label for="budgetSel"><strong>Budget</strong></label>
+<select id="budgetSel"><option value="">Any budget</option><option value="freeplan">Free plan</option><option value="freeonly">Completely free</option></select>
+</div>
+<div>
+<label for="expSel"><strong>Experience</strong></label>
+<select id="expSel"><option value="">Any level</option><option value="beginner">Beginner-friendly first</option><option value="advanced">Advanced first</option></select>
+</div>
 </div>
 <div class="ma-actions">
 <button class="btn" id="matchBtn" type="button">Match my tools</button>
@@ -58,9 +65,10 @@ input[type=text],textarea,select{background:var(--card);color:inherit;border:1px
 
 <h2>How matching works</h2>
 <ul>
-<li><strong>Your words vs. our records.</strong> The assistant scores every listed tool by how many of your words appear in its recorded task keywords, its task-guide titles, its categories and its directory description.</li>
+<li><strong>Your words vs. our records.</strong> The assistant scores every listed tool by how many of your words appear in its recorded task keywords, its task-guide titles, its categories and its directory description. <strong>Roman Urdu / Hindi works too</strong> — words like <em>mujhe, chahiye, muft, tasveer, likhna, awaz, gana</em> are understood and matched to the same English records, so <em>“Mujhe free AI video editor chahiye”</em> finds video editors with a free plan.</li>
 <li><strong>Task guides first.</strong> When your description matches one of our <a href="/tasks/">task guides</a>, that guide is shown above the results — it collects exactly the tools verified for that job, with pricing and free-plan detail.</li>
-<li><strong>Honest labels.</strong> The pricing badge on every result is copied from the tool's directory record — including whether a free plan was verified on the official website. FindAnAI publishes no ratings or scores, here or anywhere else.</li>
+<li><strong>Budget and experience.</strong> <strong>Budget</strong> filters on the record itself: <em>Free plan</em> keeps only tools with a verified free plan or tier, and <em>Completely free</em> keeps only tools recorded as free or open-source. If your words ask for free (<em>free</em> or <em>muft</em>), the free-plan filter is applied for you and the results say so. <strong>Experience</strong> only changes the order — <em>Beginner-friendly first</em> ranks tools described as easy or for beginners higher, and <em>Advanced first</em> ranks tools described as professional or advanced higher. It never hides a tool, because experience level is not a verified field in the directory.</li>
+<li><strong>Honest labels.</strong> The pricing badge on every result is copied from the tool's directory record — including whether a free plan was verified on the official website. Each card also shows the recorded free-plan detail and the date the listing was last verified. FindAnAI publishes no ratings or scores, here or anywhere else.</li>
 <li><strong>Never an empty page.</strong> If nothing scores a match, you get the closest task guides instead, so you always land next to a set of verified tools.</li>
 </ul>
 
@@ -69,8 +77,12 @@ input[type=text],textarea,select{background:var(--card);color:inherit;border:1px
 <p>It compares the words in your description against FindAnAI's verified directory records: the task keywords and task-guide titles attached to each tool, the tool's categories, and its recorded description. Tools whose records match more of your words rank higher, and when your words match one of our task guides, that guide is shown first with the tools verified for that job. It is a keyword matcher over our own checked listings — not an AI API and not a chatbot.</p>
 <h3>Are the matched tools really verified?</h3>
 <p>Yes — the assistant can only return tools that are already listed in the FindAnAI directory, and every listing was checked against the tool's official website, including its pricing type and free-plan status. The date each listing was last checked is on the tool's own page and on the <a href="/verified-tracker/">Verified Tool Tracker</a>.</p>
-<h3>What does the "must be free" filter check?</h3>
-<p>It keeps only tools whose directory record shows a genuinely free plan or free tier, using the same strict rule as our <a href="/categories/free-ai-tools/">Free AI Tools collection</a>: listings that record "no free plan", and listings whose free plan could not be confirmed on the official website, are excluded. A free trial alone does not count.</p>
+<h3>Can I write my job in Roman Urdu?</h3>
+<p>Yes. Type it the way you would say it — for example <em>“Mujhe free AI video editor chahiye”</em> or <em>“Mujhe apni photo se video banana hai”</em>. The assistant understands common Roman Urdu and Hindi words (muft, tasveer, likhna, awaz, gana, seekhna and more) and matches them to the same verified English records. If your words ask for free (<em>free</em> or <em>muft</em>), the free-plan filter is applied automatically and the results tell you so.</p>
+<h3>What does the budget filter check?</h3>
+<p>It filters on the tool's directory record. <em>Free plan</em> keeps only tools whose record shows a genuinely free plan or free tier, using the same strict rule as our <a href="/categories/free-ai-tools/">Free AI Tools collection</a>: listings that record "no free plan", and listings whose free plan could not be confirmed on the official website, are excluded. A free trial alone does not count. <em>Completely free</em> keeps only tools recorded as free or open-source. Every result card also shows the recorded free-plan detail and the date the listing was last verified.</p>
+<h3>What does the experience filter do?</h3>
+<p>It only changes the order of the results. <em>Beginner-friendly first</em> ranks tools whose directory record describes them as easy or for beginners higher; <em>Advanced first</em> ranks tools described as professional or advanced higher. It never hides a tool, because experience level is not a verified field in our records.</p>
 <h3>What happens if nothing matches my job?</h3>
 <p>You are never left with an empty page: the assistant shows the closest task guides from the directory instead — the jobs nearest to your words — each collecting the verified tools for that job. You can also browse <a href="/tasks/">all task guides</a> or the <a href="/ai-tools/">full directory</a>.</p>
 <h3>Is anything I type sent anywhere?</h3>
@@ -82,17 +94,45 @@ input[type=text],textarea,select{background:var(--card);color:inherit;border:1px
 <script src="/tools-data.js"></script>
 <script>
 (function(){
-var STOP={the:1,a:1,an:1,and:1,or:1,of:1,to:1,for:1,with:1,that:1,this:1,from:1,into:1,onto:1,my:1,me:1,i:1,we:1,our:1,you:1,your:1,it:1,its:1,is:1,are:1,be:1,can:1,could:1,want:1,need:1,needs:1,help:1,helps:1,make:1,makes:1,making:1,create:1,creating:1,use:1,using:1,used:1,tool:1,tools:1,app:1,apps:1,ai:1,please:1,have:1,has:1,get:1,gets:1,do:1,does:1,doing:1,done:1,am:1,im:1,ive:1,so:1,as:1,at:1,on:1,in:1,by:1,per:1,via:1,when:1,what:1,which:1,who:1,how:1,all:1,any:1,each:1,more:1,most:1,very:1,really:1,just:1,than:1,then:1,them:1,they:1,was:1,were:1,will:1,would:1,should:1,about:1,over:1,under:1,out:1,up:1,down:1,one:1,two:1,first:1,way:1,ways:1,work:1,works:1,working:1,job:1,jobs:1,task:1,tasks:1,thing:1,things:1,stuff:1,lot:1,lots:1,bit:1,like:1,able:1,also:1,keep:1,keeps:1,turn:1,turns:1,give:1,gives:1,take:1,takes:1,let:1,lets:1,put:1,puts:1,set:1,sets:1,try:1,tries:1,find:1,finds:1,show:1,shows:1,good:1,best:1,better:1,new:1,own:1,day:1,daily:1,week:1,weekly:1,month:1,monthly:1,year:1,time:1,times:1,long:1,short:1,quick:1,quickly:1,easy:1,easily:1,simple:1,automatic:1,automatically:1,online:1,website:1,web:1,site:1};
+var STOP={the:1,a:1,an:1,and:1,or:1,of:1,to:1,for:1,with:1,that:1,this:1,from:1,into:1,onto:1,my:1,me:1,i:1,we:1,our:1,you:1,your:1,it:1,its:1,is:1,are:1,be:1,can:1,could:1,want:1,need:1,needs:1,help:1,helps:1,make:1,makes:1,making:1,create:1,creating:1,use:1,using:1,used:1,tool:1,tools:1,app:1,apps:1,ai:1,please:1,have:1,has:1,get:1,gets:1,do:1,does:1,doing:1,done:1,am:1,im:1,ive:1,so:1,as:1,at:1,on:1,in:1,by:1,per:1,via:1,when:1,what:1,which:1,who:1,how:1,all:1,any:1,each:1,more:1,most:1,very:1,really:1,just:1,than:1,then:1,them:1,they:1,was:1,were:1,will:1,would:1,should:1,about:1,over:1,under:1,out:1,up:1,down:1,one:1,two:1,first:1,way:1,ways:1,work:1,works:1,working:1,job:1,jobs:1,task:1,tasks:1,thing:1,things:1,stuff:1,lot:1,lots:1,bit:1,like:1,able:1,also:1,keep:1,keeps:1,turn:1,turns:1,give:1,gives:1,take:1,takes:1,let:1,lets:1,put:1,puts:1,set:1,sets:1,try:1,tries:1,find:1,finds:1,show:1,shows:1,good:1,best:1,better:1,new:1,own:1,day:1,daily:1,week:1,weekly:1,month:1,monthly:1,year:1,time:1,times:1,long:1,short:1,quick:1,quickly:1,easy:1,easily:1,simple:1,automatic:1,automatically:1,online:1,website:1,web:1,site:1,free:1};
 function esc(s){var d=document.createElement('div');d.textContent=String(s==null?'':s);return d.innerHTML}
-function words(text){var out=[],seen={};(String(text||'').toLowerCase().split(/[^a-z0-9]+/)).forEach(function(w){if(w.length>=3&&!STOP[w]&&!seen[w]){seen[w]=1;out.push(w)}});return out}
+function words(text){var out=[],seen={};(String(text||'').toLowerCase().split(/[^a-z0-9]+/)).forEach(function(w){if(w.length>=3&&!STOP[w]&&!(typeof UR_STOP!=='undefined'&&UR_STOP[w])&&!seen[w]){seen[w]=1;out.push(w)}});return out}
+// Roman Urdu / Hindi (Latin script) -> English task words. Only common,
+// unambiguous words are mapped; grammar words (mujhe, chahiye, karna,
+// ke, ki, ka, ko, se, mein, aur, ya, ek, bana, banao, banane) are
+// stopwords below and never reach scoring.
+var UR_STOP={mujhe:1,mujh:1,mere:1,meri:1,mera:1,chahiye:1,karna:1,karne:1,karo:1,kare:1,bana:1,banao:1,banane:1,banani:1,ke:1,ki:1,ka:1,ko:1,se:1,mein:1,main:1,aur:1,ya:1,ek:1,hai:1,hain:1,ho:1,tha:1,par:1,per:1,tak:1,liye:1,bhi:1,nahi:1,na:1,jo:1,jis:1,us:1,ye:1,yeh:1,wo:1,woh:1,apni:1,apna:1,apne:1,kuch:1,kaisa:1,kaisi:1,kaise:1};
+var UR_MAP={muft:'free',video:'video',editor:'editing',edit:'editing',tasveer:'image photo',tasveerein:'image photo',tasveeron:'image photo',photo:'image photo',picture:'image photo',likhna:'writing',likho:'writing',likhne:'writing',likh:'writing',kahani:'story',story:'story',awaz:'voice transcription',voice:'voice',bolna:'voice',bol:'voice',gana:'music',gaana:'music',geet:'music',song:'music',music:'music',seekhna:'learning',parhna:'study',padhna:'study',study:'study',code:'coding',coding:'coding',website:'website',logo:'logo',presentation:'presentation',notes:'notes',tarjuma:'translation',translate:'translation',translation:'translation',resume:'resume',cv:'resume',naukri:'job',chat:'chat',sawal:'questions',design:'design',poster:'poster',thumbnail:'thumbnail',caption:'captions',captions:'captions',script:'script',shorts:'shorts',reels:'reels',youtube:'youtube',podcast:'podcast',clips:'clips',clip:'clips',email:'email',pdf:'pdf',document:'document',file:'file',news:'news',khabar:'news',recipe:'recipe',khana:'recipe',business:'business',marketing:'marketing',exam:'exam',teacher:'teaching',seekh:'learning',suno:'audio',sunna:'audio',banao:'create',banana:'create',chalana:'create',urdu:'urdu',hindi:'hindi',roman:'roman',bachon:'kids',kids:'kids',health:'health',sehat:'health',paisa:'money',paise:'money',bachat:'money'};
+function translateQuery(raw){
+  var toks=String(raw||'').toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+  var extra=[],freeAsked=false;
+  toks.forEach(function(w){
+    if(w==='free'||w==='muft')freeAsked=true;
+    if(UR_MAP[w])extra.push(UR_MAP[w]);
+  });
+  return {expanded: raw+(extra.length?' '+extra.join(' '):''), freeAsked: freeAsked};
+}
+function expBoost(t,exp){
+  if(!exp)return 0;
+  var hay=((t.who||'')+' '+(t.short_description||'')+' '+(t.full_description||'')).toLowerCase();
+  var beg=/beginner|easy to use|easy|simple|no experience|anyone can|no design skills|no coding/.test(hay);
+  var adv=/professional|advanced|powerful|enterprise|teams|pro users/.test(hay);
+  if(exp==='beginner'&&beg)return 3;
+  if(exp==='advanced'&&adv)return 3;
+  return 0;
+}
 function hasFree(t){var fp=t.free_plan||'';if(fp.indexOf('No free')===0||fp.indexOf('could not be confirmed')>=0)return false;return /free (plan|tier)|free for/i.test(fp)}
 function catName(slug){var m=(window.FINDANAI_CATEGORIES||[]).find(function(x){return x[0]===slug});return m?m[1]:slug}
 function tlogo(t){var img=t.logo?'<img src="'+t.logo+'" alt="" loading="lazy" onerror="this.remove()">':'';return '<span class="tlogo"><span class="tletter">'+esc(t.name.charAt(0))+'</span>'+img+'</span>'}
 function toolCard(t){
   var cats=t.categories.map(catName).join(' · ');
+  var fp=(t.free_plan||'').replace(/\s*\(official[^)]*\)\.?/i,'').trim();
+  var fpLine=fp?'<p class="small"><strong>Free plan:</strong> '+esc(fp.length>160?fp.slice(0,160)+'…':fp)+'</p>':'';
+  var verLine=t.last_verified_date?'<p class="small">Last verified: '+esc(t.last_verified_date)+'</p>':'';
   return '<div class="card"><div class="chead">'+tlogo(t)+'<h3><a href="/ai-tools/'+t.slug+'/">'+esc(t.name)+'</a></h3></div>'
     +'<p>'+esc(t.short_description)+'</p>'
     +'<p><span class="badge">'+esc(t.pricing_type)+'</span>'+(hasFree(t)?' <span class="badge blue">free plan verified</span>':'')+' <span class="badge blue">'+esc(cats)+'</span></p>'
+    +fpLine+verLine
     +'<p><a href="/ai-tools/'+t.slug+'/">View details</a> · <a href="'+esc(t.official_url)+'" target="_blank" rel="noopener">Visit website</a></p></div>';
 }
 function taskCard(k,sub){
@@ -126,17 +166,22 @@ function scoreTool(t,raw,qwords){
 }
 function run(){
   var msg=document.getElementById('formMsg'),res=document.getElementById('results');
-  var raw=document.getElementById('jobBox').value.trim().toLowerCase();
-  var cat=catSel.value,freeOnly=document.getElementById('freeChk').checked;
+  var typed=document.getElementById('jobBox').value.trim().toLowerCase();
+  var cat=catSel.value,budget=document.getElementById('budgetSel').value,exp=document.getElementById('expSel').value;
+  var tr=translateQuery(typed);
+  var raw=tr.expanded;
+  // "free" / "muft" in the visitor's own words applies the free-plan filter.
+  var freeOnly=budget==='freeplan'||tr.freeAsked;
+  var autoFree=budget!=='freeplan'&&tr.freeAsked;
   msg.textContent='';
-  if(raw.replace(/[^a-z0-9]+/g,' ').trim().length<3){msg.textContent='Type a few words about your job first — one short sentence is enough.';res.innerHTML='';return}
+  if(typed.replace(/[^a-z0-9]+/g,' ').trim().length<3){msg.textContent='Type a few words about your job first — one short sentence is enough.';res.innerHTML='';return}
   if(!window.FINDANAI_TOOLS||!window.FINDANAI_TASKS){msg.textContent='The directory data has not loaded yet — check your connection and try again.';return}
   var qwords=words(raw);
   // Tasks: score all guides; a strong task match leads the results.
   var tasks=FINDANAI_TASKS.map(function(k){return {k:k,s:scoreTask(k,raw,qwords)}}).sort(function(a,b){return b.s-a.s||a.k.title.localeCompare(b.k.title)});
   var bestTask=tasks.length&&tasks[0].s>=6?tasks[0]:null;
   // Tools: score, then apply the visitor's filters.
-  var tools=FINDANAI_TOOLS.map(function(t){return {t:t,s:scoreTool(t,raw,qwords)}});
+  var tools=FINDANAI_TOOLS.map(function(t){return {t:t,s:scoreTool(t,raw,qwords)+expBoost(t,exp)}});
   if(bestTask&&(bestTask.k.tools||[]).length){
     var inTask={};bestTask.k.tools.forEach(function(s){inTask[s]=1});
     tools.forEach(function(x){if(inTask[x.t.slug])x.s+=Math.round(bestTask.s/2)+4});
@@ -144,6 +189,7 @@ function run(){
   tools=tools.filter(function(x){return x.s>0});
   if(cat)tools=tools.filter(function(x){return x.t.categories.indexOf(cat)>=0});
   if(freeOnly)tools=tools.filter(function(x){return hasFree(x.t)});
+  if(budget==='freeonly')tools=tools.filter(function(x){return x.t.pricing_type==='free'||x.t.pricing_type==='open-source'});
   tools.sort(function(a,b){return b.s-a.s||(b.t.featured-a.t.featured)||a.t.name.localeCompare(b.t.name)});
   var top=tools.slice(0,6);
   var html='';
@@ -152,7 +198,9 @@ function run(){
       +'<p class="small">Your words match this guide — it collects the verified tools for that exact job, with pricing and free-plan detail.</p></div>';
   }
   if(top.length){
-    html+='<h2>Your matched tools</h2><div class="grid">'+top.map(function(x){return toolCard(x.t)}).join('')+'</div>'
+    html+='<h2>Your matched tools</h2>'
+      +(autoFree?'<p class="small">Free-plan filter applied — your words asked for free (<em>free</em> / <em>muft</em>).</p>':'')
+      +'<div class="grid">'+top.map(function(x){return toolCard(x.t)}).join('')+'</div>'
       +'<p class="small">Matched from FindAnAI\'s verified directory records — the pricing label on each card is copied from its listing. Open a tool\'s page for its features, free-plan detail and the date it was last verified.</p>';
   }else{
     var near=tasks.filter(function(x){return x.s>0}).slice(0,3);
@@ -173,7 +221,7 @@ document.getElementById('matchBtn').addEventListener('click',run);
 try{var q0=new URLSearchParams(location.search).get('q');if(q0){document.getElementById('jobBox').value=q0;run();}}catch(e){}
 document.getElementById('jobBox').addEventListener('keydown',function(e){if(e.key==='Enter'&&(e.ctrlKey||e.metaKey))run()});
 document.getElementById('clearBtn').addEventListener('click',function(){
-  document.getElementById('jobBox').value='';catSel.value='';document.getElementById('freeChk').checked=false;
+  document.getElementById('jobBox').value='';catSel.value='';document.getElementById('budgetSel').value='';document.getElementById('expSel').value='';
   document.getElementById('results').innerHTML='';document.getElementById('formMsg').textContent='';
 });
 })();
