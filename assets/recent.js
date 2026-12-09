@@ -13,10 +13,12 @@ if(m){
 var sec=document.getElementById('recentlyViewed');
 if(sec){
   var l2=list();
+  sec.hidden=false;
   if(l2.length){
-    sec.hidden=false;
     document.getElementById('recentGrid').innerHTML=l2.map(function(x){
       return '<div class="card"><h3><a href="'+x.url+'">'+x.name+'</a></h3><p><a href="'+x.url+'">View details</a></p></div>'}).join('');
+  }else{
+    document.getElementById('recentGrid').innerHTML='<div class="card"><h3>Nothing here yet</h3><p>You haven\'t viewed any tools yet — start exploring, and the tools you open will appear here on this device.</p><p><a class="btn" href="/ai-tools/">Explore AI tools</a></p></div>';
   }
 }
 })();
