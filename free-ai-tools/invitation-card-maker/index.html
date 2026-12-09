@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Invitation Card Maker — Free Animated Wedding Invitation Video & Interactive Web Invite | FindAnAI</title>
+<meta name="description" content="Create your own animated wedding invitation — Muslim, Christian, Hindu, Sikh and royal designs with your names, dates, venues, dress codes and every event. Download a video, a poster, or an interactive web invitation with a tap-to-open cover, live countdown and directions to share on WhatsApp. Free, 100% in your browser; nothing is uploaded.">
+<link rel="canonical" href="https://harrywatson5247-cell.github.io/free-ai-tools/invitation-card-maker/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FindAnAI">
+<meta property="og:title" content="Invitation Card Maker — Free Animated Wedding Invitation Video & Interactive Web Invite | FindAnAI">
+<meta property="og:description" content="Make a viral-style animated wedding invitation in your browser: five respectful designs, all your events with dress codes, your names and venues. Download the video, a poster, or an interactive web invitation with countdown and directions — free, nothing uploaded.">
+<meta property="og:url" content="https://harrywatson5247-cell.github.io/free-ai-tools/invitation-card-maker/">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="Invitation Card Maker — Free Animated Wedding Invitation Video & Interactive Web Invite | FindAnAI"><meta name="twitter:description" content="Create an animated wedding invitation with Muslim, Christian, Hindu, Sikh or royal designs — plus an interactive web invitation with tap-to-open cover and live countdown. Free, in your browser, nothing uploaded.">
+<link rel="stylesheet" href="/assets/hub.css">
+<meta name="google-adsense-account" content="ca-pub-1504044373211571">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1504044373211571" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is the Invitation Card Maker really free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It runs entirely in your browser on this page — there is no sign-up, no watermark and no fee. You type your details, watch the animated preview, and download the video, poster or web invitation yourself."}}, {"@type": "Question", "name": "Are my names, dates and venues uploaded anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. Everything you type stays on your own device. The animation is drawn in your browser, the video is recorded from that animation on your device, and the web invitation is a single file built on your device — nothing is sent to a server, so your family details stay private."}}, {"@type": "Question", "name": "What format is the downloaded invitation video?", "acceptedAnswer": {"@type": "Answer", "text": "A vertical 9:16 WebM video of one full animation cycle (about 12 seconds), the size used by Instagram Reels, TikTok and WhatsApp Status. WebM plays in modern browsers and on Android; if your browser cannot record video it will tell you, and the PNG poster download still works."}}, {"@type": "Question", "name": "What is the interactive web invitation (HTML)?", "acceptedAnswer": {"@type": "Answer", "text": "It is the invitation style going viral on Instagram, as one single HTML file you can send on WhatsApp or host anywhere: a tap-to-open cover, your names revealed with falling petals, a pull-to-reveal Save the Date scroll with a live countdown and Add to Calendar, swipeable event cards with dress codes, an Our Story photo carousel, directions to the venue, and gentle background music the guest can toggle. It needs no internet connection and makes no external requests."}}, {"@type": "Question", "name": "Which wedding traditions does it cover?", "acceptedAnswer": {"@type": "Answer", "text": "Five designs: Muslim (Dholki, Mehndi, Nikah, Baraat/Rukhsati, Walima), Christian (Engagement, Bridal Shower, Holy Matrimony, Reception), Hindu (Haldi, Mehndi, Sangeet, Vivah, Reception), Sikh (Roka/Kurmai, Mehndi, Sangeet/Jaggo, Anand Karaj, Reception) and a neutral Royal design. Every event name, date, time, venue and dress code can be edited, added or removed."}}]}</script>
+<style>
+.icm-layout{display:grid;grid-template-columns:1fr 360px;gap:22px;align-items:start;margin:16px 0}
+@media (max-width:900px){.icm-layout{grid-template-columns:1fr}}
+.icm-preview{text-align:center}
+.icm-preview canvas{width:100%;max-width:330px;height:auto;border-radius:16px;border:1px solid var(--line);box-shadow:0 12px 34px rgba(2,6,23,.45);background:#111}
+.pt-tabs{display:flex;gap:8px;margin:10px 0 4px;flex-wrap:wrap}
+.pt-tab{border:1px solid var(--line);background:var(--card);color:inherit;border-radius:999px;padding:9px 16px;cursor:pointer;font-size:.98rem}
+.pt-tab.on{border-color:var(--purple);background:rgba(124,58,237,.14);font-weight:700}
+.pt-actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.pt-status{min-height:1.4em}
+.icm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.ev-row{display:grid;grid-template-columns:1.05fr .85fr .6fr 1.05fr 1.05fr auto;gap:8px;align-items:end;margin-bottom:8px}
+@media (max-width:760px){.ev-row{grid-template-columns:1fr 1fr}}
+.ev-row input{margin-bottom:0}
+.ev-row label{font-size:.8rem}
+.ev-del{border:1px solid var(--line);background:var(--card);color:inherit;border-radius:10px;padding:10px 12px;cursor:pointer}
+.ev-del:hover{border-color:#e0655f;color:#e0655f}
+.photo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.ph-slot{border:1px dashed var(--line);border-radius:12px;padding:10px}
+.ph-slot img{width:100%;height:120px;object-fit:cover;border-radius:8px;display:none;margin:6px 0}
+.ph-slot label{font-size:.85rem}
+.ph-del{border:1px solid var(--line);background:var(--card);color:inherit;border-radius:8px;padding:6px 10px;cursor:pointer;font-size:.85rem;display:none}
+.phone-wrap{margin-top:22px}
+.phone{width:330px;max-width:100%;margin:0 auto;border:11px solid #10131a;border-radius:40px;overflow:hidden;box-shadow:0 16px 40px rgba(2,6,23,.5);background:#000}
+.phone iframe{width:100%;height:600px;border:0;display:block;background:#111}
+</style>
+</head>
+<body>
+<header class="site"><a class="brand" href="/"><img src="/logo.svg" alt="FindAnAI logo">Find<span>An</span>AI</a>
+<nav class="main"><a href="/">Home</a><a href="/ai-tools/">AI Tools</a><a href="/category/">Categories</a><a href="/free-ai-tools/">Free AI Tools</a><a href="/compare/">Compare AI</a><a href="/guides/">AI Guides</a><a href="/find-ai-tool/">Find a Tool</a><a href="/submit-a-tool/">Submit a Tool</a><a href="/about/">About</a></nav></header>
+<div class="wrap">
+<div class="crumbs"><a href="/">Home</a> › <a href="/free-ai-tools/">Free AI Tools</a> › Invitation Card Maker</div>
+<h1>Invitation Card Maker — Animated Wedding Invitations, Free</h1>
+<p>The animated invitation videos going viral on Instagram, made by you, for your own wedding: pick a design for your tradition — <strong>Muslim, Christian, Hindu, Sikh</strong> or a neutral <strong>Royal</strong> style — type your names, dates and venues, add every celebration event with its dress code, and watch the invitation animate. Then download it three ways: a <strong>vertical video</strong> for Reels, TikTok or WhatsApp, a <strong>PNG poster</strong>, or the full <strong>interactive web invitation</strong> — a single HTML file with a tap-to-open cover, a pull-to-reveal Save the Date with a live countdown, swipeable event cards, your story photos, venue directions and gentle music, ready to send on WhatsApp. Everything runs <strong>100% in your browser</strong>: your family details are never uploaded anywhere.</p>
+
+<div class="icm-layout">
+<div>
+<h2 style="margin-top:0">1 · Choose your design</h2>
+<div class="pt-tabs" id="themeTabs"></div>
+<p class="small">Switching the design reloads that tradition's usual events and sample names (only if you have not typed your own) — every event stays fully editable below.</p>
+
+<h2>2 · Your details</h2>
+<div class="icm-grid">
+<div><label for="name1">Name one</label><input type="text" id="name1" maxlength="40"></div>
+<div><label for="name2">Name two</label><input type="text" id="name2" maxlength="40"></div>
+<div><label for="role1">Name one is the</label><select id="role1"><option value="bride">Bride</option><option value="groom">Groom</option></select></div>
+<div><label for="role2">Name two is the</label><select id="role2"><option value="groom">Groom</option><option value="bride">Bride</option></select></div>
+<div><label for="parents1">Name one's parents (optional)</label><input type="text" id="parents1" maxlength="70"></div>
+<div><label for="parents2">Name two's parents (optional)</label><input type="text" id="parents2" maxlength="70"></div>
+<div><label for="mainDate">Main wedding date</label><input type="date" id="mainDate"></div>
+<div><label for="mainVenue">Main venue</label><input type="text" id="mainVenue" maxlength="70"></div>
+<div><label for="venueAddress">Venue address (for the directions section)</label><input type="text" id="venueAddress" maxlength="140" placeholder="Street, area, city"></div>
+<div><label for="mapsLink">Google Maps link (optional)</label><input type="url" id="mapsLink" maxlength="300" placeholder="https://maps.app.goo.gl/…"></div>
+</div>
+<div><label for="message">Your message line</label><input type="text" id="message" maxlength="110"></div>
+
+<h2>3 · Your events</h2>
+<div id="evList"></div>
+<div class="pt-actions" style="margin-top:6px">
+<button class="btn ghost" id="addEv" type="button">+ Add an event</button>
+</div>
+<p class="small">Dates, times and venues appear in the animation one event at a time — keep venue names short so they fit the card. The dress code appears on each event card in the interactive web invitation.</p>
+
+<h2>4 · Our Story photos (web invitation only)</h2>
+<div class="photo-grid" id="photoGrid"></div>
+<p class="small">Up to four photos with a short caption each. They appear as a swipeable "Our Story" carousel in the interactive web invitation, embedded in the file itself — they are never uploaded anywhere. Leave empty and the section is simply left out.</p>
+
+<h2>5 · Download</h2>
+<div class="pt-actions">
+<button class="btn" id="dlVideo" type="button">Download video (WebM)</button>
+<button class="btn ghost" id="dlPng" type="button">Download poster (PNG)</button>
+<button class="btn ghost" id="dlHtml" type="button">Download web invitation (HTML)</button>
+<button class="btn ghost" id="replay" type="button">Replay preview</button>
+</div>
+<p class="small pt-status" id="status"></p>
+<p class="small">The video is one full animation cycle — about 12 seconds, vertical 9:16, recorded from the preview on your own device. The poster is a still invitation card with every event listed. The web invitation is one single HTML file: send it on WhatsApp, and your guests tap it open — cover, countdown, event cards with dress codes, your story, directions and music, all inside the file.</p>
+</div>
+
+<div class="icm-preview">
+<canvas id="stage" width="540" height="960"></canvas>
+<p class="small">Live video preview — it updates as you type.</p>
+<div class="phone-wrap">
+<div class="phone"><iframe id="phoneFrame" title="Interactive web invitation preview" sandbox="allow-scripts"></iframe></div>
+<p class="small">Live web-invitation preview — tap the cover inside the phone to try the real interactions.</p>
+</div>
+</div>
+</div>
+
+<h2>How to use it</h2>
+<ol>
+<li>Pick the design that matches your tradition — each one opens with its traditional blessing line and carries its own colours and motif.</li>
+<li>Type the couple's names, who is the bride and who is the groom, the main date and venue, and a short message. Parents' names are optional. Add the venue address so guests get directions in the web invitation.</li>
+<li>Check the events list: it arrives pre-filled with the usual celebrations for the design you picked, dress codes included. Edit any name, date, time, venue or dress code, remove what you don't have, or add your own.</li>
+<li>Optionally add up to four "Our Story" photos with captions — they only appear in the web invitation.</li>
+<li>Watch the 9:16 video preview, and try the phone preview: tap the cover, pull the golden tassel to unroll the Save the Date, swipe the event cards.</li>
+<li>Download the video to share on Instagram, TikTok or WhatsApp — the PNG poster to send as a picture or print — or the web invitation (HTML) to send as one file your guests can open, explore and add to their calendar.</li>
+</ol>
+
+<h2>Honest notes</h2>
+<p>This maker is a template tool, not an AI designer: the layouts, motifs and animation are hand-built into this page, and your words are placed into them exactly as typed — so check spellings, dates and times before you share. The religious opening lines are the traditional blessings families themselves print on their cards; the motifs are drawn patterns and symbols (a geometric star, wedding rings, a mandala, the Ik Onkar) — no images of deities or people. Photos you add are shrunk on your device and embedded inside the web invitation file, so a file with four photos will be a few megabytes — that is normal, and they never pass through any server. If your browser is older and cannot record video, the download button will say so plainly and the poster and web invitation will still work.</p>
+
+<h2>Questions</h2>
+<h3>Is the Invitation Card Maker really free?</h3>
+<p>Yes. It runs entirely in your browser on this page — there is no sign-up, no watermark and no fee. You type your details, watch the animated preview, and download the video, poster or web invitation yourself.</p>
+<h3>Are my names, dates and venues uploaded anywhere?</h3>
+<p>No. Everything you type stays on your own device. The animation is drawn in your browser, the video is recorded from that animation on your device, and the web invitation is a single file built on your device — nothing is sent to a server, so your family details stay private.</p>
+<h3>What format is the downloaded invitation video?</h3>
+<p>A vertical 9:16 WebM video of one full animation cycle (about 12 seconds), the size used by Instagram Reels, TikTok and WhatsApp Status. WebM plays in modern browsers and on Android; if your browser cannot record video it will tell you, and the PNG poster download still works.</p>
+<h3>What is the interactive web invitation (HTML)?</h3>
+<p>It is the invitation style going viral on Instagram, as one single HTML file you can send on WhatsApp or host anywhere: a tap-to-open cover, your names revealed with falling petals, a pull-to-reveal Save the Date scroll with a live countdown and Add to Calendar, swipeable event cards with dress codes, an Our Story photo carousel, directions to the venue, and gentle background music the guest can toggle. It needs no internet connection and makes no external requests.</p>
+<h3>Which wedding traditions does it cover?</h3>
+<p>Five designs: Muslim (Dholki, Mehndi, Nikah, Baraat/Rukhsati, Walima), Christian (Engagement, Bridal Shower, Holy Matrimony, Reception), Hindu (Haldi, Mehndi, Sangeet, Vivah, Reception), Sikh (Roka/Kurmai, Mehndi, Sangeet/Jaggo, Anand Karaj, Reception) and a neutral Royal design. Every event name, date, time, venue and dress code can be edited, added or removed.</p>
+</div>
+<footer class="site"><p>FindAnAI — Find the Right AI Tool for Any Task.</p>
+<p><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms/">Terms of Service</a><a href="/disclaimer/">Disclaimer</a><a href="/editorial-policy/">Editorial Policy</a><a href="/cookie-policy/">Cookie Policy</a><a href="/submit-a-tool/">Submit a Tool</a><a href="/earn-with-ai/">Earn with AI</a></p>
+<p>&copy; 2026 FindAnAI. Tool information is checked against official sources; always confirm pricing on the tool's own website.</p></footer>
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var THEMES={
+muslim:{label:"Muslim",bg1:"#04382a",bg2:"#0b5c40",accent:"#d9b45b",soft:"#f0d488",text:"#fdf8ec",sub:"#e9ddba",
+ opening:"Bismillah ir-Rahman ir-Rahim",openingSub:"In the name of Allah, the Most Gracious, the Most Merciful",motif:"star",coverTitle:"Nikah Invitation",
+ names:["Ayesha Khan","Ahmed Raza"],parents:["Mr. & Mrs. Imran Khan","Mr. & Mrs. Tariq Raza"],
+ events:[["Dholki",-3,"7:00 PM","Yellow festive traditional"],["Mehndi",-2,"7:00 PM","Green & yellow traditional"],["Nikah",0,"8:00 PM","Formal · modest festive"],["Baraat / Rukhsati",0,"9:00 PM","Formal festive"],["Walima",2,"8:00 PM","Formal evening wear"]]},
+christian:{label:"Christian",bg1:"#f8f1de",bg2:"#eedcae",accent:"#a97e1f",soft:"#8a6a14",text:"#43330d",sub:"#6d5620",
+ opening:"By the grace of God",openingSub:"Together with their families, they invite you to share in their joy",motif:"rings",coverTitle:"Holy Matrimony",
+ names:["Sarah Thomas","David Mathew"],parents:["Mr. & Mrs. George Thomas","Mr. & Mrs. John Mathew"],
+ events:[["Engagement",-7,"6:00 PM","Smart casual"],["Bridal Shower",-3,"4:00 PM","Pastel day wear"],["Holy Matrimony",0,"11:00 AM","Formal · church appropriate"],["Reception",0,"7:00 PM","Evening formal"]]},
+hindu:{label:"Hindu",bg1:"#57090d",bg2:"#8f1512",accent:"#f6a91c",soft:"#ffc95e",text:"#fff6e6",sub:"#f3d9ae",
+ opening:"॥ Shree Ganeshaya Namah ॥",openingSub:"With the blessings of our families",motif:"mandala",coverTitle:"Shubh Vivah",
+ names:["Priya Sharma","Arjun Mehta"],parents:["Mr. & Mrs. Rajesh Sharma","Mr. & Mrs. Sunil Mehta"],
+ events:[["Haldi",-2,"10:00 AM","Yellow traditional"],["Mehndi",-1,"5:00 PM","Green · colourful traditional"],["Sangeet",-1,"7:00 PM","Festive party wear"],["Vivah (Pheras)",0,"9:00 AM","Traditional festive"],["Reception",1,"7:00 PM","Formal evening wear"]]},
+sikh:{label:"Sikh",bg1:"#6e2f02",bg2:"#ab5f06",accent:"#ffcf3f",soft:"#ffe08a",text:"#fff8ea",sub:"#f5ddba",
+ opening:"Ik Onkar · Satnam Waheguru",openingSub:"With the blessings of our families",motif:"onkar",coverTitle:"Anand Karaj",
+ names:["Simran Kaur","Harpreet Singh"],parents:["S. Baldev Singh & Mrs. Kulwant Kaur","S. Gurmeet Singh & Mrs. Jaswinder Kaur"],
+ events:[["Roka / Kurmai",-7,"11:00 AM","Traditional festive"],["Mehndi",-2,"5:00 PM","Green · colourful traditional"],["Sangeet / Jaggo",-1,"8:00 PM","Festive party wear"],["Anand Karaj",0,"10:00 AM","Traditional · heads covered in the Gurdwara"],["Reception",1,"7:00 PM","Formal evening wear"]]},
+royal:{label:"Royal",bg1:"#38060f",bg2:"#5d1020",accent:"#d9b45b",soft:"#f0d488",text:"#fdf6e9",sub:"#ecd9b8",
+ opening:"Together with their families",openingSub:"Request the honour of your presence at the wedding of",motif:"frame",coverTitle:"The Wedding Invitation",
+ names:["Zara Sheikh","Ali Nawaz"],parents:["Mr. & Mrs. Faisal Sheikh","Mr. & Mrs. Kamran Nawaz"],
+ events:[["Engagement",-7,"7:00 PM","Smart festive"],["Mehndi",-2,"6:00 PM","Colourful traditional"],["Wedding Ceremony",0,"8:00 PM","Formal festive"],["Reception",1,"8:00 PM","Evening formal"]]}
+};
+var themeKey="muslim";
+var canvas=$("stage"),ctx=canvas.getContext("2d");
+var W=540,H=960,CYCLE=12000;
+
+/* ---------- date helpers ---------- */
+function pad(n){return (n<10?"0":"")+n}
+function isoOf(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
+function addDays(iso,n){if(!iso)return "";var d=new Date(iso+"T12:00:00");if(isNaN(d))return iso;d.setDate(d.getDate()+n);return isoOf(d)}
+function fmtLong(iso){if(!iso)return "";var d=new Date(iso+"T12:00:00");if(isNaN(d))return iso;return d.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}
+function fmtShort(iso){if(!iso)return "";var d=new Date(iso+"T12:00:00");if(isNaN(d))return iso;return d.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})}
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+
+/* ---------- Our Story photos (data URLs live only in this page) ---------- */
+var PHOTOS=[{src:""},{src:""},{src:""},{src:""}];
+
+/* ---------- state (read live from the form, so previews are always current) ---------- */
+function state(){
+ var evs=[];
+ var rows=document.querySelectorAll("#evList .ev-row");
+ for(var i=0;i<rows.length;i++){
+   evs.push({name:rows[i].querySelector(".ev-name").value.trim(),
+             date:rows[i].querySelector(".ev-date").value,
+             time:rows[i].querySelector(".ev-time").value.trim(),
+             venue:rows[i].querySelector(".ev-venue").value.trim(),
+             dress:rows[i].querySelector(".ev-dress").value.trim()});
+ }
+ var caps=document.querySelectorAll(".ph-cap"),photos=[];
+ for(var j=0;j<4;j++){if(PHOTOS[j].src)photos.push({src:PHOTOS[j].src,caption:caps[j]?caps[j].value.trim():""})}
+ return {themeKey:themeKey,theme:THEMES[themeKey],name1:$("name1").value.trim(),name2:$("name2").value.trim(),
+   role1:$("role1").value,role2:$("role2").value,
+   parents1:$("parents1").value.trim(),parents2:$("parents2").value.trim(),
+   date:$("mainDate").value,venue:$("mainVenue").value.trim(),
+   address:$("venueAddress").value.trim(),maps:$("mapsLink").value.trim(),
+   message:$("message").value.trim(),events:evs,photos:photos};
+}
+
+/* ---------- events editor ---------- */
+function evRow(ev){
+ var div=document.createElement("div");div.className="ev-row";
+ div.innerHTML='<div><label>Event</label><input type="text" class="ev-name" maxlength="34"></div>'+
+  '<div><label>Date</label><input type="date" class="ev-date"></div>'+
+  '<div><label>Time</label><input type="text" class="ev-time" maxlength="10" placeholder="7:00 PM"></div>'+
+  '<div><label>Venue</label><input type="text" class="ev-venue" maxlength="46"></div>'+
+  '<div><label>Dress code</label><input type="text" class="ev-dress" maxlength="46" placeholder="Formal festive"></div>'+
+  '<button type="button" class="ev-del" title="Remove this event">✕</button>';
+ div.querySelector(".ev-name").value=ev.name||"";
+ div.querySelector(".ev-date").value=ev.date||"";
+ div.querySelector(".ev-time").value=ev.time||"";
+ div.querySelector(".ev-venue").value=ev.venue||"";
+ div.querySelector(".ev-dress").value=ev.dress||"";
+ div.querySelector(".ev-del").addEventListener("click",function(){div.remove();schedulePhone()});
+ return div;
+}
+function fillEvents(){
+ var th=THEMES[themeKey],base=$("mainDate").value,venue=$("mainVenue").value;
+ var list=$("evList");list.innerHTML="";
+ th.events.forEach(function(e){
+   list.appendChild(evRow({name:e[0],date:addDays(base,e[1]),time:e[2],venue:venue,dress:e[3]||""}));
+ });
+}
+$("addEv").addEventListener("click",function(){
+ $("evList").appendChild(evRow({name:"New event",date:$("mainDate").value,time:"7:00 PM",venue:$("mainVenue").value,dress:"Formal festive"}));
+ schedulePhone();
+});
+
+/* ---------- theme tabs ---------- */
+var tabs=$("themeTabs");
+Object.keys(THEMES).forEach(function(k){
+ var b=document.createElement("button");b.type="button";b.className="pt-tab"+(k===themeKey?" on":"");
+ b.textContent=THEMES[k].label+" — "+({muslim:"Emerald & Gold",christian:"Ivory & Gold",hindu:"Red & Marigold",sikh:"Saffron & Gold",royal:"Maroon & Gold"})[k];
+ b.addEventListener("click",function(){
+   if(themeKey===k)return;
+   var known={};Object.keys(THEMES).forEach(function(x){known[THEMES[x].names[0]]=1});
+   var untouched=known[$("name1").value.trim()]||$("name1").value.trim()==="";
+   themeKey=k;
+   var all=tabs.querySelectorAll(".pt-tab");Object.keys(THEMES).forEach(function(x,i){all[i].className="pt-tab"+(x===k?" on":"")});
+   if(untouched){$("name1").value=THEMES[k].names[0];$("name2").value=THEMES[k].names[1];
+     $("parents1").value=THEMES[k].parents[0];$("parents2").value=THEMES[k].parents[1];}
+   fillEvents();schedulePhone();
+ });
+ tabs.appendChild(b);
+});
+
+/* ---------- photo slots ---------- */
+var photoGrid=$("photoGrid");
+PHOTOS.forEach(function(ph,i){
+ var slot=document.createElement("div");slot.className="ph-slot";
+ slot.innerHTML='<label>Photo '+(i+1)+'</label>'+
+  '<input type="file" class="ph-file" accept="image/*">'+
+  '<img class="ph-thumb" alt="Story photo '+(i+1)+' preview">'+
+  '<input type="text" class="ph-cap" maxlength="80" placeholder="Caption — e.g. The day we met">'+
+  '<button type="button" class="ph-del">Remove photo</button>';
+ var file=slot.querySelector(".ph-file"),thumb=slot.querySelector(".ph-thumb"),del=slot.querySelector(".ph-del");
+ file.addEventListener("change",function(){
+   var f=file.files&&file.files[0];if(!f)return;
+   var rd=new FileReader();
+   rd.onload=function(){
+     var img=new Image();
+     img.onload=function(){
+       var max=1000,sc=Math.min(1,max/Math.max(img.width,img.height));
+       var cv=document.createElement("canvas");cv.width=Math.round(img.width*sc);cv.height=Math.round(img.height*sc);
+       cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);
+       PHOTOS[i].src=cv.toDataURL("image/jpeg",0.82);
+       thumb.src=PHOTOS[i].src;thumb.style.display="block";del.style.display="inline-block";
+       schedulePhone();
+     };
+     img.src=rd.result;
+   };
+   rd.readAsDataURL(f);
+ });
+ del.addEventListener("click",function(){
+   PHOTOS[i].src="";file.value="";thumb.removeAttribute("src");thumb.style.display="none";del.style.display="none";
+   schedulePhone();
+ });
+ photoGrid.appendChild(slot);
+});
+
+/* ---------- canvas drawing ---------- */
+var SERIF="Georgia,'Times New Roman',serif";
+function wrap(c,text,maxW){var words=String(text).split(/\s+/),lines=[],cur="";
+ for(var i=0;i<words.length;i++){var t=cur?cur+" "+words[i]:words[i];
+  if(c.measureText(t).width>maxW&&cur){lines.push(cur);cur=words[i]}else cur=t}
+ if(cur)lines.push(cur);return lines}
+function fitFont(c,text,weight,style,base,maxW){var s=base;
+ while(s>14){c.font=style+" "+weight+" "+s+"px "+SERIF;if(c.measureText(text).width<=maxW)break;s-=2}
+ return s}
+function text(c,txt,x,y,size,opt){opt=opt||{};
+ c.save();c.globalAlpha=(opt.alpha==null?1:opt.alpha);
+ c.fillStyle=opt.color||"#fff";c.textAlign=opt.align||"center";c.textBaseline="middle";
+ c.font=(opt.style||"")+" "+(opt.weight||"")+" "+size+"px "+(opt.font||SERIF);
+ c.fillText(txt,x,y);c.restore()}
+function lines(c,txt,x,y,size,opt){opt=opt||{};var lh=opt.lh||size*1.35;
+ c.save();c.font=(opt.style||"")+" "+(opt.weight||"")+" "+size+"px "+(opt.font||SERIF);var ls=wrap(c,txt,opt.maxW||440);c.restore();
+ ls.forEach(function(l,i){text(c,l,x,y+i*lh,size,opt)});return ls.length}
+function rule(c,x,y,w,color,alpha){c.save();c.globalAlpha=alpha;c.strokeStyle=color;c.lineWidth=1.6;
+ c.beginPath();c.moveTo(x-w/2,y);c.lineTo(x+w/2,y);c.stroke();
+ c.save();c.fillStyle=color;c.translate(x,y);c.rotate(Math.PI/4);c.fillRect(-4,-4,8,8);c.restore();c.restore()}
+
+function star(c,x,y,R,color,alpha){c.save();c.globalAlpha=alpha;c.strokeStyle=color;c.lineWidth=2;
+ c.beginPath();for(var i=0;i<16;i++){var r=i%2?R*0.46:R,a=i*Math.PI/8-Math.PI/2;
+  var px=x+r*Math.cos(a),py=y+r*Math.sin(a);i?c.lineTo(px,py):c.moveTo(px,py)}c.closePath();c.stroke();
+ c.beginPath();c.arc(x,y,R*0.30,0,7);c.stroke();c.restore()}
+function mandala(c,x,y,R,color,alpha){c.save();c.globalAlpha=alpha;c.strokeStyle=color;c.lineWidth=1.8;
+ [1,0.78,0.5].forEach(function(f){c.beginPath();c.arc(x,y,R*f,0,7);c.stroke()});
+ for(var i=0;i<12;i++){var a=i*Math.PI/6;c.save();c.translate(x,y);c.rotate(a);
+  c.beginPath();c.ellipse(R*0.64,0,R*0.17,R*0.075,0,0,7);c.stroke();c.restore()}
+ c.restore()}
+function rings(c,x,y,R,color,alpha){c.save();c.globalAlpha=alpha;c.strokeStyle=color;c.lineWidth=4.5;
+ c.beginPath();c.arc(x-R*0.34,y,R*0.62,0,7);c.stroke();
+ c.beginPath();c.arc(x+R*0.34,y,R*0.62,0,7);c.stroke();
+ c.lineWidth=3;c.beginPath();c.moveTo(x,y-R*1.28);c.lineTo(x,y-R*0.72);
+ c.moveTo(x-R*0.20,y-R*1.08);c.lineTo(x+R*0.20,y-R*1.08);c.stroke();c.restore()}
+function motif(c,th,x,y,R,alpha){if(th.motif==="star")star(c,x,y,R,th.accent,alpha);
+ else if(th.motif==="mandala")mandala(c,x,y,R,th.accent,alpha);
+ else if(th.motif==="rings")rings(c,x,y,R,th.accent,alpha);
+ else if(th.motif==="onkar"){c.save();c.globalAlpha=alpha;c.fillStyle=th.accent;c.textAlign="center";c.textBaseline="middle";
+   c.font=R*1.5+"px 'Noto Sans Gurmukhi','Segoe UI Symbol',sans-serif";c.fillText("ੴ",x,y);c.restore()}
+ else{c.save();c.globalAlpha=alpha;c.strokeStyle=th.accent;c.lineWidth=2;
+   c.save();c.translate(x,y);c.rotate(Math.PI/4);c.strokeRect(-R*0.62,-R*0.62,R*1.24,R*1.24);c.restore();
+   c.beginPath();c.arc(x,y,R*0.36,0,7);c.stroke();c.restore()}}
+
+function drawBG(c,th,tsec){
+ var g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,th.bg2);g.addColorStop(0.55,th.bg1);g.addColorStop(1,th.bg2);
+ c.fillStyle=g;c.fillRect(0,0,W,H);
+ var rg=c.createRadialGradient(W/2,H*0.42,40,W/2,H*0.42,520);
+ rg.addColorStop(0,"rgba(255,225,150,0.14)");rg.addColorStop(1,"rgba(255,225,150,0)");
+ c.fillStyle=rg;c.fillRect(0,0,W,H);
+ c.save();c.globalAlpha=0.055;c.strokeStyle=th.accent;c.lineWidth=1.4;
+ if(th.motif==="star"){for(var i=0;i<4;i++)for(var j=0;j<6;j++){star(c,68+i*136,80+j*150,26,th.accent,1)}}
+ else if(th.motif==="mandala"){mandala(c,0,0,150,th.accent,1);mandala(c,W,0,150,th.accent,1);mandala(c,0,H,150,th.accent,1);mandala(c,W,H,150,th.accent,1)}
+ else if(th.motif==="onkar"){for(var r=0;r<9;r++){c.beginPath();c.moveTo(W/2,0);c.lineTo(W/2+(r-4)*90,H);c.stroke()}}
+ else if(th.motif==="rings"){for(var d=0;d<26;d++){c.beginPath();c.arc((d*97)%W,(d*173)%H,3,0,7);c.stroke()}}
+ else{for(var a=0;a<5;a++)for(var b=0;b<8;b++){c.save();c.translate(54+a*108,60+b*118);c.rotate(Math.PI/4);c.strokeRect(-17,-17,34,34);c.restore()}}
+ c.restore();
+ c.save();c.strokeStyle=th.accent;c.globalAlpha=0.9;c.lineWidth=2.4;c.strokeRect(17,17,W-34,H-34);
+ c.globalAlpha=0.55;c.lineWidth=1;c.strokeRect(27,27,W-54,H-54);c.restore();
+ /* floating gold particles */
+ for(var p=0;p<42;p++){var px=(p*137.5)%W,sp=14+(p%5)*5,py=H-((tsec*sp+p*211)%(H+40))+20;
+  var tw=0.35+0.3*Math.sin(tsec*2+p);
+  c.save();c.globalAlpha=Math.max(0.08,tw);c.fillStyle=th.soft;
+  c.beginPath();c.arc(px+Math.sin(tsec*0.7+p)*8,py,1.6+(p%3),0,7);c.fill();c.restore()}
+}
+function ph(t,a,b){var f=0.45;if(t<=a||t>=b)return 0;if(t<a+f)return (t-a)/f;if(t>b-f)return (b-t)/f;return 1}
+function panel(c,th,y0,y1,alpha){c.save();c.globalAlpha=alpha;c.fillStyle=th.bg1;
+ c.beginPath();c.roundRect(42,y0,W-84,y1-y0,20);c.fill();
+ c.globalAlpha=alpha*0.8;c.strokeStyle=th.accent;c.lineWidth=1;c.stroke();c.restore()}
+
+function draw(tsec){
+ var S=state(),th=S.theme,c=ctx;
+ drawBG(c,th,tsec);
+ var t=tsec%12;
+ /* Scene 1 — opening blessing */
+ var a1=ph(t,0,2.4);
+ if(a1>0){panel(c,th,206,586,a1*0.5);motif(c,th,W/2,318,86,a1);
+  c.save();c.font="italic 31px "+SERIF;var ls=wrap(c,th.opening,420);c.restore();
+  ls.forEach(function(l,i){text(c,l,W/2,478+i*40,31,{style:"italic",color:th.text,alpha:a1})});
+  text(c,th.openingSub,W/2,478+ls.length*40+16,16.5,{color:th.sub,alpha:a1});
+  rule(c,W/2,452,170,th.accent,a1*0.9)}
+ /* Scene 2 — the couple */
+ var a2=ph(t,2.4,5.0),dy=(1-a2)*26;
+ if(a2>0){panel(c,th,196,836,a2*0.5);text(c,"THE WEDDING OF",W/2,238+dy,17,{color:th.soft,alpha:a2});
+  var n1=S.name1||"Name One",n2=S.name2||"Name Two";
+  var fs=fitFont(c,n1,"bold","",52,440);text(c,n1,W/2,318+dy,fs,{weight:"bold",color:th.text,alpha:a2});
+  text(c,"&",W/2,386+dy,40,{style:"italic",color:th.accent,alpha:a2});
+  fs=fitFont(c,n2,"bold","",52,440);text(c,n2,W/2,454+dy,fs,{weight:"bold",color:th.text,alpha:a2});
+  rule(c,W/2,522+dy,190,th.accent,a2*0.9);
+  text(c,"together with their families",W/2,562+dy,19,{style:"italic",color:th.sub,alpha:a2});
+  var py=606+dy;
+  if(S.parents1){text(c,S.parents1,W/2,py,16.5,{color:th.sub,alpha:a2});py+=30}
+  if(S.parents2){text(c,S.parents2,W/2,py,16.5,{color:th.sub,alpha:a2})}
+  text(c,fmtLong(S.date),W/2,742,21,{weight:"bold",color:th.soft,alpha:a2});
+  if(S.venue)lines(c,S.venue,W/2,778,17,{color:th.sub,alpha:a2,maxW:420})}
+ /* Scene 3 — the events, one by one */
+ var a3=ph(t,5.0,10.3);
+ if(a3>0){panel(c,th,112,906,a3*0.5);text(c,"CELEBRATIONS",W/2,150,17,{color:th.soft,alpha:a3});
+  rule(c,W/2,182,150,th.accent,a3*0.9);
+  var evs=S.events.filter(function(e){return e.name});
+  if(!evs.length){text(c,"Add your events in the editor",W/2,300,19,{color:th.sub,alpha:a3})}
+  var slot=evs.length?Math.min(1.15,4.9/evs.length):0,y=252;
+  evs.forEach(function(e,i){var st=5.25+i*slot,ea=t<st?0:Math.min(1,(t-st)/0.4),a=Math.min(ea,a3),ey=y+(1-ea)*16;
+   text(c,e.name,W/2,ey,26,{weight:"bold",color:th.text,alpha:a});
+   var meta=[fmtShort(e.date),e.time].filter(Boolean).join(" · ");
+   if(meta)text(c,meta,W/2,ey+32,16.5,{color:th.soft,alpha:a});
+   if(e.venue)text(c,e.venue,W/2,ey+58,15,{color:th.sub,alpha:a});
+   y+=104});
+ }
+ /* Scene 4 — closing */
+ var a4=ph(t,10.3,12.0),dy4=(1-a4)*22;
+ if(a4>0){panel(c,th,196,796,a4*0.5);motif(c,th,W/2,268,58,a4);
+  if(S.message)lines(c,S.message,W/2,420+dy4,22,{style:"italic",color:th.text,alpha:a4,maxW:400,lh:31});
+  text(c,fmtLong(S.date),W/2,596+dy4,25,{weight:"bold",color:th.soft,alpha:a4});
+  if(S.venue)lines(c,S.venue,W/2,640+dy4,18,{color:th.sub,alpha:a4,maxW:420});
+  rule(c,W/2,700+dy4,170,th.accent,a4*0.9);
+  text(c,"We can't wait to celebrate with you!",W/2,742+dy4,18,{style:"italic",color:th.sub,alpha:a4})}
+}
+
+/* ---------- poster (still invitation with every event) ---------- */
+function drawPoster(pc){
+ var S=state(),th=S.theme,c=pc.getContext("2d");
+ c.scale(2,2);
+ drawBG(c,th,3);panel(c,th,86,908,0.42);
+ motif(c,th,W/2,150,54,1);
+ c.save();c.font="italic 25px "+SERIF;var ls=wrap(c,th.opening,430);c.restore();
+ ls.forEach(function(l,i){text(c,l,W/2,262+i*33,25,{style:"italic",color:th.text})});
+ text(c,"THE WEDDING OF",W/2,262+ls.length*33+22,14.5,{color:th.soft});
+ var n1=S.name1||"Name One",n2=S.name2||"Name Two";
+ var fs=fitFont(c,n1,"bold","",44,450);text(c,n1,W/2,262+ls.length*33+66,fs,{weight:"bold",color:th.text});
+ text(c,"&",W/2,262+ls.length*33+112,32,{style:"italic",color:th.accent});
+ fs=fitFont(c,n2,"bold","",44,450);text(c,n2,W/2,262+ls.length*33+158,fs,{weight:"bold",color:th.text});
+ var y=262+ls.length*33+196;
+ if(S.parents1){text(c,S.parents1,W/2,y,14.5,{color:th.sub});y+=24}
+ if(S.parents2){text(c,S.parents2,W/2,y,14.5,{color:th.sub});y+=24}
+ rule(c,W/2,y+8,180,th.accent,0.9);
+ y+=44;
+ var evs=S.events.filter(function(e){return e.name});
+ evs.forEach(function(e){text(c,e.name,W/2,y,21,{weight:"bold",color:th.text});
+  var meta=[fmtLong(e.date),e.time].filter(Boolean).join(" · ");
+  if(meta)text(c,meta,W/2,y+27,14.5,{color:th.soft});
+  if(e.venue)text(c,e.venue,W/2,y+49,13.5,{color:th.sub});
+  y+=78});
+ if(S.message){y+=6;lines(c,S.message,W/2,y,17,{style:"italic",color:th.text,maxW:400,lh:24})}
+}
+
+/* ---------- interactive web invitation (single self-contained HTML file) ---------- */
+function motifSVG(th,size){
+ var c=th.accent,s="";
+ if(th.motif==="star"){var pts=[];for(var i=0;i<16;i++){var r=i%2?23:50,a=i*Math.PI/8-Math.PI/2;pts.push((60+r*Math.cos(a)).toFixed(1)+","+(60+r*Math.sin(a)).toFixed(1))}
+  s='<svg width="'+size+'" height="'+size+'" viewBox="0 0 120 120" fill="none" stroke="'+c+'" stroke-width="2.5"><polygon points="'+pts.join(" ")+'"/><circle cx="60" cy="60" r="15"/></svg>'}
+ else if(th.motif==="mandala"){var p="";for(var k=0;k<12;k++){p+='<ellipse cx="90" cy="60" rx="15" ry="6.5" transform="rotate('+(k*30)+' 60 60)"/>'}
+  s='<svg width="'+size+'" height="'+size+'" viewBox="0 0 120 120" fill="none" stroke="'+c+'" stroke-width="2"><circle cx="60" cy="60" r="50"/><circle cx="60" cy="60" r="39"/><circle cx="60" cy="60" r="25"/>'+p+'</svg>'}
+ else if(th.motif==="rings"){s='<svg width="'+size+'" height="'+size+'" viewBox="0 0 120 120" fill="none" stroke="'+c+'" stroke-width="4"><circle cx="44" cy="70" r="25"/><circle cx="76" cy="70" r="25"/><path d="M60 12v24M48 24h24" stroke-width="3.5"/></svg>'}
+ else if(th.motif==="onkar"){s='<svg width="'+size+'" height="'+size+'" viewBox="0 0 120 120"><text x="60" y="84" text-anchor="middle" font-size="62" fill="'+c+'">ੴ</text></svg>'}
+ else{s='<svg width="'+size+'" height="'+size+'" viewBox="0 0 120 120" fill="none" stroke="'+c+'" stroke-width="2.5"><rect x="32" y="32" width="56" height="56" transform="rotate(45 60 60)"/><circle cx="60" cy="60" r="19"/></svg>'}
+ return s;
+}
+function mapSVG(th){
+ return '<svg viewBox="0 0 320 180" class="mapsvg" role="img" aria-label="Stylised map of the venue area">'
+ +'<rect width="320" height="180" fill="'+th.soft+'" opacity="0.25"/>'
+ +'<g fill="'+th.accent+'" opacity="0.20"><rect x="18" y="16" width="52" height="34" rx="4"/><rect x="238" y="12" width="62" height="40" rx="4"/><rect x="26" y="118" width="58" height="42" rx="4"/><rect x="238" y="122" width="56" height="38" rx="4"/><rect x="120" y="128" width="44" height="30" rx="4"/></g>'
+ +'<g stroke="#ffffff" stroke-width="10" opacity="0.85" fill="none"><path d="M0 84 H320"/><path d="M104 0 V180"/><path d="M196 0 C196 60 226 96 320 108"/><path d="M0 150 C80 138 150 160 232 180"/></g>'
+ +'<g stroke="'+th.accent+'" stroke-width="1.6" opacity="0.6" fill="none"><path d="M0 84 H320"/><path d="M104 0 V180"/></g>'
+ +'<circle cx="160" cy="84" r="17" fill="'+th.accent+'" opacity="0.35"><animate attributeName="r" values="12;22;12" dur="2.4s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.45;0.1;0.45" dur="2.4s" repeatCount="indefinite"/></circle>'
+ +'<path d="M160 108 C149 94 146 86 146 78 a14 14 0 1 1 28 0 c0 8 -3 16 -14 30Z" fill="'+th.accent+'"/>'
+ +'<circle cx="160" cy="78" r="6" fill="'+th.bg1+'"/></svg>';
+}
+function lettersHTML(name,base){
+ var out="";
+ for(var i=0;i<name.length;i++){var ch=name.charAt(i);
+  if(ch===" ")out+='<span class="ltr sp">&nbsp;</span>';
+  else out+='<span class="ltr" style="animation-delay:'+(base+i*70)+'ms">'+esc(ch)+'</span>'}
+ return out;
+}
+
+function buildInvite(S){
+ var th=S.theme;
+ var n1=S.name1||"Name One",n2=S.name2||"Name Two";
+ var dPar1=200+n1.length*70+250,dAmp=dPar1+350,dName2=dAmp+350,dPar2=dName2+n2.length*70+250,dPleasure=dPar2+350;
+ var par1=S.parents1?'<p class="par fadeup" style="animation-delay:'+dPar1+'ms">'+(S.role1==="groom"?"son of":"daughter of")+' <b>'+esc(S.parents1)+'</b></p>':"";
+ var par2=S.parents2?'<p class="par fadeup" style="animation-delay:'+dPar2+'ms">'+(S.role2==="groom"?"son of":"daughter of")+' <b>'+esc(S.parents2)+'</b></p>':"";
+ var evs=S.events.filter(function(e){return e.name});
+ var evHTML=evs.map(function(e){
+   return '<article class="evcard"><div class="evmotif">'+motifSVG(th,44)+'</div><h3>'+esc(e.name)+'</h3>'
+   +(e.date?'<p class="evdate">'+esc(fmtLong(e.date))+'</p>':"")
+   +(e.time?'<p class="evtime">'+esc(e.time)+'</p>':"")
+   +(e.venue?'<p class="evvenue">'+esc(e.venue)+'</p>':"")
+   +(e.dress?'<p class="evdress"><span>Dress code</span>'+esc(e.dress)+'</p>':"")
+   +'</article>'}).join("");
+ var storyHTML="";
+ if(S.photos.length){
+   storyHTML='<section class="storysec"><h2>Our Story</h2><p class="swipehint">Swipe through our favourite moments</p><div class="rail">'
+   +S.photos.map(function(p){return '<figure class="slide"><img src="'+p.src+'" alt="A favourite moment of the couple">'+(p.caption?'<figcaption>'+esc(p.caption)+'</figcaption>':"")+'</figure>'}).join("")
+   +'</div></section>';
+ }
+ var last=evs.length?evs[evs.length-1]:null;
+ var closingHTML='<section class="closing"><div class="closecard"><div class="evmotif">'+motifSVG(th,48)+'</div>'
+  +(last?'<p class="closelabel">The celebration</p><h3>'+esc(last.name)+'</h3>'
+    +(last.date?'<p class="evdate">'+esc(fmtLong(last.date))+(last.time?" · "+esc(last.time):"")+'</p>':"")
+    +(last.venue?'<p class="evvenue">'+esc(last.venue)+'</p>':""):"")
+  +(S.message?'<p class="closemsg">'+esc(S.message)+'</p>':"")
+  +'<p class="closeend">We can\'t wait to celebrate with you!</p></div></section>';
+ var query=[S.venue,S.address].filter(Boolean).join(", ");
+ var dirURL=(S.maps&&/^https?:\/\//i.test(S.maps))?S.maps:("https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(query));
+ var gcalDates=S.date?(S.date.replace(/-/g,"")+"/"+addDays(S.date,1).replace(/-/g,"")):"";
+ var gcal="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(n1+" & "+n2+" — Wedding")+(gcalDates?"&dates="+gcalDates:"")+"&details="+encodeURIComponent("Wedding celebration — save the date")+"&location="+encodeURIComponent(query);
+ var reachHTML="";
+ if(query){
+  reachHTML='<section class="reach"><h2>How to Reach</h2>'
+  +(S.venue?'<p class="rvenue">'+esc(S.venue)+'</p>':"")
+  +(S.address?'<p class="raddr">'+esc(S.address)+'</p>':"")
+  +mapSVG(th)
+  +'<div class="btnrow"><a class="btn2" href="'+esc(dirURL)+'" target="_blank" rel="noopener">Get Directions</a><button class="btn2 ghost2" id="copyBtn" type="button">Copy Address</button></div>'
+  +'<p class="copied" id="copied"></p></section>';
+ }
+ var dataJSON=JSON.stringify({date:S.date||"",n1:n1,n2:n2,venue:S.venue||"",addr:S.address||""}).replace(/</g,"\\u003c");
+ var mainDateLine=S.date?esc(fmtLong(S.date)):"Date coming soon";
+ return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>${esc(n1)} &amp; ${esc(n2)} — Wedding Invitation</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg1:${th.bg1};--bg2:${th.bg2};--acc:${th.accent};--soft:${th.soft};--txt:${th.text};--sub:${th.sub}}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:linear-gradient(180deg,var(--bg2),var(--bg1) 45%,var(--bg2));color:var(--txt);min-height:100vh}
+body:not(.opened){overflow:hidden}
+h1,h2,h3,.serif{font-family:Georgia,'Times New Roman',serif}
+main{max-width:520px;margin:0 auto;padding:0 18px 46px;position:relative;z-index:1}
+section{padding:46px 0 6px;text-align:center}
+h2{font-size:1.65rem;font-weight:700;letter-spacing:.02em;margin-bottom:8px}
+h2::after{content:"";display:block;width:64px;height:2px;background:var(--acc);margin:12px auto 0;border-radius:2px}
+.swipehint{color:var(--sub);font-size:.85rem;margin-bottom:14px}
+/* cover */
+#cover{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 38%,var(--bg2),var(--bg1) 75%);transition:opacity .95s ease;padding:20px;cursor:pointer}
+body.opened #cover{opacity:0;pointer-events:none}
+.book{width:min(84vw,330px);aspect-ratio:3/4.25;background:linear-gradient(155deg,var(--bg2),var(--bg1) 60%);border:2px solid var(--acc);border-radius:10px 20px 20px 10px;box-shadow:0 24px 60px rgba(0,0,0,.5),inset 0 0 0 6px var(--bg1),inset 0 0 0 7.5px var(--acc);display:flex;align-items:center;justify-content:center;transform-origin:left center;transition:transform .95s ease,opacity .95s ease;position:relative}
+.book::before{content:"";position:absolute;left:10px;top:5%;bottom:5%;width:2px;background:linear-gradient(180deg,transparent,var(--acc),transparent);opacity:.7}
+body.opened .book{transform:perspective(1100px) rotateY(-26deg) translateX(-34px);opacity:0}
+.bookin{text-align:center;padding:26px 22px}
+.covopen{font-family:Georgia,serif;font-style:italic;font-size:.98rem;color:var(--sub);margin:14px 0 6px}
+.covtitle{font-size:1.9rem;line-height:1.2;color:var(--txt)}
+.covnames{margin-top:16px;font-family:Georgia,serif;font-size:1.06rem;color:var(--soft)}
+.covdate{margin-top:5px;font-size:.86rem;color:var(--sub);letter-spacing:.06em}
+.tap{margin:24px auto 2px;display:inline-block;border:1.5px solid var(--acc);color:var(--acc);border-radius:999px;padding:9px 22px;font-size:.92rem;font-weight:600;letter-spacing:.05em;animation:pulse 1.7s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.06);opacity:1}}
+/* hero */
+.hero{min-height:94vh;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:56px 0 30px}
+.petals{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.petal{position:absolute;top:-7%;border-radius:75% 4px 75% 4px;opacity:.7;animation-name:fall;animation-timing-function:linear;animation-iteration-count:infinite;animation-play-state:paused}
+body.opened .petal{animation-play-state:running}
+@keyframes fall{to{transform:translate3d(-9vw,108vh,0) rotate(330deg)}}
+.open{font-family:Georgia,serif;font-style:italic;font-size:1.14rem;color:var(--txt);max-width:34ch}
+.opensub{color:var(--sub);font-size:.9rem;margin-top:7px;max-width:36ch}
+.wedof{margin-top:30px;letter-spacing:.34em;font-size:.78rem;color:var(--soft)}
+.names{font-size:clamp(2.1rem,10vw,3.1rem);line-height:1.14;margin-top:10px;font-weight:700}
+.ltr{display:inline-block;opacity:0;transform:translateY(26px) rotate(3deg)}
+body.opened .ltr{animation:rise .8s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+.par{color:var(--sub);font-size:.94rem;margin-top:9px}
+.par b{color:var(--txt);font-weight:600}
+.amp{font-family:Georgia,serif;font-style:italic;font-size:2rem;color:var(--acc);margin:12px 0 2px}
+.fadeup{opacity:0}
+body.opened .fadeup{animation:rise .9s ease forwards}
+.pleasure{font-family:Georgia,serif;font-style:italic;font-size:1.06rem;color:var(--txt);margin-top:22px}
+.scrollhint{margin-top:36px;color:var(--sub);font-size:.84rem;letter-spacing:.14em;animation:bob 2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+/* save-the-date scroll */
+.scrollwrap{max-width:340px;margin:16px auto 0}
+.rod{height:13px;border-radius:8px;background:linear-gradient(180deg,var(--soft),var(--acc) 55%,#8a6a1c);position:relative;z-index:2;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.rod::before,.rod::after{content:"";position:absolute;top:50%;width:19px;height:19px;border-radius:50%;background:radial-gradient(circle at 35% 35%,var(--soft),var(--acc) 70%);transform:translateY(-50%)}
+.rod::before{left:-11px}.rod::after{right:-11px}
+.paper{height:56px;overflow:hidden;transition:height .85s cubic-bezier(.3,.8,.3,1);background:linear-gradient(180deg,#fffaf0,#f6e7bd);color:#4a3510;border-radius:0 0 8px 8px;box-shadow:0 14px 30px rgba(0,0,0,.35),inset 0 -18px 22px rgba(160,120,40,.35)}
+.paperin{padding:22px 18px 24px}
+.pdate{font-family:Georgia,serif;font-size:1.28rem;font-weight:700}
+.pvenue{color:#7a5c17;margin-top:5px;font-size:.95rem}
+.cd{display:flex;gap:8px;justify-content:center;margin:18px 0 4px}
+.cd div{background:rgba(96,64,0,.10);border:1px solid rgba(122,92,23,.45);border-radius:10px;min-width:62px;padding:9px 4px 7px}
+.cd b{display:block;font-size:1.3rem;font-family:Georgia,serif}
+.cd span{font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:#7a5c17}
+.cdnote{color:#7a5c17;font-size:.88rem;min-height:1.2em}
+.btnrow{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.btn2{display:inline-block;background:var(--acc);color:#241a02;border:none;border-radius:999px;padding:11px 19px;font-size:.92rem;font-weight:700;text-decoration:none;cursor:pointer;font-family:inherit}
+.paper .btn2{background:#7a5c17;color:#fff6dd}
+.btn2.ghost2{background:transparent;border:1.5px solid currentColor}
+.paper .btn2.ghost2{color:#7a5c17}
+.tassel{width:52px;margin:0 auto;padding-top:2px;cursor:grab;touch-action:none;text-align:center;position:relative;z-index:2}
+.tassel:active{cursor:grabbing}
+.tcap{width:17px;height:17px;border-radius:50%;background:radial-gradient(circle at 35% 35%,var(--soft),var(--acc) 72%);margin:0 auto;box-shadow:0 2px 5px rgba(0,0,0,.4)}
+.tstr{width:23px;height:37px;margin:1px auto 0;background:repeating-linear-gradient(90deg,var(--acc) 0 2.5px,rgba(0,0,0,0) 2.5px,rgba(0,0,0,0) 5.5px);border-radius:0 0 5px 5px;animation:sway 2.6s ease-in-out infinite;transform-origin:top center}
+@keyframes sway{0%,100%{transform:rotate(2.4deg)}50%{transform:rotate(-2.4deg)}}
+.hint{color:var(--sub);font-size:.85rem;margin-top:10px}
+/* rails + cards */
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 22px 20px;margin:0 -18px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.evcard{scroll-snap-align:center;flex:0 0 76%;max-width:290px;background:rgba(255,255,255,.055);border:1px solid var(--acc);border-radius:18px;padding:24px 18px 20px;box-shadow:0 10px 26px rgba(0,0,0,.28)}
+.evcard h3{font-size:1.32rem;margin:10px 0 8px}
+.evdate{color:var(--soft);font-weight:600;font-size:.96rem}
+.evtime{color:var(--sub);font-size:.92rem;margin-top:3px}
+.evvenue{color:var(--sub);font-size:.92rem;margin-top:5px}
+.evdress{margin-top:14px;border-top:1px dashed var(--acc);padding-top:11px;font-size:.92rem;color:var(--txt)}
+.evdress span{display:block;font-size:.64rem;letter-spacing:.22em;text-transform:uppercase;color:var(--soft);margin-bottom:4px}
+.slide{scroll-snap-align:center;flex:0 0 82%;max-width:330px;border-radius:18px;overflow:hidden;border:1px solid var(--acc);background:rgba(255,255,255,.05)}
+.slide img{width:100%;height:340px;object-fit:cover;display:block}
+.slide figcaption{padding:12px 14px;font-family:Georgia,serif;font-style:italic;font-size:.95rem;color:var(--txt)}
+.slide figcaption:empty{display:none}
+/* closing + reach */
+.closecard,.reachcard{background:rgba(255,255,255,.055);border:1px solid var(--acc);border-radius:20px;padding:28px 20px;box-shadow:0 10px 26px rgba(0,0,0,.28)}
+.closelabel{letter-spacing:.26em;font-size:.7rem;color:var(--soft);text-transform:uppercase;margin-top:10px}
+.closing h3{font-size:1.45rem;margin:8px 0 6px}
+.closemsg{font-family:Georgia,serif;font-style:italic;margin-top:16px;color:var(--txt);line-height:1.55}
+.closeend{margin-top:14px;color:var(--soft);font-family:Georgia,serif}
+.rvenue{font-family:Georgia,serif;font-size:1.2rem;font-weight:700}
+.raddr{color:var(--sub);margin-top:5px;line-height:1.5}
+.mapsvg{width:100%;height:auto;border-radius:14px;border:1px solid var(--acc);margin-top:16px;display:block}
+.copied{color:var(--soft);font-size:.86rem;min-height:1.2em;margin-top:9px}
+footer{text-align:center;color:var(--sub);font-size:.76rem;padding:36px 0 4px}
+footer a{color:var(--soft)}
+/* music + confetti */
+#musicBtn{position:fixed;right:15px;bottom:15px;z-index:80;width:53px;height:53px;border-radius:50%;background:var(--bg1);border:1.5px solid var(--acc);color:var(--acc);font-size:23px;line-height:1;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(0,0,0,.45)}
+body.opened #musicBtn{display:flex}
+#musicBtn.muted{opacity:.45}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:70;overflow:hidden}
+.conf{position:absolute;top:-4vh;width:8px;height:13px;border-radius:2px;opacity:.95;animation-name:cfall;animation-timing-function:ease-in;animation-fill-mode:forwards}
+@keyframes cfall{to{transform:translateY(112vh) rotate(680deg)}}
+@media (prefers-reduced-motion:reduce){.petal,.tap,.scrollhint,.tstr{animation:none!important}.ltr,.fadeup{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="cover" role="button" aria-label="Tap to open the invitation">
+ <div class="book"><div class="bookin">
+  ${motifSVG(th,96)}
+  <p class="covopen">${esc(th.opening)}</p>
+  <h1 class="covtitle">${esc(th.coverTitle)}</h1>
+  <p class="covnames">${esc(n1)} &amp; ${esc(n2)}</p>
+  <p class="covdate">${mainDateLine}</p>
+  <span class="tap">Tap to open</span>
+ </div></div>
+</div>
+<button id="musicBtn" class="muted" type="button" aria-label="Toggle music">&#9834;</button>
+<main>
+ <section class="hero">
+  <div class="petals" id="petals"></div>
+  ${motifSVG(th,64)}
+  <p class="open">${esc(th.opening)}</p>
+  <p class="opensub">${esc(th.openingSub)}</p>
+  <p class="wedof">THE WEDDING OF</p>
+  <h1 class="names">${lettersHTML(n1,150)}</h1>
+  ${par1}
+  <div class="amp fadeup" style="animation-delay:${dAmp}ms">&amp;</div>
+  <h1 class="names">${lettersHTML(n2,dName2)}</h1>
+  ${par2}
+  <p class="pleasure fadeup" style="animation-delay:${dPleasure}ms">request the pleasure of your company</p>
+  <p class="scrollhint fadeup" style="animation-delay:${dPleasure+650}ms">SCROLL DOWN &#8595;</p>
+ </section>
+ <section class="stdsec">
+  <h2>Save the Date</h2>
+  <div class="scrollwrap">
+   <div class="rod"></div>
+   <div class="paper" id="paper"><div class="paperin">
+    <p class="pdate">${mainDateLine}</p>
+    ${S.venue?'<p class="pvenue">'+esc(S.venue)+'</p>':""}
+    <div class="cd" id="cd"><div><b id="cdD">–</b><span>Days</span></div><div><b id="cdH">–</b><span>Hours</span></div><div><b id="cdM">–</b><span>Mins</span></div><div><b id="cdS">–</b><span>Secs</span></div></div>
+    <p class="cdnote" id="cdNote"></p>
+    <div class="btnrow"><a class="btn2" href="${esc(gcal)}" target="_blank" rel="noopener">Add to Google Calendar</a><button class="btn2 ghost2" id="icsBtn" type="button">Download .ics</button></div>
+   </div></div>
+   <div class="tassel" id="tassel" role="button" aria-label="Pull down to unroll the Save the Date"><div class="tcap"></div><div class="tstr"></div></div>
+  </div>
+  <p class="hint" id="scrollHint">Pull the golden tassel down — or tap it — to unroll</p>
+ </section>
+ <section class="festsec">
+  <h2>Wedding Festivities</h2>
+  <p class="swipehint">Swipe sideways to see every celebration</p>
+  <div class="rail">${evHTML}</div>
+ </section>
+ ${storyHTML}
+ ${closingHTML}
+ ${reachHTML}
+ <footer>With love, ${esc(n1)} &amp; ${esc(n2)}<br>Made with the free <a href="https://harrywatson5247-cell.github.io/free-ai-tools/invitation-card-maker/" target="_blank" rel="noopener">FindAnAI Invitation Card Maker</a></footer>
+</main>
+<div id="confetti"></div>
+<script>
+var D=${dataJSON};
+function $(i){return document.getElementById(i)}
+/* falling petals */
+(function(){var box=$('petals');if(!box)return;var cols=['${th.soft}','${th.accent}'];for(var i=0;i<16;i++){var p=document.createElement('i');p.className='petal';var s=8+Math.random()*10;p.style.width=s+'px';p.style.height=s+'px';p.style.left=(Math.random()*96)+'%';p.style.background=cols[i%2];p.style.animationDuration=(7+Math.random()*7)+'s';p.style.animationDelay=(Math.random()*7)+'s';box.appendChild(p)}})();
+/* live countdown */
+var target=D.date?new Date(D.date+'T00:00:00'):null;
+function tick(){var note=$('cdNote');if(!target||isNaN(target)){note.textContent='The date will be announced soon.';return}
+ var diff=target-new Date();
+ if(diff<=0){$('cd').style.display='none';note.textContent='The big day has arrived!';return}
+ $('cdD').textContent=Math.floor(diff/864e5);$('cdH').textContent=Math.floor(diff/36e5)%24;$('cdM').textContent=Math.floor(diff/6e4)%60;$('cdS').textContent=Math.floor(diff/1e3)%60}
+tick();setInterval(tick,1000);
+/* gentle WebAudio music: soft piano-like arpeggio over C - Am - F - G */
+var AC=null,mtimer=null,step=0,playing=false;
+var CH=[[261.63,329.63,392.0,130.81],[220.0,261.63,329.63,110.0],[174.61,220.0,261.63,87.31],[196.0,246.94,293.66,98.0]];
+function tone(f,t,dur,vol,type){var o=AC.createOscillator(),g=AC.createGain();o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+0.03);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+dur+0.05)}
+function sched(){if(!AC)return;var chord=CH[Math.floor(step/4)%4];var idx=[0,1,2,1][step%4];var t=AC.currentTime+0.05;tone(chord[idx],t,1.7,0.15);if(step%4===0)tone(chord[3],t,2.8,0.06);if(step%8===4)tone(chord[2]*2,t,1.3,0.045,'triangle');step++}
+function startMusic(){try{if(!AC){var Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return;AC=new Ctx()}if(AC.state==='suspended'){var pr=AC.resume();if(pr&&pr.catch)pr.catch(function(){})}if(!playing){playing=true;sched();mtimer=setInterval(sched,460);$('musicBtn').classList.remove('muted')}}catch(e){}}
+function stopMusic(){playing=false;if(mtimer)clearInterval(mtimer);if(AC){var pr=AC.suspend();if(pr&&pr.catch)pr.catch(function(){})}$('musicBtn').classList.add('muted')}
+$('musicBtn').addEventListener('click',function(e){e.stopPropagation();if(playing)stopMusic();else startMusic()});
+/* tap-to-open cover */
+var opened=false;
+$('cover').addEventListener('click',function(){if(opened)return;opened=true;document.body.classList.add('opened');startMusic();setTimeout(function(){$('cover').style.display='none'},1000)});
+/* confetti */
+function confetti(){var wrap=$('confetti');var cols=['${th.accent}','${th.soft}','#ffffff','${th.bg2}'];for(var i=0;i<70;i++){var c=document.createElement('i');c.className='conf';c.style.left=(Math.random()*100)+'%';c.style.background=cols[i%4];c.style.animationDuration=(2.2+Math.random()*1.6)+'s';c.style.animationDelay=(Math.random()*0.35)+'s';wrap.appendChild(c);(function(el){setTimeout(function(){el.remove()},4800)})(c)}}
+/* pull-to-reveal scroll */
+var paper=$('paper'),tassel=$('tassel'),sOpen=false,dragY=null,dragMoved=0;
+function fullH(){return paper.scrollHeight}
+function setH(h){paper.style.height=h+'px'}
+function openScroll(){if(sOpen)return;sOpen=true;paper.style.transition='';setH(fullH());$('scrollHint').style.display='none';confetti()}
+function closeScroll(){if(!sOpen)return;sOpen=false;paper.style.transition='';setH(56)}
+tassel.addEventListener('pointerdown',function(e){dragY=e.clientY;dragMoved=0;try{tassel.setPointerCapture(e.pointerId)}catch(err){}});
+tassel.addEventListener('pointermove',function(e){if(dragY===null)return;var dy=e.clientY-dragY;if(Math.abs(dy)>dragMoved)dragMoved=Math.abs(dy);if(dy>3){paper.style.transition='none';var base=sOpen?fullH():56;var h=base+dy;if(h<56)h=56;if(h>fullH())h=fullH();setH(h)}});
+function pend(){if(dragY===null)return;dragY=null;paper.style.transition='';if(dragMoved<6){if(sOpen)closeScroll();else openScroll();return}if(paper.offsetHeight>fullH()*0.45)openScroll();else if(sOpen)setH(fullH());else closeScroll()}
+tassel.addEventListener('pointerup',pend);tassel.addEventListener('pointercancel',pend);
+/* add to calendar (.ics) */
+$('icsBtn').addEventListener('click',function(){if(!D.date)return;function p(n){return (n<10?'0':'')+n}var d=new Date(D.date+'T12:00:00');var ds=d.getFullYear()+p(d.getMonth()+1)+p(d.getDate());var d2=new Date(d.getTime()+864e5);var de=d2.getFullYear()+p(d2.getMonth()+1)+p(d2.getDate());var loc=D.venue+(D.addr?', '+D.addr:'');var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//FindAnAI//Invitation//EN','BEGIN:VEVENT','UID:'+ds+'-wedding@findanai','DTSTART;VALUE=DATE:'+ds,'DTEND;VALUE=DATE:'+de,'SUMMARY:'+D.n1+' & '+D.n2+' - Wedding','LOCATION:'+loc,'END:VEVENT','END:VCALENDAR'].join('\\r\\n');var b=new Blob([ics],{type:'text/calendar'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='wedding.ics';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},600)});
+/* copy address */
+var copyBtn=$('copyBtn');
+if(copyBtn){copyBtn.addEventListener('click',function(){var txt=D.venue+(D.addr?', '+D.addr:'');function done(){$('copied').textContent='Address copied.'}function fallback(){var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){$('copied').textContent=txt}ta.remove()}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,fallback)}else fallback()})}
+<\/script>
+</body>
+</html>`;
+}
+
+/* ---------- phone-frame live preview of the web invitation ---------- */
+var phoneTimer=null,lastInviteHTML="";
+function updatePhone(){
+ var html=buildInvite(state());
+ if(html!==lastInviteHTML){lastInviteHTML=html;$("phoneFrame").srcdoc=html}
+}
+function schedulePhone(){clearTimeout(phoneTimer);phoneTimer=setTimeout(updatePhone,650)}
+document.addEventListener("input",schedulePhone);
+document.addEventListener("change",schedulePhone);
+
+/* ---------- downloads ---------- */
+var statusEl=$("status");
+function saveBlob(blob,name){var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;
+ document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},800)}
+$("dlPng").addEventListener("click",function(){
+ var pc=document.createElement("canvas");pc.width=1080;pc.height=1920;drawPoster(pc);
+ if(pc.toBlob){pc.toBlob(function(b){if(b){saveBlob(b,"wedding-invitation.png");statusEl.textContent="Poster downloaded — a PNG with every event listed."}},"image/png")}
+ else{var a=document.createElement("a");a.href=pc.toDataURL("image/png");a.download="wedding-invitation.png";a.click();
+  statusEl.textContent="Poster downloaded — a PNG with every event listed."}
+});
+$("dlHtml").addEventListener("click",function(){
+ saveBlob(new Blob([buildInvite(state())],{type:"text/html;charset=utf-8"}),"wedding-invitation.html");
+ statusEl.textContent="Web invitation downloaded — one single HTML file. Send it on WhatsApp or host it anywhere; your guests tap the cover to open it.";
+});
+var recording=false;
+$("dlVideo").addEventListener("click",function(){
+ if(recording)return;
+ if(!("MediaRecorder" in window)||!canvas.captureStream){
+  statusEl.textContent="Sorry — this browser cannot record video, so the video download is unavailable here. The PNG poster and the web invitation (HTML) downloads still work, and a current Chrome, Edge or Firefox can record the video.";return}
+ var mime="";["video/webm;codecs=vp9","video/webm;codecs=vp8","video/webm"].forEach(function(m){
+  if(!mime&&window.MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(m))mime=m});
+ var rec;try{rec=new MediaRecorder(canvas.captureStream(30),mime?{mimeType:mime,videoBitsPerSecond:6000000}:undefined)}
+ catch(e){statusEl.textContent="Sorry — video recording failed to start in this browser. The PNG poster download still works.";return}
+ var chunks=[];rec.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data)};
+ rec.onstop=function(){recording=false;$("dlVideo").disabled=false;
+  if(chunks.length){saveBlob(new Blob(chunks,{type:"video/webm"}),"wedding-invitation.webm");
+   statusEl.textContent="Video downloaded — one full 12-second invitation cycle (WebM, 9:16)."}
+  else statusEl.textContent="The recording came back empty in this browser — please try the PNG poster instead."};
+ recording=true;$("dlVideo").disabled=true;animStart=performance.now();rec.start(250);
+ var left=12;statusEl.textContent="Recording your invitation… 12s";
+ var iv=setInterval(function(){left--;if(left>0)statusEl.textContent="Recording your invitation… "+left+"s";
+  else{clearInterval(iv);if(rec.state!=="inactive")rec.stop()}},1000);
+});
+$("replay").addEventListener("click",function(){animStart=performance.now()});
+
+/* ---------- init + animation loop ---------- */
+var now=new Date();now.setDate(now.getDate()+21);
+$("mainDate").value=isoOf(now);
+$("mainVenue").value="The Crystal Marquee, Lahore";
+$("venueAddress").value="12-B Main Boulevard, Gulberg III, Lahore";
+$("name1").value=THEMES.muslim.names[0];$("name2").value=THEMES.muslim.names[1];
+$("parents1").value=THEMES.muslim.parents[0];$("parents2").value=THEMES.muslim.parents[1];
+$("message").value="Your presence is the greatest gift — please join us as we begin our forever.";
+fillEvents();
+updatePhone();
+var animStart=performance.now();
+function frame(nowMs){draw((nowMs-animStart)/1000);requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
