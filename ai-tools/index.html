@@ -44,7 +44,7 @@ function tlogo(t){var img=t.logo?'<img src="'+t.logo+'" alt="" loading="lazy" on
 function card(t){var cats=t.categories.map(c=>{var m=FINDANAI_CATEGORIES.find(x=>x[0]===c);return m?m[1]:c}).join(' · ');
 return '<div class="card"><div class="chead">'+tlogo(t)+'<h3><a href="/ai-tools/'+t.slug+'/">'+t.name+'</a></h3></div><p>'+t.short_description+'</p><p><span class="badge">'+t.pricing_type+'</span> <span class="badge blue">'+cats+'</span></p><p><a href="/ai-tools/'+t.slug+'/">View details</a> · <a href="'+t.official_url+'" target="_blank" rel="noopener">Visit website</a> <button class="fav" data-fav="'+t.slug+'">☆ Save</button></p></div>'}
 function render(){var q=document.getElementById('q').value.toLowerCase(),cat=document.getElementById('cat').value,pr=document.getElementById('price').value,sort=document.getElementById('sort').value;
-var list=FINDANAI_TOOLS.filter(t=>(!cat||t.categories.includes(cat))&&(!pr||t.pricing_type===pr||(pr==='free-access'&&t.free_plan&&!/^no free/i.test(t.free_plan)))&&(!q||(t.name+' '+t.short_description+' '+t.categories.join(' ')+' '+(t.keywords||[]).join(' ')).toLowerCase().includes(q)));
+var list=FINDANAI_TOOLS.filter(t=>(!cat||t.categories.includes(cat))&&(!pr||t.pricing_type===pr||(pr==='free-access'&&t.has_free_plan))&&(!q||(t.name+' '+t.short_description+' '+t.categories.join(' ')+' '+(t.keywords||[]).join(' ')).toLowerCase().includes(q)));
 if(sort==='az')list.sort((a,b)=>a.name.localeCompare(b.name));if(sort==='za')list.sort((a,b)=>b.name.localeCompare(a.name));
 if(sort==='new')list.sort((a,b)=>b.added_date.localeCompare(a.added_date));
 if(sort==='featured')list.sort((a,b)=>(b.featured-a.featured)||a.name.localeCompare(b.name));
