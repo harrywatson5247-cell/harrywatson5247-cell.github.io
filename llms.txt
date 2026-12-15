@@ -92,6 +92,7 @@
 - [Convert Documents To and From PDF](https://harrywatson5247-cell.github.io/tasks/convert-pdf-files/)
 - [Build a Game with AI](https://harrywatson5247-cell.github.io/tasks/build-a-game/)
 - [Dola AI Alternatives](https://harrywatson5247-cell.github.io/tasks/dola-ai-alternatives/)
+- [Detect AI-Generated Text](https://harrywatson5247-cell.github.io/tasks/detect-ai-text/)
 
 ## Free utilities on FindAnAI
 - [Free AI Tools - utilities](https://harrywatson5247-cell.github.io/free-ai-tools/): free utilities that run on FindAnAI itself, in the browser.
